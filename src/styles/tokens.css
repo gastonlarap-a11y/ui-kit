@@ -1,9 +1,10 @@
 /**
  * Public token entrypoint, shipped verbatim as `@galarap/ui/tokens.css`.
  *
- * It is deliberately NOT compiled: it carries `@theme` blocks that the consumer's own
- * Tailwind v4 build has to process, which is what exposes the tokens as utilities
- * (`bg-surface`, `text-fg-muted`, `shadow-md`, ...) inside the consuming app as well.
+ * It is deliberately NOT compiled: it carries an `@theme` block that the consumer's own
+ * Tailwind v4 build has to process, which is what exposes the colours as utilities
+ * (`bg-surface`, `text-fg-muted`, `border-border-strong`, ...) inside the consuming app
+ * as well. Nothing in it redefines a Tailwind default — see "Scales" below.
  *
  * Two independent axes, both scopeable to any subtree:
  *
@@ -70,39 +71,62 @@
   --color-success-fg: var(--ui-success-fg);
   --color-warning: var(--ui-warning);
   --color-warning-fg: var(--ui-warning-fg);
-
-  --radius-sm: var(--ui-radius-sm);
-  --radius-md: var(--ui-radius-md);
-  --radius-lg: var(--ui-radius-lg);
-
-  /* Elevation has to be scheme-aware: a black shadow is invisible on a dark surface,
-     so there the depth comes from the surface being lighter than the canvas. */
-  --shadow-sm: var(--ui-shadow-sm);
-  --shadow-md: var(--ui-shadow-md);
-  --shadow-lg: var(--ui-shadow-lg);
 }
 
-/* Static across schemes and brands. No font family on purpose — the kit inherits the
-   host application's; shipping one would force every consumer to download it. */
-@theme {
-  --text-xs: 0.75rem;
-  --text-xs--line-height: 1.5;
-  --text-sm: 0.875rem;
-  --text-sm--line-height: 1.5;
-  --text-base: 1rem;
-  --text-base--line-height: 1.6;
-  --text-lg: 1.125rem;
-  --text-lg--line-height: 1.45;
-  --text-lg--letter-spacing: -0.01em;
-  --text-xl: 1.25rem;
-  --text-xl--line-height: 1.35;
-  --text-xl--letter-spacing: -0.015em;
-  --text-2xl: 1.5rem;
-  --text-2xl--line-height: 1.25;
-  --text-2xl--letter-spacing: -0.02em;
+/* ---------------------------------------------------------------------------
+   Scales: type, radius, shadow, easing — and why none of them is in `@theme`
+
+   A `@theme` key is global in the consumer's build. Declaring `--radius-md`,
+   `--shadow-sm`, `--text-sm` or `--ease-out` there does not add the kit's scale next to
+   Tailwind's: it *replaces* Tailwind's, so every `rounded-md` the host application wrote
+   for its own markup turns from 6px into 10px the moment it imports this file. The kit
+   therefore owns no stock theme key. Components consume these as custom-property
+   utilities — `rounded-(--ui-radius-md)`, `shadow-(--ui-shadow-sm)`,
+   `text-(length:--ui-text-sm)/(--ui-text-sm--line-height)`, `ease-(--ui-ease-out)` —
+   the same shorthand the durations below already use, and tailwind-merge still resolves
+   a consumer's `rounded-none` or `text-lg` against them.
+
+   The colours above stay in `@theme` on purpose: `canvas`, `surface`, `fg`, `accent`
+   and the rest are names Tailwind's palette does not have, so they add utilities to the
+   host without redefining any.
+
+   Every value here is a plain custom property, so a host can restate the scale for its
+   own density in one `:root` block — see "Adopting the kit in an app with its own
+   tokens" in the README.
+   --------------------------------------------------------------------------- */
+
+:root {
+  /* No font family on purpose — the kit inherits the host application's; shipping one
+     would force every consumer to download it. Only sizes, and the line height and
+     tracking that travel with each. */
+  --ui-text-xs: 0.75rem;
+  --ui-text-xs--line-height: 1.5;
+  --ui-text-sm: 0.875rem;
+  --ui-text-sm--line-height: 1.5;
+  --ui-text-base: 1rem;
+  --ui-text-base--line-height: 1.6;
+  --ui-text-lg: 1.125rem;
+  --ui-text-lg--line-height: 1.45;
+  --ui-text-lg--letter-spacing: -0.01em;
+
+  --ui-radius-sm: 0.5rem;
+  --ui-radius-md: 0.625rem;
+  --ui-radius-lg: 0.875rem;
 
   /* Decelerating curve: motion that arrives rather than stopping dead. */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ui-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* The `size` prop's three steps, as box heights. Every control that can sit in a row
+     with a button reads these — Button, Input, SelectTrigger, Toggle, NumberField and the
+     typeahead input group — and Toolbar's items are fixed at `sm`, so restating one step
+     moves all of them together. `Guides/Sizing` measures that they still agree. */
+  --ui-control-height-sm: 2rem;
+  --ui-control-height-md: 2.25rem;
+  --ui-control-height-lg: 2.75rem;
+
+  /* The gap between a focused control and its 2px focus outline. The inset outlines of
+     the input group's own buttons stay at 1px: their outline sits inside the group. */
+  --ui-focus-ring-offset: 2px;
 }
 
 /* ---------------------------------------------------------------------------
@@ -137,9 +161,10 @@
    Scheme-only tokens
    --------------------------------------------------------------------------- */
 
+/* No `color-scheme` here. Light is the browser's default already, and declaring it on
+   `:root` overrode a host that had set `color-scheme: light dark` for its own reasons.
+   `.dark` still sets it, because there the native controls and scrollbars must follow. */
 :root {
-  color-scheme: light;
-
   --ui-fg: oklch(0.21 0.006 286);
 
   /* Brand accents are dark in light mode, so the ink on top of them is near-white. */
@@ -151,10 +176,6 @@
   --ui-success-fg: oklch(0.985 0 0);
   --ui-warning: oklch(0.75 0.16 76); /* 7.79:1 against ink */
   --ui-warning-fg: oklch(0.21 0.006 286);
-
-  --ui-radius-sm: 0.5rem;
-  --ui-radius-md: 0.625rem;
-  --ui-radius-lg: 0.875rem;
 
   /* The veil behind a modal. Tinted like the shadows rather than flat black, so the
      page dims into the palette instead of towards a colour the kit uses nowhere else. */

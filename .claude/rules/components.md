@@ -19,9 +19,11 @@ style preference.
 - **Every rendered element carries `data-slot="<component>-<part>"`** (the root is just
   `<component>`). It is the documented way consumers target parts from outside, so it is
   public API — do not drop or rename one without a changeset.
-- **A control that can sit in a row takes `size: sm | md | lg`** — 32/36/44px, `md` the
-  default, declared as a `tv()` variant in the component itself so Tailwind's scanner and
-  Prettier's class sorter both see literal strings. `Guides/Sizing` measures the real boxes
+- **A control that can sit in a row takes `size: sm | md | lg`** — 32/36/44px through
+  `h-(--ui-control-height-sm|md|lg)`, never a literal `h-9`, so a host that restates the
+  scale moves every control together; `md` is the default, declared as a `tv()` variant in
+  the component itself so Tailwind's scanner and Prettier's class sorter both see literal
+  strings. `Guides/Sizing` measures the real boxes
   and fails if one drifts. Not every control qualifies: `Switch`'s thumb travel is
   hand-computed from its track, `NumberField`'s stepper is square only by coincidence with
   its group height, and `Checkbox`/`Radio` are sized against the text beside them. Giving

@@ -24,7 +24,7 @@ export function Card({ className, ...props }: DivProps) {
     <div
       data-slot="card"
       className={cn(
-        "flex flex-col gap-4 rounded-lg border border-border bg-surface p-6 text-fg shadow-sm",
+        "flex flex-col gap-4 rounded-(--ui-radius-lg) border border-border bg-surface p-6 text-fg shadow-(--ui-shadow-sm)",
         className,
       )}
       {...props}
@@ -49,7 +49,10 @@ export function CardTitle({
   return (
     <h3
       data-slot="card-title"
-      className={cn("text-base leading-none font-semibold", className)}
+      className={cn(
+        "text-(length:--ui-text-base) leading-none font-semibold",
+        className,
+      )}
       {...props}
     />
   );
@@ -62,7 +65,10 @@ export function CardDescription({
   return (
     <p
       data-slot="card-description"
-      className={cn("text-sm text-fg-muted", className)}
+      className={cn(
+        "text-(length:--ui-text-sm)/(--ui-text-sm--line-height) text-fg-muted",
+        className,
+      )}
       {...props}
     />
   );
@@ -72,7 +78,10 @@ export function CardContent({ className, ...props }: DivProps) {
   return (
     <div
       data-slot="card-content"
-      className={cn("text-sm", className)}
+      className={cn(
+        "text-(length:--ui-text-sm)/(--ui-text-sm--line-height)",
+        className,
+      )}
       {...props}
     />
   );

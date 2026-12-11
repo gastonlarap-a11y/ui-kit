@@ -33,6 +33,11 @@ utilities these components actually render:
 @source "../node_modules/@galarap/ui/dist";
 ```
 
+The tokens add colour utilities (`bg-surface`, `text-fg-muted`, …) and redefine none of
+Tailwind's own, so the `rounded-md` or `text-sm` in your markup keeps its value. To make the
+components match a design system you already have, restate the `--ui-*` properties once —
+see "Adopting the kit in an app with its own tokens" in the README.
+
 ### Without Tailwind
 
 Import the precompiled stylesheet instead. It ships without preflight, so it will not

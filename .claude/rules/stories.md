@@ -14,15 +14,16 @@ test and an accessibility audit.
 
 - **`title` is `Atoms/<Name>` or `Molecules/<Name>`** for a component. `Guides` is for the
   pages that document the system rather than a component — the MDX pages and
-  `Guides/Tokens`, which measures the palette. `storySort` in `.storybook/preview.tsx`
+  `Guides/Tokens`, which measures the palette. `storySorts` in `.storybook/main.ts`
   depends on all three.
 - **`satisfies Meta<typeof X>`**, never a bare annotation — it is what keeps `StoryObj`
   arg-typed. **CSF 3, not CSF Factories** — see the note at the end for why, and do not
   reopen it without new evidence.
 - **Prop descriptions come from `variantArgType` / `classNameArgType`** in
-  `.storybook/arg-types.js`. `react-docgen-typescript` cannot see variant props (they come
-  from the mapped `VariantProps<…>`) and `className` is filtered out with the inherited HTML
-  attributes, so both are described by hand or they are undocumented.
+  `.storybook/arg-types.js`. Storybook's docgen lists a variant's values but has no
+  description for it (it comes from the mapped `VariantProps<…>`, which carries no JSDoc),
+  and `className` is filtered out with the inherited HTML attributes, so both are described
+  by hand or they are undocumented.
 - **Write a `play` function** asserting the behaviour that matters. Skip it only for purely
   presentational components (today: badge, card).
 - **Behaviour-only stories are tagged `tags: ["!autodocs"]`** so they stay out of the docs

@@ -70,7 +70,7 @@ export function AlertDialogContent({
         data-slot="alert-dialog-backdrop"
         className={cn(
           "fixed inset-0 bg-scrim",
-          "transition-opacity duration-(--ui-duration-base) ease-out",
+          "transition-opacity duration-(--ui-duration-base) ease-(--ui-ease-out)",
           "data-ending-style:opacity-0 data-starting-style:opacity-0",
         )}
       />
@@ -81,8 +81,8 @@ export function AlertDialogContent({
         <BaseAlertDialog.Popup
           data-slot="alert-dialog-content"
           className={cn(
-            "flex w-full max-w-md flex-col gap-4 rounded-lg border border-border bg-surface-overlay p-6 text-fg shadow-lg",
-            "transition-[opacity,transform] duration-(--ui-duration-base) ease-out",
+            "flex w-full max-w-md flex-col gap-4 rounded-(--ui-radius-lg) border border-border bg-surface-overlay p-6 text-fg shadow-(--ui-shadow-lg)",
+            "transition-[opacity,transform] duration-(--ui-duration-base) ease-(--ui-ease-out)",
             "data-ending-style:scale-95 data-ending-style:opacity-0",
             "data-starting-style:scale-95 data-starting-style:opacity-0",
             className,
@@ -103,7 +103,10 @@ export function AlertDialogTitle({
   return (
     <BaseAlertDialog.Title
       data-slot="alert-dialog-title"
-      className={cn("text-lg leading-none font-semibold", className)}
+      className={cn(
+        "text-(length:--ui-text-lg) leading-none font-semibold tracking-(--ui-text-lg--letter-spacing)",
+        className,
+      )}
       {...props}
     />
   );
@@ -116,7 +119,10 @@ export function AlertDialogDescription({
   return (
     <BaseAlertDialog.Description
       data-slot="alert-dialog-description"
-      className={cn("text-sm text-fg-muted", className)}
+      className={cn(
+        "text-(length:--ui-text-sm)/(--ui-text-sm--line-height) text-fg-muted",
+        className,
+      )}
       {...props}
     />
   );

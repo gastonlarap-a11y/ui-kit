@@ -88,6 +88,64 @@ All 42 components are rendered in all six brand/scheme combinations on every tes
 a contrast regression in any of them fails CI. axe runs pinned to WCAG 2.2 AA, and every
 documented token pair is measured against its WCAG ratio in all six combinations.
 
+## Adopting the kit in an app with its own tokens
+
+Importing `tokens.css` adds the kit's colour utilities to your Tailwind build and changes
+nothing else: it never redefines a Tailwind default, so the `rounded-md`, `text-sm`,
+`shadow-sm` and `ease-out` in your own markup keep Tailwind's values after you install
+the kit. `Guides/Host` measures that.
+
+Everything the components read is a `--ui-*` custom property, so an application that
+already has a design system of its own adopts the kit by restating those properties once
+instead of restyling each call site:
+
+```css
+@import "tailwindcss";
+@import "@galarap/ui/tokens.css";
+@source "../node_modules/@galarap/ui/dist";
+
+/* After the import, so it wins on order. */
+:root {
+  /* Colour: point the kit at your own palette. */
+  --ui-canvas: var(--app-background);
+  --ui-surface: var(--app-surface);
+  --ui-surface-overlay: var(--app-surface-raised);
+  --ui-fg: var(--app-text);
+  --ui-fg-muted: var(--app-text-muted);
+  --ui-border: var(--app-border);
+  --ui-accent: var(--app-accent);
+  --ui-accent-fg: var(--app-on-accent);
+
+  /* Scale: a denser application restates it, and every control follows. */
+  --ui-control-height-sm: 28px;
+  --ui-control-height-md: 32px;
+  --ui-radius-md: 6px;
+  --ui-text-sm: 13px;
+  --ui-text-sm--line-height: 20px;
+}
+```
+
+| Group  | Properties                                                                                                                                                                                                                                                                                                                                    |
+| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Colour | `--ui-canvas`, `--ui-surface`, `--ui-surface-overlay`, `--ui-muted`, `--ui-muted-fg`, `--ui-fg`, `--ui-fg-muted`, `--ui-border`, `--ui-border-strong`, `--ui-ring`, `--ui-scrim`, `--ui-accent`, `--ui-accent-hover`, `--ui-accent-fg`, `--ui-danger`, `--ui-danger-fg`, `--ui-success`, `--ui-success-fg`, `--ui-warning`, `--ui-warning-fg` |
+| Scale  | `--ui-control-height-sm\|md\|lg`, `--ui-radius-sm\|md\|lg`, `--ui-text-xs\|sm\|base\|lg` (each with `--line-height`; `lg` also `--letter-spacing`), `--ui-shadow-sm\|md\|lg`, `--ui-focus-ring-offset`                                                                                                                                        |
+| Motion | `--ui-duration-fast\|base\|slow`, `--ui-ease-out`                                                                                                                                                                                                                                                                                             |
+
+Three things to know:
+
+- **Contrast becomes yours.** The kit measures its own palette in every combination; once
+  you point the colours at yours, those guarantees describe the kit's values, not your
+  application's.
+- **Restate on the element your theme writes to.** A `var()` inside a custom property
+  resolves on the element that declares it, and descendants inherit the result. A bridge
+  on `:root` therefore follows a theme that rewrites `--app-*` on `<html>` at run time
+  with no extra code — but not one that rewrites them on a nested element; restate the
+  bridge on that element too.
+- **Overriding with `className` goes through `tailwind-merge`,** which only knows
+  Tailwind's own scales. A utility from your own `@theme` such as `text-ui` is read as a
+  _colour_ and would drop the component's text colour instead of its size; write the
+  size as `text-(length:--app-text-ui)`, or restate the `--ui-*` property instead.
+
 ## Development
 
 Requires Node 24 (see `.nvmrc`); the published package supports Node ≥ 20.19.
@@ -112,7 +170,7 @@ npm run check:tarball   # assert nothing but dist/ ever ships
 ### Project structure
 
 - `src/components/<name>/` — component, its stories and a one-line barrel
-- `src/lib/` — internal helpers; only `cn` is public
+- `src/lib/` — internal helpers; `cn`, `useDataTable` and `useConfirm` are public
 - `src/styles/tokens.css` — the public token entrypoint, shipped uncompiled
 - `.storybook/` — docs-only helpers, kept out of `src/` so they never ship
 

@@ -64,8 +64,8 @@ function ToastList() {
       toast={toast}
       data-slot="toast"
       className={cn(
-        "relative flex flex-col gap-1 rounded-lg border border-border bg-surface-overlay p-4 text-fg shadow-lg",
-        "transition-[opacity,transform] duration-(--ui-duration-base) ease-out",
+        "relative flex flex-col gap-1 rounded-(--ui-radius-lg) border border-border bg-surface-overlay p-4 text-fg shadow-(--ui-shadow-lg)",
+        "transition-[opacity,transform] duration-(--ui-duration-base) ease-(--ui-ease-out)",
         "data-ending-style:opacity-0 data-starting-style:opacity-0",
         /* Slides in from the edge the viewport is pinned to. `translate-x` is a physical
            transform with no logical form, so the direction is flipped by hand. */
@@ -80,11 +80,11 @@ function ToastList() {
       >
         <BaseToast.Title
           data-slot="toast-title"
-          className="text-sm font-semibold"
+          className="text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-semibold"
         />
         <BaseToast.Description
           data-slot="toast-description"
-          className="text-sm text-fg-muted"
+          className="text-(length:--ui-text-sm)/(--ui-text-sm--line-height) text-fg-muted"
         />
         {/* Inside Content, per Base UI's anatomy — a Close placed as a sibling of
             Content never renders. */}
@@ -92,8 +92,8 @@ function ToastList() {
           data-slot="toast-close"
           aria-label="Close"
           className={cn(
-            "absolute inset-e-2 top-2 rounded-sm px-1.5 text-lg leading-none text-fg-muted",
-            "hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+            "absolute inset-e-2 top-2 rounded-(--ui-radius-sm) px-1.5 text-(length:--ui-text-lg) leading-none tracking-(--ui-text-lg--letter-spacing) text-fg-muted",
+            "hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
           )}
         >
           ×

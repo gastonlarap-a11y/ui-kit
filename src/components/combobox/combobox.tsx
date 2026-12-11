@@ -152,7 +152,7 @@ export function ComboboxChips<TItem = unknown>({
               <BaseCombobox.Input
                 data-slot="combobox-input"
                 placeholder={placeholder}
-                className="h-7 min-w-24 flex-1 bg-transparent text-sm text-fg outline-none placeholder:text-muted-fg"
+                className="h-7 min-w-24 flex-1 bg-transparent text-(length:--ui-text-sm)/(--ui-text-sm--line-height) text-fg outline-none placeholder:text-muted-fg"
               />
             </>
           )}
@@ -180,7 +180,7 @@ export function ComboboxChip({
     <BaseCombobox.Chip
       data-slot="combobox-chip"
       className={cn(
-        "inline-flex items-center gap-1 rounded-sm bg-muted px-2 py-0.5 text-xs font-medium text-muted-fg",
+        "inline-flex items-center gap-1 rounded-(--ui-radius-sm) bg-muted px-2 py-0.5 text-(length:--ui-text-xs)/(--ui-text-xs--line-height) font-medium text-muted-fg",
         "data-highlighted:bg-accent data-highlighted:text-accent-fg",
         className,
       )}
@@ -190,7 +190,7 @@ export function ComboboxChip({
       <BaseCombobox.ChipRemove
         data-slot="combobox-chip-remove"
         aria-label={removeLabel}
-        className="rounded-sm opacity-60 outline-none hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring"
+        className="rounded-(--ui-radius-sm) opacity-60 outline-none hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring"
       >
         <XIcon className="size-3" />
       </BaseCombobox.ChipRemove>

@@ -6,19 +6,19 @@ import { tv, type VariantProps } from "tailwind-variants";
 
 export const toggleVariants = tv({
   base: [
-    "inline-flex shrink-0 items-center justify-center rounded-md font-medium text-fg",
-    "transition-colors duration-(--ui-duration-fast) ease-out outline-none",
+    "inline-flex shrink-0 items-center justify-center rounded-(--ui-radius-md) font-medium text-fg",
+    "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none",
     "hover:bg-muted",
-    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+    "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
     "data-pressed:bg-accent data-pressed:text-accent-fg",
     "data-disabled:pointer-events-none data-disabled:opacity-50",
   ],
   variants: {
     /** Square, and the same 32/36/44px as every other control at that size. */
     size: {
-      sm: "size-8 text-sm",
-      md: "size-9 text-sm",
-      lg: "size-11 text-base",
+      sm: "size-(--ui-control-height-sm) text-(length:--ui-text-sm)/(--ui-text-sm--line-height)",
+      md: "size-(--ui-control-height-md) text-(length:--ui-text-sm)/(--ui-text-sm--line-height)",
+      lg: "size-(--ui-control-height-lg) text-(length:--ui-text-base)/(--ui-text-base--line-height)",
     },
   },
   defaultVariants: {

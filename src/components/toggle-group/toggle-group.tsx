@@ -27,7 +27,7 @@ export function ToggleGroup({ className, ...props }: ToggleGroupProps) {
     <BaseToggleGroup
       data-slot="toggle-group"
       className={cn(
-        "inline-flex items-center gap-1 rounded-lg border border-border bg-surface p-1",
+        "inline-flex items-center gap-1 rounded-(--ui-radius-lg) border border-border bg-surface p-1",
         "data-[orientation=vertical]:flex-col",
         className,
       )}

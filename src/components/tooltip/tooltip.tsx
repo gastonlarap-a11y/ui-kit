@@ -48,8 +48,8 @@ export function TooltipContent({
         <BaseTooltip.Popup
           data-slot="tooltip-content"
           className={cn(
-            "max-w-64 rounded-md bg-fg px-2.5 py-1.5 text-xs text-canvas shadow-md",
-            "transition-[opacity,transform] duration-(--ui-duration-fast) ease-out",
+            "max-w-64 rounded-(--ui-radius-md) bg-fg px-2.5 py-1.5 text-(length:--ui-text-xs)/(--ui-text-xs--line-height) text-canvas shadow-(--ui-shadow-md)",
+            "transition-[opacity,transform] duration-(--ui-duration-fast) ease-(--ui-ease-out)",
             "data-ending-style:scale-95 data-ending-style:opacity-0",
             "data-starting-style:scale-95 data-starting-style:opacity-0",
             className,

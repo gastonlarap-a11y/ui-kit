@@ -48,7 +48,7 @@ export function Table({
       <table
         data-slot="table"
         className={cn(
-          "w-full caption-bottom border-collapse text-sm",
+          "w-full caption-bottom border-collapse text-(length:--ui-text-sm)/(--ui-text-sm--line-height)",
           className,
         )}
         {...props}
@@ -95,7 +95,7 @@ export function TableRow({
     <tr
       data-slot="table-row"
       className={cn(
-        "border-b border-border transition-colors duration-(--ui-duration-fast) ease-out hover:bg-muted",
+        "border-b border-border transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) hover:bg-muted",
         className,
       )}
       {...props}
@@ -146,7 +146,10 @@ export function TableCaption({
   return (
     <caption
       data-slot="table-caption"
-      className={cn("mt-3 text-sm text-fg-muted", className)}
+      className={cn(
+        "mt-3 text-(length:--ui-text-sm)/(--ui-text-sm--line-height) text-fg-muted",
+        className,
+      )}
       {...props}
     />
   );

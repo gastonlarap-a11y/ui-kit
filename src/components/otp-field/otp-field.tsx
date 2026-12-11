@@ -81,9 +81,9 @@ function OtpSlot({
           index === 0 ? undefined : `Character ${index + 1} of ${length}`
         }
         className={cn(
-          "size-10 rounded-md border border-border-strong bg-surface text-center text-base text-fg tabular-nums shadow-sm",
-          "transition-[border-color,box-shadow] duration-(--ui-duration-fast) ease-out outline-none",
-          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+          "size-10 rounded-(--ui-radius-md) border border-border-strong bg-surface text-center text-(length:--ui-text-base)/(--ui-text-base--line-height) text-fg tabular-nums shadow-(--ui-shadow-sm)",
+          "transition-[border-color,box-shadow] duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none",
+          "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
           "disabled:cursor-not-allowed disabled:opacity-50",
           "data-invalid:border-danger",
         )}

@@ -95,6 +95,21 @@ const TEXT_PAIRS: Pair[] = [
     read: "color",
     min: 4.5,
   },
+  /* `danger` as ink rather than fill: the `danger-ghost` button, on whatever it sits on. */
+  {
+    name: "danger on surface",
+    sample: "text-danger",
+    against: "bg-surface",
+    read: "color",
+    min: 4.5,
+  },
+  {
+    name: "danger on canvas",
+    sample: "text-danger",
+    against: "bg-canvas",
+    read: "color",
+    min: 4.5,
+  },
   {
     name: "success-fg on success",
     sample: "text-success-fg",

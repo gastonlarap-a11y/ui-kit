@@ -43,7 +43,7 @@ export function FieldsetLegend({
     <BaseFieldset.Legend
       data-slot="fieldset-legend"
       className={cn(
-        "text-sm font-medium text-fg data-disabled:opacity-50",
+        "text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-medium text-fg data-disabled:opacity-50",
         className,
       )}
       {...props}

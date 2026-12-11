@@ -195,10 +195,6 @@ const preview: Preview = {
       source: { transform: withImportLine },
       container: ThemedDocsContainer,
     },
-    options: {
-      /* Guides before the component reference. */
-      storySort: { order: ["Guides", "Atoms", "Molecules"] },
-    },
   },
   decorators: [withTheme],
   tags: ["autodocs"],

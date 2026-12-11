@@ -5,10 +5,10 @@ import { cn } from "../../lib/cn.js";
 
 export const textareaVariants = tv({
   base: [
-    "flex w-full rounded-md border border-border-strong bg-surface text-fg",
+    "flex w-full rounded-(--ui-radius-md) border border-border-strong bg-surface text-fg",
     "placeholder:text-muted-fg",
-    "transition-[border-color,box-shadow] duration-(--ui-duration-fast) ease-out",
-    "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+    "transition-[border-color,box-shadow] duration-(--ui-duration-fast) ease-(--ui-ease-out)",
+    "outline-none focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
     "disabled:cursor-not-allowed disabled:opacity-50",
     "aria-invalid:border-danger aria-invalid:focus-visible:outline-danger",
   ],
@@ -18,9 +18,9 @@ export const textareaVariants = tv({
      * minimum box — matching the single-line controls it sits above in a form.
      */
     size: {
-      sm: "min-h-16 px-3 py-1.5 text-sm",
-      md: "min-h-20 px-3 py-2 text-sm",
-      lg: "min-h-24 px-4 py-2.5 text-base",
+      sm: "min-h-16 px-3 py-1.5 text-(length:--ui-text-sm)/(--ui-text-sm--line-height)",
+      md: "min-h-20 px-3 py-2 text-(length:--ui-text-sm)/(--ui-text-sm--line-height)",
+      lg: "min-h-24 px-4 py-2.5 text-(length:--ui-text-base)/(--ui-text-base--line-height)",
     },
   },
   defaultVariants: {

@@ -40,7 +40,7 @@ export function ScrollArea({
     >
       <BaseScrollArea.Viewport
         data-slot="scroll-area-viewport"
-        className="size-full overscroll-contain rounded-[inherit] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="size-full overscroll-contain rounded-[inherit] outline-none focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring"
       >
         <BaseScrollArea.Content data-slot="scroll-area-content">
           {children}
@@ -72,7 +72,7 @@ function ScrollAreaScrollbar({
         "flex touch-none rounded-full bg-muted/60 p-0.5 select-none",
         /* `delay-300` stays a raw value: it is how long the scrollbar waits before
            fading, not how long the fade takes, so reduced motion has no say in it. */
-        "opacity-0 transition-opacity delay-300 duration-(--ui-duration-fast) ease-out",
+        "opacity-0 transition-opacity delay-300 duration-(--ui-duration-fast) ease-(--ui-ease-out)",
         /* Visible while scrolling or hovering, invisible otherwise — a permanent bar
            is chrome the reader did not ask for. */
         "data-hovering:opacity-100 data-hovering:delay-0 data-scrolling:opacity-100 data-scrolling:delay-0",

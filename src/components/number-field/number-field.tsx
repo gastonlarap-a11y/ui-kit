@@ -32,8 +32,8 @@ export function NumberField({ className, ...props }: NumberFieldProps) {
       <BaseNumberField.Group
         data-slot="number-field-group"
         className={cn(
-          "flex h-9 w-full items-center overflow-hidden rounded-md border border-border-strong bg-surface shadow-sm",
-          "focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring",
+          "flex h-(--ui-control-height-md) w-full items-center overflow-hidden rounded-(--ui-radius-md) border border-border-strong bg-surface shadow-(--ui-shadow-sm)",
+          "focus-within:outline-2 focus-within:outline-offset-(--ui-focus-ring-offset) focus-within:outline-ring",
           "data-disabled:cursor-not-allowed data-disabled:opacity-50",
         )}
       >
@@ -46,7 +46,7 @@ export function NumberField({ className, ...props }: NumberFieldProps) {
 
         <BaseNumberField.Input
           data-slot="number-field-input"
-          className="h-full min-w-0 flex-1 bg-transparent px-3 text-center text-sm text-fg tabular-nums outline-none"
+          className="h-full min-w-0 flex-1 bg-transparent px-3 text-center text-(length:--ui-text-sm)/(--ui-text-sm--line-height) text-fg tabular-nums outline-none"
         />
 
         <BaseNumberField.Increment
@@ -69,7 +69,7 @@ export function NumberField({ className, ...props }: NumberFieldProps) {
 function stepperClasses(side: string): string {
   return cn(
     "flex h-full w-9 shrink-0 items-center justify-center border-border text-fg-muted",
-    "transition-colors duration-(--ui-duration-fast) ease-out hover:bg-muted hover:text-fg",
+    "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) hover:bg-muted hover:text-fg",
     "disabled:pointer-events-none disabled:opacity-50",
     side,
   );
