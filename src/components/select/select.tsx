@@ -99,19 +99,47 @@ export function SelectTrigger({
   );
 }
 
-export type SelectContentProps = ComponentProps<typeof BaseSelect.Popup>;
+type PositionerProps = ComponentProps<typeof BaseSelect.Positioner>;
+
+export interface SelectContentProps extends ComponentProps<
+  typeof BaseSelect.Popup
+> {
+  /**
+   * Whether the list opens over the trigger, with the selected item on the trigger's
+   * text, as a native macOS select does. Defaults to `true`. Pass `false` to open it
+   * beside the trigger, on `side`, as a dropdown. Base UI only aligns for mouse input,
+   * and falls back to `side` on touch or when there is not enough room.
+   */
+  alignItemWithTrigger?: PositionerProps["alignItemWithTrigger"];
+  /**
+   * Which side of the trigger the list opens on when it is not aligned with it.
+   * Defaults to `"bottom"`, and flips to the opposite side when there is no room.
+   */
+  side?: PositionerProps["side"];
+  /** Alignment against the trigger on that side. Defaults to `"center"`. */
+  align?: PositionerProps["align"];
+  /** Gap between the trigger and the list, in pixels. Defaults to `4`. */
+  sideOffset?: PositionerProps["sideOffset"];
+}
 
 /** Bundles the portal, positioner and list so consumers only compose the items. */
 export function SelectContent({
   className,
   children,
+  alignItemWithTrigger,
+  side,
+  align,
+  sideOffset = 4,
   ...props
 }: SelectContentProps) {
   return (
     <BaseSelect.Portal>
       <BaseSelect.Positioner
         data-slot="select-positioner"
-        sideOffset={4}
+        alignItemWithTrigger={alignItemWithTrigger}
+        side={side}
+        align={align}
+        sideOffset={sideOffset}
         className="z-50 outline-none"
       >
         <BaseSelect.Popup
