@@ -1,14 +1,33 @@
 # @galarap/ui
 
-Accessible React component library built on [Base UI](https://base-ui.com) and Tailwind CSS v4.
+[![npm](https://img.shields.io/npm/v/@galarap/ui?color=0a66d8&label=npm)](https://www.npmjs.com/package/@galarap/ui)
+[![CI](https://github.com/gastonlarap-a11y/ui-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/gastonlarap-a11y/ui-kit/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/@galarap/ui?color=555)](https://github.com/gastonlarap-a11y/ui-kit/blob/main/LICENSE)
+
+Accessible React 19 components on [Base UI](https://base-ui.com) and Tailwind CSS v4 —
+measured against WCAG 2.2 AA in every theme, and restyled through CSS custom properties
+instead of class overrides.
 
 **[Browse the components →](https://gastonlarap-a11y.github.io/ui-kit/)**
 
-- **ESM-only**, tree-shakeable, ships `"use client"` boundaries intact for React Server Components.
-- **Two theming axes**: brand palette (`data-theme`) and color scheme (light / dark), independent of each other.
-- **Accessibility is tested, not claimed** — every component is audited with axe on each story.
+![Buttons, form controls, a data table and tabs from @galarap/ui, in light and dark themes across three brand palettes](https://raw.githubusercontent.com/gastonlarap-a11y/ui-kit/main/.github/assets/preview.png)
 
-> Status: pre-release. The public API is not stable until `1.0.0`.
+## Why this kit
+
+- **Accessibility is tested, not claimed.** Every story runs in a real Chromium as an
+  interaction test and an axe audit pinned to WCAG 2.2 AA, in all three brand palettes and
+  both colour schemes. Every documented colour pair is measured for its contrast ratio.
+- **It adapts to your design, not the other way round.** Colours, radii, type and control
+  heights are `--ui-*` custom properties: restate them once and every component follows.
+  Importing the kit never redefines a Tailwind default in your own markup.
+- **It stays out of your way.** No font family, no icon dependency, no CSS reset. ESM-only
+  and tree-shakeable, with `"use client"` boundaries intact for React Server Components.
+- **42 components**, from `Button` and `Select` to `DataTable`, `Combobox` and `Toast` —
+  and headless hooks (`useDataTable`, `useConfirm`) where the behaviour is worth keeping
+  without the markup.
+
+> Status: pre-release. The public API is not stable until `1.0.0`; see the
+> [changelog](https://github.com/gastonlarap-a11y/ui-kit/blob/main/CHANGELOG.md).
 
 ## Install
 
