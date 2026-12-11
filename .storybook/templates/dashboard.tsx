@@ -18,6 +18,7 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
+  CardTitle,
   CommandMenu,
   DropdownMenu,
   DropdownMenuContent,
@@ -283,9 +284,7 @@ export function DashboardPage() {
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 [&>*]:min-w-0">
             <Card className="lg:col-span-2">
               <CardHeader>
-                <h2 className="text-(length:--ui-text-base) leading-none font-semibold">
-                  Recent activity
-                </h2>
+                <CardTitle level={2}>Recent activity</CardTitle>
                 <CardDescription>
                   Payments and plan changes across all customers.
                 </CardDescription>
@@ -338,9 +337,7 @@ export function DashboardPage() {
 
             <Card>
               <CardHeader>
-                <h2 className="text-(length:--ui-text-base) leading-none font-semibold">
-                  Goals
-                </h2>
+                <CardTitle level={2}>Goals</CardTitle>
                 <CardDescription>Quarter to date.</CardDescription>
               </CardHeader>
               <CardContent className="flex flex-col gap-5">

@@ -4,6 +4,7 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
+  CardTitle,
   Field,
   FieldDescription,
   FieldLabel,
@@ -224,10 +225,8 @@ function Section({
   return (
     <Card>
       <CardHeader>
-        {/* `CardTitle` is an `h3`; under the page's `h1` a section title is an `h2`. */}
-        <h2 className="text-(length:--ui-text-base) leading-none font-semibold">
-          {title}
-        </h2>
+        {/* Under the page's `h1`, each card is a section: `h2`, not the default `h3`. */}
+        <CardTitle level={2}>{title}</CardTitle>
         <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">{children}</CardContent>

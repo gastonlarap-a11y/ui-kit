@@ -7,6 +7,7 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
+  CardTitle,
   Field,
   FieldError,
   FieldLabel,
@@ -25,7 +26,7 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 type Step = "credentials" | "code" | "done";
 
-/* `CardTitle` is an `h3`; this card is the page, so its title is the page's `h1`. */
+/* This card is the whole page, so its title is the page's `h1`, a step larger. */
 const TITLE =
   "text-(length:--ui-text-lg)/(--ui-text-lg--line-height) font-semibold tracking-(--ui-text-lg--letter-spacing)";
 
@@ -95,7 +96,9 @@ function CredentialsStep({
   return (
     <>
       <CardHeader>
-        <h1 className={TITLE}>Sign in to Acme</h1>
+        <CardTitle level={1} className={TITLE}>
+          Sign in to Acme
+        </CardTitle>
         <CardDescription>
           Use any email and the password <code>{DEMO_PASSWORD}</code>.
         </CardDescription>
@@ -166,7 +169,9 @@ function CodeStep({
   return (
     <>
       <CardHeader>
-        <h1 className={TITLE}>Check your authenticator</h1>
+        <CardTitle level={1} className={TITLE}>
+          Check your authenticator
+        </CardTitle>
         <CardDescription>
           Enter the six-digit code for {email}. Any code works here.
         </CardDescription>
@@ -195,7 +200,9 @@ function CodeStep({
 function DoneStep({ email }: { email: string }) {
   return (
     <CardHeader>
-      <h1 className={TITLE}>You are signed in</h1>
+      <CardTitle level={1} className={TITLE}>
+        You are signed in
+      </CardTitle>
       <CardDescription>Welcome back, {email}.</CardDescription>
     </CardHeader>
   );

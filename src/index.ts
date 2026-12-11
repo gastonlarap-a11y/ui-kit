@@ -124,6 +124,7 @@ export {
   CardFooter,
   CardHeader,
   CardTitle,
+  type CardTitleProps,
 } from "./components/card/index.js";
 export { Checkbox, type CheckboxProps } from "./components/checkbox/index.js";
 export {

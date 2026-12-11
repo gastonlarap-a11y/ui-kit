@@ -20,11 +20,14 @@ import {
 export function GuideLink({
   to,
   title,
+  level = 3,
   children,
 }: {
   /** The docs page's id without `--docs`, as in its URL: `guides-tokens`. */
   to: string;
   title: string;
+  /** The card title's heading level: `2` right under the page's `h1`, `3` under an `h2`. */
+  level?: 2 | 3;
   children: ReactNode;
 }) {
   return (
@@ -35,7 +38,10 @@ export function GuideLink({
     >
       <Card className="h-full gap-2 p-5 transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) group-hover:border-accent">
         <CardHeader>
-          <CardTitle className="flex items-center justify-between gap-2">
+          <CardTitle
+            level={level}
+            className="flex items-center justify-between gap-2"
+          >
             {title}
             <span
               aria-hidden
