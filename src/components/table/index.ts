@@ -6,5 +6,6 @@ export {
   TableFooter,
   TableHead,
   TableHeader,
+  type TableProps,
   TableRow,
 } from "./table.js";

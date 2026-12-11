@@ -338,6 +338,7 @@ export {
   TableFooter,
   TableHead,
   TableHeader,
+  type TableProps,
   TableRow,
 } from "./components/table/index.js";
 export {
