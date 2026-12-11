@@ -1,5 +1,98 @@
 # @galarap/ui
 
+## 0.5.0
+
+### Minor Changes
+
+- 382b8f8: `Button` gains glyph-only sizes and a quiet destructive variant.
+
+  **`size="icon-sm" | "icon-md" | "icon-lg"`.** Squares whose side is the height of the
+  matching step, so a glyph-only button lines up with the text buttons beside it, and
+  follows `--ui-control-height-*` when a host restates the scale. It has no visible label,
+  so it needs an `aria-label`. While `loading`, the spinner takes the glyph's place instead of
+  sitting next to it, so the square does not grow.
+
+  ```tsx
+  <Button size="icon-sm" variant="ghost" aria-label="Delete row">
+    <TrashIcon aria-hidden />
+  </Button>
+  ```
+
+  **`variant="danger-ghost"`.** Danger-coloured text with no fill, and a 10% danger wash on
+  hover — for the delete in a table row or the remove beside a list item, where a filled red
+  button would shout louder than the screen's actual primary action. `Guides/Tokens` now
+  measures `--ui-danger` as ink: the tightest pair is 5.18:1, on canvas, against the 4.5:1
+  floor.
+
+- 382b8f8: Control heights and the focus-ring offset are now custom properties a host can restate.
+
+  `--ui-control-height-sm|md|lg` (32/36/44px, unchanged) are the three steps of the `size`
+  prop. `Button`, `Input`, `SelectTrigger`, `Toggle`, `NumberField`, the typeahead input
+  group of `Combobox` and `Autocomplete`, and `Toolbar`'s fixed-`sm` items all read them, so
+  an application with a denser design writes
+
+  ```css
+  :root {
+    --ui-control-height-sm: 24px;
+    --ui-control-height-md: 28px;
+    --ui-control-height-lg: 36px;
+  }
+  ```
+
+  once, and every control moves together and keeps lining up with the others.
+  `RestatedScaleMovesEveryControl` in `Guides/Sizing` measures exactly that, and fails if a
+  control goes back to a hard-coded height.
+
+  `--ui-focus-ring-offset` (2px, unchanged) is the gap between a focused control and its
+  2px outline, for hosts whose focus ring sits flush against the control. The inset outlines
+  of the input group's own buttons stay at 1px.
+
+  Nothing renders differently with the defaults.
+
+- 382b8f8: Importing `@galarap/ui/tokens.css` no longer restyles the application around the kit.
+
+  **What was wrong.** The file goes through the host's own Tailwind build, and its `@theme`
+  blocks declared `--radius-sm/md/lg`, `--shadow-sm/md/lg`, `--text-xs` through `--text-2xl`
+  and `--ease-out` — Tailwind's own keys. That did not add the kit's scale next to
+  Tailwind's, it replaced it: every `rounded-md` the host had written for its own markup
+  went from 6px to 10px, every `rounded-lg` from 8px to 14px, and `text-sm`, `shadow-sm`
+  and `ease-out` changed the same way. A real application measured 238 `rounded-md` and 72
+  `rounded-lg` that would have moved. `:root { color-scheme: light }` also overrode a host's
+  own `color-scheme: light dark`.
+
+  **What changed.** The scale moved into plain custom properties that only the kit's
+  components read — `--ui-radius-sm|md|lg`, `--ui-shadow-sm|md|lg` (unchanged names),
+  `--ui-text-xs|sm|base|lg` with their `--line-height` and `--letter-spacing`, and
+  `--ui-ease-out` — consumed as `rounded-(--ui-radius-md)`,
+  `text-(length:--ui-text-sm)/(--ui-text-sm--line-height)` and so on. `tokens.css` keeps
+  only the colour utilities in `@theme` (`bg-surface`, `text-fg-muted`, `border-border-strong`,
+  …), which are names Tailwind's palette does not have. `:root` no longer sets
+  `color-scheme`; `.dark` still does. No component changes size, radius, type or motion —
+  `Guides/Host` measures both halves.
+
+  **Migrating.** Only markup of your own that relied on the old redefinitions is affected:
+  a `rounded-md` that was meant to match the kit's 10px now gets Tailwind's 6px. Write
+  `rounded-(--ui-radius-md)`, `shadow-(--ui-shadow-md)` or
+  `text-(length:--ui-text-sm)/(--ui-text-sm--line-height)` to keep the kit's value.
+  `text-xl` and `text-2xl` had no kit consumer and have no `--ui-*` replacement.
+
+  **New: the scale is restatable.** Because the values are custom properties, a host with a
+  denser design restates them in one `:root` block — `--ui-radius-md: 6px;
+--ui-text-sm: 13px;` — and the components follow without a `className` per call site.
+
+### Patch Changes
+
+- 382b8f8: Raise the floor of the three runtime dependencies: `@base-ui/react` to `^1.9.0`,
+  `tailwind-merge` to `^3.7.3` and `tailwind-variants` to `^4.1.0`.
+
+  Nothing a consumer writes changes. `tailwind-variants` 4 compiles its class merging in
+  and no longer lists `tailwind-merge` or `tailwindcss` as peers; `cn()` still uses
+  `tailwind-merge` directly, which is why it stays a dependency. The emitted JavaScript is
+  byte-identical. The emitted declarations of the seven `*Variants` exports
+  (`alertVariants`, `badgeVariants`, `buttonVariants`, …) now type each variant's class
+  string as `string` instead of its literal value, which no consumer could have relied on
+  without depending on the exact classes.
+
 ## 0.4.0
 
 ### Minor Changes
