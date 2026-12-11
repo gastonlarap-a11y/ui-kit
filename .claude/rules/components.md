@@ -36,10 +36,11 @@ style preference.
   `ToolbarItemsAreFixedAtSmall` in `Guides/Sizing` measures it next to a `Button size="sm"`.
 - **Logical properties, not physical ones.** `ps-*`/`pe-*`, `ms-*`/`me-*`, `inset-s-*`/
   `inset-e-*`, `border-s`/`border-e`, `rounded-s-*`/`rounded-e-*`, `text-start`/`text-end`.
-  Four things have no logical form and need an explicit `rtl:` variant instead — a
-  `translate-x`, an entry animation that slides from an edge, a glyph that means
-  previous/next, and `space-x-*` (which compiles to a physical margin). `Guides/Direction`
-  asserts the swap; a `pr-*` slipping back in fails there.
+  Three things have no logical form and need an explicit `rtl:` variant instead — a
+  `translate-x`, an entry animation that slides from an edge, and a glyph that means
+  previous/next. `space-x-*` is not one of them: Tailwind v4 compiles it to
+  `margin-inline-*`, and an `rtl:space-x-reverse` on top pushes the first child out of
+  its box. `Guides/Direction` asserts the swap; a `pr-*` slipping back in fails there.
 - **`tv()` only when the component has real variants**, exported as `<name>Variants`
   alongside the component. Otherwise compose classes with `cn()` from `src/lib/cn.js`.
   A consumer's `className` must always win: it is the last argument to `tv()`/`cn()`.
