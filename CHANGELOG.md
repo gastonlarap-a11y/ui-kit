@@ -1,5 +1,48 @@
 # @galarap/ui
 
+## 0.6.0
+
+### Minor Changes
+
+- c79861e: Three more Base UI primitives, wrapped:
+
+  - `Menubar` and `MenubarTrigger` — a row of menus, as in a desktop application. Each menu is an ordinary `DropdownMenu` whose trigger is a `MenubarTrigger`; the arrow keys move between them.
+  - `NavigationMenu` with `NavigationMenuList`, `Item`, `Trigger`, `Content` and `Link` — a site's top navigation with panels of links. The portal, positioner, popup and viewport are bundled, and `NavigationMenuLink`'s `active` sets `aria-current="page"`.
+  - `PreviewCard` with `PreviewCardTrigger` and `PreviewCardContent` — a preview of where a link leads, on hover. It is a visual extra for pointer users only, so the link must stand on its own.
+
+- c79861e: Three small atoms:
+
+  - `Breadcrumb` with `BreadcrumbList`, `Item`, `Link`, `Page`, `Separator` and `Ellipsis` — a named `<nav>` around an ordered list. `BreadcrumbPage` carries `aria-current="page"`, the separator is hidden from assistive tech and mirrors in right-to-left documents, and `BreadcrumbLink` takes `render` for your router's link.
+  - `Kbd` and `KbdGroup` — keys and shortcuts, in the host's typeface rather than the browser's monospace.
+  - `Spinner` — an indeterminate `role="status"` with a `label` (default `"Loading"`), three sizes and the colour of the text around it. Under reduced motion it slows down rather than stopping.
+
+- c79861e: `Button` gains `success` and `warning` variants, for an action whose outcome has a colour of its own — approve a deploy, proceed despite a warning. Both read the existing `success`/`warning` tokens, whose ink-on-fill ratios `Guides/Tokens` already measures in all six theme combinations.
+- c79861e: `CardTitle` takes a `level` prop (1–6, default 3), so a card that is a section of the page can title it with an `h2`, and a card that is the whole page — a sign-in form — with its `h1`. The default keeps today's `h3`, and the size does not change with the level.
+- c79861e: New `ContextMenu`: a menu that opens at the pointer on right click or long press, wrapping Base UI's `ContextMenu`. Its items, groups, checkbox items and separators look and behave like `DropdownMenu`'s. A context menu is a shortcut, never the only way in — keep every action reachable from a visible control too.
+- c79861e: `Dialog` grows three pieces:
+
+  - `DialogContent` takes a `size` — `sm`, `md`, `lg`, `xl` — read from the new `--ui-dialog-width-*` tokens (24, 28, 32 and 42rem). `md` is the default and is the 28rem the dialog always had, so nothing changes unless you pass it. `dialogContentVariants` is exported alongside.
+  - `DialogHeader` groups the title and description.
+  - `DialogCloseButton` is the corner X: a real `Dialog.Close` with an accessible name (`label`, default `"Close"`) that sits on the trailing edge and hands focus back to the trigger. The header leaves room for it only when it is there.
+
+- c79861e: A new layer of ready-made organisms, each with the behaviour in a headless hook you can keep if you rebuild the markup:
+
+  - `AppShell` — a sidebar of navigation beside a sticky header and the page. On desktop the sidebar collapses to a rail of icons whose labels become tooltips; below `md` it opens as a drawer. ⌘B / Ctrl+B toggles it, except while typing in a field. Controlled or uncontrolled; persisting the state is left to the application. The behaviour is `useAppShell`.
+  - `CommandMenu` — a ⌘K / Ctrl+K palette: a `Dialog` around Base UI's `Autocomplete` rendered inline. Filters by label and keyword, ignoring case and accents; the first match is highlighted, Enter runs it and the menu closes. The behaviour is `useCommandMenu`, and the filter is `filterCommandGroups`.
+  - `PageHeader` — breadcrumb, `h1`, description and actions; the actions drop below the title when the header itself runs out of width.
+  - `EmptyState` — icon, heading at the level you choose, description and actions, for a list or page with nothing in it yet.
+
+  New tokens: `--ui-text-2xl` (with its line height and letter spacing) for a page title, and `--ui-sidebar-width` / `--ui-sidebar-width-collapsed`.
+
+- c79861e: `Pagination` takes a `compact` prop for containers too narrow for the page numbers — a card, a sidebar, a phone with `showEdges`. It replaces the numbers with a "Page 2 of 10" status between the arrows, which keep working exactly as before. It is a prop rather than a breakpoint because what runs out is the container's width, which a viewport query cannot see.
+- c79861e: `Table` takes `containerProps` for the scroll box around the table. A wide table with nothing focusable in its cells can now be one named tab stop — `containerProps={{ tabIndex: 0, role: "region", "aria-label": "…" }}` — since not every browser focuses scroll boxes on its own, and Safari does not. The box also draws the kit's focus ring when it has keyboard focus.
+- c79861e: `TooltipContent` takes `side`, `align` and `sideOffset`, passed to the positioner. `side` defaults to `"top"` as before; `"inline-end"` suits a rail of icons, where a tooltip above would cover the item before it.
+
+### Patch Changes
+
+- c79861e: `Combobox` is now generic over its item value, like Base UI's own root. `ComboboxProps` used to be `ComponentProps<typeof Root>`, which collapsed the generics to `unknown`, so `value` and `onValueChange` were typed `unknown` for consumers.
+- c79861e: `Table`'s scroll container is now `position: relative`. A visually hidden header — `sr-only` is `position: absolute` — used to escape the container's clip and widen the whole page on a phone; `DataTable`'s actions column was enough to push a 320px page out to 463px.
+
 ## 0.5.2
 
 ### Patch Changes
