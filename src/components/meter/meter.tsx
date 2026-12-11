@@ -43,7 +43,7 @@ export function Meter({ className, label, showValue, ...props }: MeterProps) {
       {...props}
     >
       {label || showValue ? (
-        <div className="flex items-center justify-between gap-2 text-sm">
+        <div className="flex items-center justify-between gap-2 text-(length:--ui-text-sm)/(--ui-text-sm--line-height)">
           {label ? (
             <BaseMeter.Label
               data-slot="meter-label"
@@ -67,7 +67,7 @@ export function Meter({ className, label, showValue, ...props }: MeterProps) {
       >
         <BaseMeter.Indicator
           data-slot="meter-indicator"
-          className="h-full bg-accent transition-[width] duration-(--ui-duration-slow) ease-out"
+          className="h-full bg-accent transition-[width] duration-(--ui-duration-slow) ease-(--ui-ease-out)"
         />
       </BaseMeter.Track>
     </BaseMeter.Root>

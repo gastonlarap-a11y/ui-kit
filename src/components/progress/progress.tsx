@@ -38,7 +38,7 @@ export function Progress({
       {...props}
     >
       {(label || showValue) && (
-        <div className="flex items-center justify-between gap-2 text-sm">
+        <div className="flex items-center justify-between gap-2 text-(length:--ui-text-sm)/(--ui-text-sm--line-height)">
           {label ? (
             <BaseProgress.Label
               data-slot="progress-label"
@@ -61,7 +61,7 @@ export function Progress({
       >
         <BaseProgress.Indicator
           data-slot="progress-indicator"
-          className="h-full bg-accent transition-[width] duration-(--ui-duration-slow) ease-out"
+          className="h-full bg-accent transition-[width] duration-(--ui-duration-slow) ease-(--ui-ease-out)"
         />
       </BaseProgress.Track>
     </BaseProgress.Root>

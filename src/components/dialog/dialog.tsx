@@ -59,7 +59,7 @@ export function DialogContent({
         data-slot="dialog-backdrop"
         className={cn(
           "fixed inset-0 bg-scrim",
-          "transition-opacity duration-(--ui-duration-base) ease-out",
+          "transition-opacity duration-(--ui-duration-base) ease-(--ui-ease-out)",
           "data-ending-style:opacity-0 data-starting-style:opacity-0",
         )}
       />
@@ -70,8 +70,8 @@ export function DialogContent({
         <BaseDialog.Popup
           data-slot="dialog-content"
           className={cn(
-            "flex w-full max-w-md flex-col gap-4 rounded-lg border border-border bg-surface-overlay p-6 text-fg shadow-lg",
-            "transition-[opacity,transform] duration-(--ui-duration-base) ease-out",
+            "flex w-full max-w-md flex-col gap-4 rounded-(--ui-radius-lg) border border-border bg-surface-overlay p-6 text-fg shadow-(--ui-shadow-lg)",
+            "transition-[opacity,transform] duration-(--ui-duration-base) ease-(--ui-ease-out)",
             "data-ending-style:scale-95 data-ending-style:opacity-0",
             "data-starting-style:scale-95 data-starting-style:opacity-0",
             className,
@@ -92,7 +92,10 @@ export function DialogTitle({
   return (
     <BaseDialog.Title
       data-slot="dialog-title"
-      className={cn("text-lg leading-none font-semibold", className)}
+      className={cn(
+        "text-(length:--ui-text-lg) leading-none font-semibold tracking-(--ui-text-lg--letter-spacing)",
+        className,
+      )}
       {...props}
     />
   );
@@ -105,7 +108,10 @@ export function DialogDescription({
   return (
     <BaseDialog.Description
       data-slot="dialog-description"
-      className={cn("text-sm text-fg-muted", className)}
+      className={cn(
+        "text-(length:--ui-text-sm)/(--ui-text-sm--line-height) text-fg-muted",
+        className,
+      )}
       {...props}
     />
   );

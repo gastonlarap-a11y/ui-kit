@@ -16,26 +16,26 @@
  */
 
 export const inputGroupClasses = [
-  "flex h-9 w-full items-center gap-1 rounded-md border border-border-strong bg-surface px-3 shadow-sm",
-  "transition-[border-color,box-shadow] duration-(--ui-duration-fast) ease-out",
-  "focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring",
+  "flex h-(--ui-control-height-md) w-full items-center gap-1 rounded-(--ui-radius-md) border border-border-strong bg-surface px-3 shadow-(--ui-shadow-sm)",
+  "transition-[border-color,box-shadow] duration-(--ui-duration-fast) ease-(--ui-ease-out)",
+  "focus-within:outline-2 focus-within:outline-offset-(--ui-focus-ring-offset) focus-within:outline-ring",
   "data-disabled:cursor-not-allowed data-disabled:opacity-50",
   "data-invalid:border-danger",
 ];
 
 export const textInputClasses =
-  "h-full min-w-0 flex-1 bg-transparent text-sm text-fg outline-none placeholder:text-muted-fg";
+  "h-full min-w-0 flex-1 bg-transparent text-(length:--ui-text-sm)/(--ui-text-sm--line-height) text-fg outline-none placeholder:text-muted-fg";
 
 export const iconButtonClasses = [
-  "flex size-6 shrink-0 items-center justify-center rounded-sm text-fg-muted",
-  "transition-colors duration-(--ui-duration-fast) ease-out outline-none hover:text-fg",
+  "flex size-6 shrink-0 items-center justify-center rounded-(--ui-radius-sm) text-fg-muted",
+  "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none hover:text-fg",
   "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring",
 ];
 
 /** What a popup is made of, with no opinion about how big it is. */
 export const popupSurfaceClasses = [
-  "rounded-md border border-border bg-surface-overlay p-1 text-fg shadow-lg",
-  "transition-[opacity,transform] duration-(--ui-duration-fast) ease-out",
+  "rounded-(--ui-radius-md) border border-border bg-surface-overlay p-1 text-fg shadow-(--ui-shadow-lg)",
+  "transition-[opacity,transform] duration-(--ui-duration-fast) ease-(--ui-ease-out)",
   "data-ending-style:scale-95 data-ending-style:opacity-0",
   "data-starting-style:scale-95 data-starting-style:opacity-0",
 ];
@@ -59,12 +59,13 @@ export const popupClasses = [
 ];
 
 export const itemClasses = [
-  "flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none",
+  "flex cursor-default items-center gap-2 rounded-(--ui-radius-sm) px-2 py-1.5 text-(length:--ui-text-sm)/(--ui-text-sm--line-height) outline-none",
   "data-highlighted:bg-muted data-highlighted:text-fg",
   "data-disabled:pointer-events-none data-disabled:opacity-50",
 ];
 
-export const emptyClasses = "px-2 py-3 text-center text-sm text-fg-muted";
+export const emptyClasses =
+  "px-2 py-3 text-center text-(length:--ui-text-sm)/(--ui-text-sm--line-height) text-fg-muted";
 
 export const groupLabelClasses =
-  "px-2 py-1.5 text-xs font-medium text-fg-muted";
+  "px-2 py-1.5 text-(length:--ui-text-xs)/(--ui-text-xs--line-height) font-medium text-fg-muted";

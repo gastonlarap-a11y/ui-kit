@@ -121,7 +121,7 @@ export function DrawerContent({
         data-slot="drawer-backdrop"
         className={cn(
           "fixed inset-0 bg-scrim",
-          "transition-opacity duration-(--ui-duration-base) ease-out",
+          "transition-opacity duration-(--ui-duration-base) ease-(--ui-ease-out)",
           "data-ending-style:opacity-0 data-starting-style:opacity-0",
         )}
       />
@@ -132,8 +132,8 @@ export function DrawerContent({
         <BaseDrawer.Popup
           data-slot="drawer-content"
           className={cn(
-            "flex flex-col gap-4 border-border bg-surface-overlay p-6 text-fg shadow-lg",
-            "transition-transform duration-(--ui-duration-base) ease-out",
+            "flex flex-col gap-4 border-border bg-surface-overlay p-6 text-fg shadow-(--ui-shadow-lg)",
+            "transition-transform duration-(--ui-duration-base) ease-(--ui-ease-out)",
             popupBySide[side],
             className,
           )}
@@ -170,12 +170,12 @@ const viewportBySide = {
 } as const;
 
 const popupBySide = {
-  bottom: "max-h-[85vh] w-full rounded-t-lg border-t",
-  top: "max-h-[85vh] w-full rounded-b-lg border-b",
-  start: "h-full w-80 max-w-[85vw] rounded-e-lg border-e",
-  end: "h-full w-80 max-w-[85vw] rounded-s-lg border-s",
-  left: "h-full w-80 max-w-[85vw] rounded-r-lg border-r",
-  right: "h-full w-80 max-w-[85vw] rounded-l-lg border-l",
+  bottom: "max-h-[85vh] w-full rounded-t-(--ui-radius-lg) border-t",
+  top: "max-h-[85vh] w-full rounded-b-(--ui-radius-lg) border-b",
+  start: "h-full w-80 max-w-[85vw] rounded-e-(--ui-radius-lg) border-e",
+  end: "h-full w-80 max-w-[85vw] rounded-s-(--ui-radius-lg) border-s",
+  left: "h-full w-80 max-w-[85vw] rounded-r-(--ui-radius-lg) border-r",
+  right: "h-full w-80 max-w-[85vw] rounded-l-(--ui-radius-lg) border-l",
 } as const;
 
 export function DrawerTitle({
@@ -185,7 +185,10 @@ export function DrawerTitle({
   return (
     <BaseDrawer.Title
       data-slot="drawer-title"
-      className={cn("text-lg leading-none font-semibold", className)}
+      className={cn(
+        "text-(length:--ui-text-lg) leading-none font-semibold tracking-(--ui-text-lg--letter-spacing)",
+        className,
+      )}
       {...props}
     />
   );
@@ -198,7 +201,10 @@ export function DrawerDescription({
   return (
     <BaseDrawer.Description
       data-slot="drawer-description"
-      className={cn("text-sm text-fg-muted", className)}
+      className={cn(
+        "text-(length:--ui-text-sm)/(--ui-text-sm--line-height) text-fg-muted",
+        className,
+      )}
       {...props}
     />
   );

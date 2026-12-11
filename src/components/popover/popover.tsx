@@ -54,8 +54,8 @@ export function PopoverContent({
         <BasePopover.Popup
           data-slot="popover-content"
           className={cn(
-            "flex w-72 flex-col gap-2 rounded-lg border border-border bg-surface-overlay p-4 text-fg shadow-lg",
-            "transition-[opacity,transform] duration-(--ui-duration-fast) ease-out",
+            "flex w-72 flex-col gap-2 rounded-(--ui-radius-lg) border border-border bg-surface-overlay p-4 text-fg shadow-(--ui-shadow-lg)",
+            "transition-[opacity,transform] duration-(--ui-duration-fast) ease-(--ui-ease-out)",
             "data-ending-style:scale-95 data-ending-style:opacity-0",
             "data-starting-style:scale-95 data-starting-style:opacity-0",
             className,
@@ -76,7 +76,10 @@ export function PopoverTitle({
   return (
     <BasePopover.Title
       data-slot="popover-title"
-      className={cn("text-sm leading-none font-semibold", className)}
+      className={cn(
+        "text-(length:--ui-text-sm) leading-none font-semibold",
+        className,
+      )}
       {...props}
     />
   );
@@ -89,7 +92,10 @@ export function PopoverDescription({
   return (
     <BasePopover.Description
       data-slot="popover-description"
-      className={cn("text-sm text-fg-muted", className)}
+      className={cn(
+        "text-(length:--ui-text-sm)/(--ui-text-sm--line-height) text-fg-muted",
+        className,
+      )}
       {...props}
     />
   );

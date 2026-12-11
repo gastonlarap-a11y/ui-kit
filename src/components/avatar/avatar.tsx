@@ -106,7 +106,7 @@ export function AvatarGroup({
       {overflow > 0 ? (
         <span
           data-slot="avatar-group-overflow"
-          className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-medium text-muted-fg tabular-nums ring-2 ring-surface"
+          className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-medium text-muted-fg tabular-nums ring-2 ring-surface"
         >
           +{overflow}
         </span>
@@ -124,7 +124,7 @@ export function AvatarFallback({
     <BaseAvatar.Fallback
       data-slot="avatar-fallback"
       className={cn(
-        "flex size-full items-center justify-center text-sm font-medium text-muted-fg",
+        "flex size-full items-center justify-center text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-medium text-muted-fg",
         className,
       )}
       {...props}

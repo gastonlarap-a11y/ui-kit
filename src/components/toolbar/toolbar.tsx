@@ -30,7 +30,7 @@ export function Toolbar({ className, ...props }: ToolbarProps) {
     <BaseToolbar.Root
       data-slot="toolbar"
       className={cn(
-        "flex items-center gap-1 rounded-lg border border-border bg-surface p-1",
+        "flex items-center gap-1 rounded-(--ui-radius-lg) border border-border bg-surface p-1",
         "data-[orientation=vertical]:flex-col",
         className,
       )}
@@ -62,9 +62,9 @@ export function ToolbarLink({
       className={composedClassName(
         props.render,
         [
-          "inline-flex h-8 shrink-0 items-center rounded-md px-3 text-sm font-medium text-fg underline-offset-4",
-          "transition-colors duration-(--ui-duration-fast) ease-out outline-none hover:underline",
-          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+          "inline-flex h-(--ui-control-height-sm) shrink-0 items-center rounded-(--ui-radius-md) px-3 text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-medium text-fg underline-offset-4",
+          "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none hover:underline",
+          "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
         ],
         className,
       )}
@@ -74,9 +74,9 @@ export function ToolbarLink({
 }
 
 const toolbarItemClasses = [
-  "inline-flex h-8 shrink-0 items-center justify-center gap-2 rounded-md px-3 text-sm font-medium text-fg",
-  "transition-colors duration-(--ui-duration-fast) ease-out outline-none hover:bg-muted",
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+  "inline-flex h-(--ui-control-height-sm) shrink-0 items-center justify-center gap-2 rounded-(--ui-radius-md) px-3 text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-medium text-fg",
+  "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none hover:bg-muted",
+  "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
   "data-disabled:pointer-events-none data-disabled:opacity-50",
 ];
 

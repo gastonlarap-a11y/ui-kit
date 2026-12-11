@@ -25,7 +25,7 @@ npm as `@galarap/ui`, documented as a Storybook site on GitHub Pages.
 `tsc` is **7.0.2**, the Go compiler — it runs `typecheck` and `build:types`, and it is 4x
 faster on this repo (1.70s → 0.41s). The bare name `typescript` resolves to a **6.0.2**
 shim, because TS 7.0 exposes no stable programmatic API until 7.1 and `typescript-eslint`,
-`react-docgen-typescript` and `tsup` can only consume TS 6. `tsc6` is that compiler's
+Storybook 11's server-side docgen and `tsup` can only consume TS 6. `tsc6` is that compiler's
 binary, kept as the escape hatch.
 
 Two consequences worth knowing before they surprise you:
@@ -48,6 +48,11 @@ Do not "simplify" this to a single `typescript` dependency until 7.1 lands the A
   `tsup --no-bundle` output valid ESM instead of bundler-only output.
 - Colors come from the semantic tokens (`bg-surface`, `text-fg-muted`, …), never from a raw
   Tailwind palette color.
+- Scales come from `--ui-*` custom properties, never from a Tailwind default key:
+  `rounded-(--ui-radius-md)`, `shadow-(--ui-shadow-sm)`,
+  `text-(length:--ui-text-sm)/(--ui-text-sm--line-height)`, `ease-(--ui-ease-out)`,
+  `h-(--ui-control-height-md)`. `tokens.css` goes through the host's Tailwind build, so a
+  `--radius-md` declared there would restyle every `rounded-md` the host wrote itself.
 - Never impose a font family and never add an icon dependency: the kit inherits the host
   application's typography and draws its few glyphs inline.
 
@@ -67,10 +72,11 @@ Do not "simplify" this to a single `typescript` dependency until 7.1 lands the A
   the wrapper wins and silently overrides it — this produced a real contrast failure in
   `Toolbar`. `DialogTrigger` is the pattern to copy: behaviour only, no styling.
 - Nothing runs on import: `bundle: false`, `sideEffects` limited to CSS, no module-level state.
-- Tests sit with the unit of change: each component's own `.stories.tsx`, plus three
+- Tests sit with the unit of change: each component's own `.stories.tsx`, plus four
   cross-cutting guides in `src/docs/` that measure what no single component can:
-  `Guides/Tokens` (every colour pair's WCAG ratio), `Guides/Sizing` (control heights agree)
-  and `Guides/Direction` (the layout mirrors under `dir="rtl"`).
+  `Guides/Tokens` (every colour pair's WCAG ratio), `Guides/Sizing` (control heights agree,
+  and follow a restated scale), `Guides/Direction` (the layout mirrors under `dir="rtl"`)
+  and `Guides/Host` (importing the kit leaves the host's own Tailwind utilities alone).
 - Pre-1.0: the public API is not stable until `1.0.0`. Breaking changes are majors, and
   anything removed is deprecated first.
 

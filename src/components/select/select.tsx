@@ -36,18 +36,18 @@ export function Select(props: SelectProps) {
 
 export const selectTriggerVariants = tv({
   base: [
-    "flex w-full items-center justify-between gap-2 rounded-md border border-border-strong bg-surface text-fg shadow-sm",
-    "transition-colors duration-(--ui-duration-fast) ease-out outline-none",
-    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+    "flex w-full items-center justify-between gap-2 rounded-(--ui-radius-md) border border-border-strong bg-surface text-fg shadow-(--ui-shadow-sm)",
+    "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none",
+    "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
     "data-disabled:cursor-not-allowed data-disabled:opacity-50",
     "data-invalid:border-danger",
   ],
   variants: {
     /** The same 32/36/44px as `Input`, so the two line up in a form row. */
     size: {
-      sm: "h-8 px-3 text-sm",
-      md: "h-9 px-3 text-sm",
-      lg: "h-11 px-4 text-base",
+      sm: "h-(--ui-control-height-sm) px-3 text-(length:--ui-text-sm)/(--ui-text-sm--line-height)",
+      md: "h-(--ui-control-height-md) px-3 text-(length:--ui-text-sm)/(--ui-text-sm--line-height)",
+      lg: "h-(--ui-control-height-lg) px-4 text-(length:--ui-text-base)/(--ui-text-base--line-height)",
     },
   },
   defaultVariants: {
@@ -161,7 +161,10 @@ export function SelectGroupLabel({
   return (
     <BaseSelect.GroupLabel
       data-slot="select-group-label"
-      className={cn("px-2 py-1.5 text-xs font-medium text-fg-muted", className)}
+      className={cn(
+        "px-2 py-1.5 text-(length:--ui-text-xs)/(--ui-text-xs--line-height) font-medium text-fg-muted",
+        className,
+      )}
       {...props}
     />
   );

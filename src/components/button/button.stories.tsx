@@ -7,6 +7,24 @@ import {
 } from "../../../.storybook/arg-types.js";
 import { Button } from "./button.js";
 
+/** A stand-in glyph: the kit ships no icon set, so a story draws its own. */
+function TrashGlyph() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="size-4"
+      aria-hidden
+    >
+      <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
+    </svg>
+  );
+}
+
 const meta = {
   title: "Atoms/Button",
   component: Button,
@@ -20,13 +38,16 @@ const meta = {
   },
   argTypes: {
     variant: variantArgType(
-      ["solid", "outline", "ghost", "danger"],
+      ["solid", "outline", "ghost", "danger", "danger-ghost"],
       "Visual weight. `solid` for the one primary action on the screen, `outline` and " +
-        "`ghost` for secondary ones, `danger` for destructive actions.",
+        "`ghost` for secondary ones, `danger` for destructive actions, and " +
+        "`danger-ghost` for a destructive action that is not the point of the screen.",
     ),
     size: variantArgType(
-      ["sm", "md", "lg"],
-      "Control height. `md` is the default; `sm` suits dense toolbars and table rows.",
+      ["sm", "md", "lg", "icon-sm", "icon-md", "icon-lg"],
+      "Control height. `md` is the default; `sm` suits dense toolbars and table rows. " +
+        "The `icon-*` steps are squares of the same heights, for a glyph-only button " +
+        "that needs an `aria-label`.",
     ),
     loading: {
       description:
@@ -57,6 +78,9 @@ export const Variants: Story = {
       <Button {...args} variant="danger">
         Danger
       </Button>
+      <Button {...args} variant="danger-ghost">
+        Danger ghost
+      </Button>
     </div>
   ),
 };
@@ -75,6 +99,103 @@ export const Sizes: Story = {
       </Button>
     </div>
   ),
+};
+
+/**
+ * A glyph-only button. The square matches the height of the same step, so it lines up
+ * with text buttons in a row; the `aria-label` is what names it.
+ */
+export const IconOnly: Story = {
+  parameters: {
+    docs: {
+      source: {
+        code: [
+          '<Button size="icon-sm" variant="ghost" aria-label="Delete row">',
+          "  <TrashIcon aria-hidden />",
+          "</Button>",
+        ].join("\n"),
+      },
+    },
+  },
+  render: (args) => (
+    <div className="flex flex-wrap items-center gap-3">
+      {(["sm", "md", "lg"] as const).map((step) => (
+        <div key={step} className="flex items-center gap-2">
+          <Button {...args} size={step}>
+            Save
+          </Button>
+          <Button
+            {...args}
+            size={`icon-${step}`}
+            variant="danger-ghost"
+            aria-label={`Delete ${step}`}
+          >
+            <TrashGlyph />
+          </Button>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+/** Behaviour check, not a usage example — kept out of the docs page. */
+export const IconSizesAreSquaresOfTheirStep: Story = {
+  tags: ["!autodocs"],
+  render: IconOnly.render,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const texts = canvas.getAllByRole("button", { name: "Save" });
+    const mismatches: string[] = [];
+
+    (["sm", "md", "lg"] as const).forEach((step, index) => {
+      const icon = canvas.getByRole("button", { name: `Delete ${step}` });
+      const box = icon.getBoundingClientRect();
+      const textHeight = Math.round(
+        (texts[index] as HTMLElement).getBoundingClientRect().height,
+      );
+      if (Math.round(box.width) !== Math.round(box.height)) {
+        mismatches.push(`icon-${step}: ${box.width}x${box.height}, not square`);
+      }
+      if (Math.round(box.height) !== textHeight) {
+        mismatches.push(
+          `icon-${step}: ${Math.round(box.height)}px beside a ${textHeight}px ${step} button`,
+        );
+      }
+    });
+
+    await expect(mismatches).toEqual([]);
+  },
+};
+
+/** Behaviour check, not a usage example — kept out of the docs page. */
+export const IconButtonLoadingSwapsTheGlyph: Story = {
+  tags: ["!autodocs"],
+  render: (args) => (
+    <Button
+      {...args}
+      size="icon-md"
+      variant="ghost"
+      loading
+      aria-label="Delete row"
+    >
+      <TrashGlyph />
+    </Button>
+  ),
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole("button", {
+      name: "Delete row",
+    });
+    const box = button.getBoundingClientRect();
+
+    await expect(button).toBeDisabled();
+    await expect(button).toHaveAttribute("aria-busy", "true");
+    // One glyph, the spinner, and a square that did not grow to hold two.
+    await expect(button.querySelectorAll("svg")).toHaveLength(1);
+    await expect(
+      button.querySelector('[data-slot="button-spinner"]'),
+    ).not.toBeNull();
+    await expect(Math.round(box.width)).toBe(Math.round(box.height));
+  },
 };
 
 export const Loading: Story = {
@@ -176,6 +297,16 @@ export const ThemeMatrix: Story = {
                 </Button>
                 <Button {...args} variant="outline">
                   {brand}
+                </Button>
+                {/* Named apart from the brand so the index-based lookups below keep
+                    addressing the solid and outline buttons. */}
+                <Button
+                  {...args}
+                  variant="danger-ghost"
+                  size="icon-md"
+                  aria-label={`Delete ${brand}`}
+                >
+                  <TrashGlyph />
                 </Button>
               </div>
             ))}

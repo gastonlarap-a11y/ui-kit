@@ -149,8 +149,9 @@ export const ControlsOfOneSizeAlign: Story = {
  * Behaviour check, not a usage example — kept out of the docs page.
  *
  * `Toolbar` is the one place in the kit where the scale is honoured without a `size` prop.
- * Its items write `h-8` directly and take no `size`, deliberately: a toolbar is a dense row
- * of icon-sized actions and there is no second size for it to be. What was missing is that
+ * Its items read the `sm` step (`h-(--ui-control-height-sm)`) and take no `size`,
+ * deliberately: a toolbar is a dense row of icon-sized actions and there is no second
+ * size for it to be. What was missing is that
  * 32px was a coincidence rather than a contract — nothing connected `ToolbarButton` to
  * `Button` `sm`, so either could have moved without the other noticing.
  *
@@ -193,6 +194,83 @@ export const ToolbarItemsAreFixedAtSmall: Story = {
       if (height !== HEIGHTS.sm) {
         mismatches.push(`${name}: ${height}px, expected ${HEIGHTS.sm}px`);
       }
+    }
+
+    await expect(mismatches).toEqual([]);
+  },
+};
+
+/** A denser scale than the kit's, of the kind a desktop application might restate. */
+const COMPACT: Record<(typeof SIZES)[number], number> = {
+  sm: 24,
+  md: 28,
+  lg: 36,
+};
+
+/**
+ * Behaviour check, not a usage example — kept out of the docs page.
+ *
+ * The heights are `--ui-control-height-sm|md|lg`, not classes, so a host can restate them
+ * once for its own density. This proves the restatement reaches every control that has to
+ * line up — including `Toolbar`, which reads the `sm` step without taking a `size` — so a
+ * control that went back to a hard-coded `h-9` would be the one left standing tall.
+ */
+export const RestatedScaleMovesEveryControl: Story = {
+  tags: ["!autodocs"],
+  render: () => (
+    <div
+      className="flex flex-col gap-4"
+      style={
+        {
+          "--ui-control-height-sm": `${COMPACT.sm}px`,
+          "--ui-control-height-md": `${COMPACT.md}px`,
+          "--ui-control-height-lg": `${COMPACT.lg}px`,
+        } as React.CSSProperties
+      }
+    >
+      {SIZES.map((size) => (
+        <Row key={size} size={size} />
+      ))}
+      <Toolbar aria-label="Compact toolbar">
+        <ToolbarButton>Bold</ToolbarButton>
+      </Toolbar>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const mismatches: string[] = [];
+
+    for (const size of SIZES) {
+      const row = within(canvasElement).getByTestId(`row-${size}`);
+      const inputGroup = within(row)
+        .getByRole("textbox")
+        .closest('[data-slot="input-wrapper"]');
+      if (!inputGroup) throw new Error("the input rendered no group");
+
+      const controls: Array<[string, Element]> = [
+        ["input", inputGroup],
+        ["select", within(row).getByRole("combobox")],
+        ["toggle", within(row).getByRole("button", { name: `Bold ${size}` })],
+        ["button", within(row).getByRole("button", { name: "Save" })],
+      ];
+
+      for (const [name, element] of controls) {
+        const height = Math.round(element.getBoundingClientRect().height);
+        if (height !== COMPACT[size]) {
+          mismatches.push(
+            `${size}/${name}: ${height}px, expected ${COMPACT[size]}px`,
+          );
+        }
+      }
+    }
+
+    const toolbarItem = within(canvasElement).getByRole("button", {
+      name: "Bold",
+    });
+    const toolbarHeight = Math.round(
+      toolbarItem.getBoundingClientRect().height,
+    );
+    if (toolbarHeight !== COMPACT.sm) {
+      mismatches.push(`toolbar: ${toolbarHeight}px, expected ${COMPACT.sm}px`);
     }
 
     await expect(mismatches).toEqual([]);

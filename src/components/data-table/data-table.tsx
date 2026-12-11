@@ -257,9 +257,9 @@ function DataTableHeadCell<TRow>({
           data-slot="data-table-sort"
           onClick={onToggle}
           className={cn(
-            "-mx-1 inline-flex items-center gap-1 rounded-sm px-1 py-0.5 font-medium",
-            "transition-colors duration-(--ui-duration-fast) ease-out hover:text-fg",
-            "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+            "-mx-1 inline-flex items-center gap-1 rounded-(--ui-radius-sm) px-1 py-0.5 font-medium",
+            "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) hover:text-fg",
+            "outline-none focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
             column.align === "end" && "flex-row-reverse",
           )}
         >
@@ -319,7 +319,7 @@ function DataTableFooter<TRow>({
       data-slot="data-table-footer"
       className="flex flex-wrap items-center justify-between gap-3"
     >
-      <div className="flex items-center gap-4 text-sm text-fg-muted">
+      <div className="flex items-center gap-4 text-(length:--ui-text-sm)/(--ui-text-sm--line-height) text-fg-muted">
         {/* A live region: the count changes as a result of typing in the search box,
             which a screen reader would otherwise never hear about. */}
         {/* `tabular-nums`: the count changes as you type in the search box, and

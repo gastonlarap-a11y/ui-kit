@@ -46,7 +46,7 @@ export function Slider({
       {...props}
     >
       {label || showValue ? (
-        <div className="flex items-center justify-between gap-2 text-sm">
+        <div className="flex items-center justify-between gap-2 text-(length:--ui-text-sm)/(--ui-text-sm--line-height)">
           {label ? (
             <BaseSlider.Label
               data-slot="slider-label"
@@ -94,9 +94,9 @@ export function SliderThumb({
     <BaseSlider.Thumb
       data-slot="slider-thumb"
       className={cn(
-        "size-4 rounded-full border-2 border-accent bg-surface shadow-sm",
-        "transition-[box-shadow] duration-(--ui-duration-fast) ease-out outline-none",
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        "size-4 rounded-full border-2 border-accent bg-surface shadow-(--ui-shadow-sm)",
+        "transition-[box-shadow] duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none",
+        "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,
       )}

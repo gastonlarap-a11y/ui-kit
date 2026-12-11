@@ -54,7 +54,8 @@ Copy the structure from `src/components/button/button.stories.tsx`:
 
 - `title: "Atoms/<Name>"` or `"Molecules/<Name>"`; `satisfies Meta<typeof X>`.
 - Describe variant props and `className` with `variantArgType` / `classNameArgType` from
-  `.storybook/arg-types.js` — docgen cannot see either.
+  `.storybook/arg-types.js` — docgen lists a variant's values without a description, and
+  drops `className`.
 - A `play` function per behaviour worth guaranteeing. Behaviour-only stories get
   `tags: ["!autodocs"]`.
 - **A `ThemeMatrix` story**, built on `ThemeMatrixGrid` from `.storybook/theme-matrix.js`

@@ -96,7 +96,7 @@ export function Pagination({
             key={`gap-${index}`}
             data-slot="pagination-gap"
             aria-hidden
-            className="px-1 text-sm text-fg-muted"
+            className="px-1 text-(length:--ui-text-sm)/(--ui-text-sm--line-height) text-fg-muted"
           >
             …
           </span>

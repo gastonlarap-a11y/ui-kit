@@ -21,18 +21,18 @@ import { XIcon } from "../../lib/icons.js";
  */
 export const inputVariants = tv({
   base: [
-    "flex w-full items-center gap-1 rounded-md border border-border-strong bg-surface text-fg shadow-sm",
-    "transition-[border-color,box-shadow] duration-(--ui-duration-fast) ease-out",
-    "focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring",
+    "flex w-full items-center gap-1 rounded-(--ui-radius-md) border border-border-strong bg-surface text-fg shadow-(--ui-shadow-sm)",
+    "transition-[border-color,box-shadow] duration-(--ui-duration-fast) ease-(--ui-ease-out)",
+    "focus-within:outline-2 focus-within:outline-offset-(--ui-focus-ring-offset) focus-within:outline-ring",
     "has-disabled:cursor-not-allowed has-disabled:opacity-50",
     "has-data-invalid:border-danger has-data-invalid:focus-within:outline-danger",
   ],
   variants: {
     /** 32/36/44px, matching `Button` so a search field and its action line up. */
     size: {
-      sm: "h-8 px-3",
-      md: "h-9 px-3",
-      lg: "h-11 px-4",
+      sm: "h-(--ui-control-height-sm) px-3",
+      md: "h-(--ui-control-height-md) px-3",
+      lg: "h-(--ui-control-height-lg) px-4",
     },
   },
   defaultVariants: {
@@ -51,7 +51,9 @@ export const inputVariants = tv({
 function fieldClasses(size: InputSize): string {
   return cn(
     "h-full min-w-0 flex-1 bg-transparent text-fg outline-none placeholder:text-muted-fg",
-    size === "lg" ? "text-base" : "text-sm",
+    size === "lg"
+      ? "text-(length:--ui-text-base)/(--ui-text-base--line-height)"
+      : "text-(length:--ui-text-sm)/(--ui-text-sm--line-height)",
   );
 }
 
@@ -153,8 +155,8 @@ export function Input({
           aria-label={clearLabel}
           onClick={onClear}
           className={cn(
-            "flex size-6 shrink-0 items-center justify-center rounded-sm text-fg-muted",
-            "transition-colors duration-(--ui-duration-fast) ease-out outline-none hover:text-fg",
+            "flex size-6 shrink-0 items-center justify-center rounded-(--ui-radius-sm) text-fg-muted",
+            "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none hover:text-fg",
             "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring",
           )}
         >

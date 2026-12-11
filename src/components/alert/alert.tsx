@@ -5,7 +5,7 @@ import { cn } from "../../lib/cn.js";
 import { XIcon } from "../../lib/icons.js";
 
 export const alertVariants = tv({
-  base: "flex flex-col gap-1 rounded-lg border p-4 text-sm",
+  base: "flex flex-col gap-1 rounded-(--ui-radius-lg) border p-4 text-(length:--ui-text-sm)/(--ui-text-sm--line-height)",
   variants: {
     variant: {
       info: "border-border bg-muted text-fg",
@@ -85,9 +85,9 @@ export function Alert({
           aria-label={dismissLabel}
           onClick={onDismiss}
           className={cn(
-            "absolute inset-e-3 top-3 rounded-sm p-1 text-fg-muted",
-            "transition-colors duration-(--ui-duration-fast) ease-out outline-none hover:text-fg",
-            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+            "absolute inset-e-3 top-3 rounded-(--ui-radius-sm) p-1 text-fg-muted",
+            "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none hover:text-fg",
+            "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
           )}
         >
           <XIcon className="size-4" />

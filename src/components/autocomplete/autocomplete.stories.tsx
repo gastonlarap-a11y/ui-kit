@@ -92,6 +92,12 @@ export const FreeTextSurvivesClosingThePopup: Story = {
     });
 
     await userEvent.keyboard("{Escape}");
+    // Wait for the exit transition to unmount the popup. Without this the axe audit
+    // that follows the play function can land mid-transition, on a listbox that is
+    // still in the DOM, and the run becomes order- and load-dependent.
+    await waitFor(async () => {
+      await expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    });
 
     // A Combobox would have thrown this away; an Autocomplete keeps it.
     await expect(input).toHaveValue("regression");

@@ -10,6 +10,13 @@ consumer's own Tailwind build processes its `@theme` blocks, which is what expos
 tokens as utilities inside the consuming app. Anything that assumes a build step here
 breaks that.
 
+- **Never declare a Tailwind default key.** `@theme` here is merged into the host's own
+  theme, so `--radius-md`, `--shadow-sm`, `--text-sm` or `--ease-out` would not add a kit
+  scale next to Tailwind's — they would replace it and restyle the host's own markup (an
+  application with 238 `rounded-md` measured the jump from 6px to 10px). Only the colour
+  names, which Tailwind's palette does not have, live in `@theme`. Every scale is a plain
+  `--ui-*` property on `:root`, consumed as `rounded-(--ui-radius-md)` and the like, and a
+  host restates it to match its own density. `Guides/Host` measures both halves.
 - **`@theme inline` is load-bearing.** It keeps the utilities pointing at the custom
   properties instead of inlining their values at build time; without `inline`, runtime theme
   switching stops working.

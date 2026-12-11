@@ -2,7 +2,7 @@ import type { HTMLAttributes, Ref } from "react";
 import { tv, type VariantProps } from "tailwind-variants";
 
 export const badgeVariants = tv({
-  base: "inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-xs font-medium whitespace-nowrap",
+  base: "inline-flex items-center gap-1 rounded-(--ui-radius-sm) px-2 py-0.5 text-(length:--ui-text-xs)/(--ui-text-xs--line-height) font-medium whitespace-nowrap",
   variants: {
     variant: {
       neutral: "bg-muted text-muted-fg",

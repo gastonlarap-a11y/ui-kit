@@ -119,7 +119,10 @@ export function DropdownMenuGroupLabel({
   return (
     <BaseMenu.GroupLabel
       data-slot="dropdown-menu-group-label"
-      className={cn("px-2 py-1.5 text-xs font-medium text-fg-muted", className)}
+      className={cn(
+        "px-2 py-1.5 text-(length:--ui-text-xs)/(--ui-text-xs--line-height) font-medium text-fg-muted",
+        className,
+      )}
       {...props}
     />
   );
