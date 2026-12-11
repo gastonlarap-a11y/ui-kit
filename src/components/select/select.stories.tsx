@@ -133,6 +133,82 @@ export const OpensAndSelects: Story = {
 };
 
 /**
+ * By default the list opens over the trigger, with the selected item on the trigger's
+ * text. Pass `alignItemWithTrigger={false}` to open it beside the trigger as a
+ * dropdown, and `side`, `align` and `sideOffset` to say where.
+ */
+export const OpensBesideTheTrigger: Story = {
+  render: (args) => (
+    <div className="flex flex-wrap gap-8">
+      <Field className="w-3xs" name="over">
+        <FieldLabel>Over the trigger</FieldLabel>
+        <Select {...args} defaultValue="pro">
+          <SelectTrigger />
+          <SelectContent>
+            <SelectItem value="free">Free</SelectItem>
+            <SelectItem value="pro">Pro</SelectItem>
+            <SelectItem value="enterprise">Enterprise</SelectItem>
+          </SelectContent>
+        </Select>
+      </Field>
+      <Field className="w-3xs" name="below">
+        <FieldLabel>Below the trigger</FieldLabel>
+        <Select {...args} defaultValue="pro">
+          <SelectTrigger />
+          <SelectContent alignItemWithTrigger={false} align="start">
+            <SelectItem value="free">Free</SelectItem>
+            <SelectItem value="pro">Pro</SelectItem>
+            <SelectItem value="enterprise">Enterprise</SelectItem>
+          </SelectContent>
+        </Select>
+      </Field>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(document.body);
+
+    const open = async (name: string) => {
+      const trigger = canvas.getByRole("combobox", { name });
+      await userEvent.click(trigger);
+      const listbox = await body.findByRole("listbox");
+      await waitFor(() => expect(listbox).toBeVisible());
+      const positioner = listbox.closest('[data-slot="select-positioner"]');
+      if (!(positioner instanceof HTMLElement)) {
+        throw new Error("the list is not inside the select positioner");
+      }
+      return { trigger, listbox, positioner };
+    };
+    const close = async () => {
+      await userEvent.keyboard("{Escape}");
+      await waitFor(() => expect(body.queryByRole("listbox")).toBeNull());
+    };
+
+    // Base UI marks the item-aligned mode with `data-side="none"`.
+    const over = await open("Over the trigger");
+    await waitFor(() =>
+      expect(over.positioner).toHaveAttribute("data-side", "none"),
+    );
+    await close();
+
+    const below = await open("Below the trigger");
+    await waitFor(() =>
+      expect(below.positioner).toHaveAttribute("data-side", "bottom"),
+    );
+    await expect(below.positioner).toHaveAttribute("data-align", "start");
+    // The box, not only the attribute: the list starts the default 4px under the
+    // trigger and shares its leading edge.
+    await waitFor(async () => {
+      const trigger = below.trigger.getBoundingClientRect();
+      const list = below.positioner.getBoundingClientRect();
+      await expect(Math.round(list.top - trigger.bottom)).toBe(4);
+      await expect(Math.round(list.left)).toBe(Math.round(trigger.left));
+    });
+    await close();
+  },
+};
+
+/**
  * Triggers only. `SelectContent` is portalled to `<body>` and resolves the theme of
  * `<html>` rather than the subtree its trigger sits in, and a select is modal so only
  * one listbox can be open at a time — see `PortalledDialogFollowsTheDocumentTheme` in
