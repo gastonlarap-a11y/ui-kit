@@ -15,7 +15,15 @@ import {
   textInputClasses,
 } from "../../lib/popup-classes.js";
 
-export type ComboboxProps = ComponentProps<typeof BaseCombobox.Root>;
+/**
+ * Generic over the item value, like Base UI's own root. `ComponentProps<typeof Root>`
+ * collapsed the generics to `unknown`, which typed `value` and `onValueChange` as
+ * `unknown` for consumers.
+ */
+export type ComboboxProps<
+  Value = unknown,
+  Multiple extends boolean | undefined = false,
+> = BaseCombobox.Root.Props<Value, Multiple>;
 
 /**
  * A `Select` you can type into. Base UI filters the list as you type, keeps the listbox
@@ -45,7 +53,9 @@ export type ComboboxProps = ComponentProps<typeof BaseCombobox.Root>;
  *   </Combobox>
  * </Field>
  */
-export function Combobox(props: ComboboxProps) {
+export function Combobox<Value, Multiple extends boolean | undefined = false>(
+  props: ComboboxProps<Value, Multiple>,
+) {
   return <BaseCombobox.Root {...props} />;
 }
 

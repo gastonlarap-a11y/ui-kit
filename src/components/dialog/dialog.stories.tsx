@@ -11,9 +11,11 @@ import { Button } from "../button/button.js";
 import {
   Dialog,
   DialogClose,
+  DialogCloseButton,
   DialogContent,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from "./dialog.js";
@@ -118,6 +120,118 @@ export const ClosesOnEscapeAndRestoresFocus: Story = {
     );
     // Focus returning to the trigger is what keeps keyboard navigation coherent.
     await waitFor(() => expect(trigger).toHaveFocus());
+  },
+};
+
+/**
+ * A dialog that is read rather than answered: a header, the corner X and no footer.
+ * `size="lg"` gives the content more room than the default `md`.
+ */
+export const WithHeaderAndCloseButton: Story = {
+  render: (args) => (
+    <Dialog {...args}>
+      <DialogTrigger
+        render={<Button variant="outline">Keyboard shortcuts</Button>}
+      />
+      <DialogContent size="lg">
+        <DialogCloseButton />
+        <DialogHeader>
+          <DialogTitle>Keyboard shortcuts</DialogTitle>
+          <DialogDescription>
+            Press these anywhere in the app. They work the same on every page.
+          </DialogDescription>
+        </DialogHeader>
+        <dl className="grid grid-cols-[1fr_auto] gap-x-6 gap-y-2 text-(length:--ui-text-sm)/(--ui-text-sm--line-height)">
+          <dt>Open the command menu</dt>
+          <dd className="text-fg-muted">⌘ K</dd>
+          <dt>Toggle the sidebar</dt>
+          <dd className="text-fg-muted">⌘ B</dd>
+        </dl>
+      </DialogContent>
+    </Dialog>
+  ),
+};
+
+/**
+ * Behaviour check, not a usage example — kept out of the docs page.
+ *
+ * The X is named, closes the dialog, and hands focus back to the trigger exactly as
+ * Escape does. The header leaves room for it only because it is there.
+ */
+export const CloseButtonClosesAndRestoresFocus: Story = {
+  tags: ["!autodocs"],
+  render: WithHeaderAndCloseButton.render,
+  play: async ({ canvasElement }) => {
+    const trigger = within(canvasElement).getByRole("button", {
+      name: "Keyboard shortcuts",
+    });
+    await userEvent.click(trigger);
+
+    const dialog = await within(document.body).findByRole("dialog");
+    const header = dialog.querySelector('[data-slot="dialog-header"]');
+    if (!header) throw new Error("no dialog header rendered");
+    await expect(getComputedStyle(header).paddingInlineEnd).toBe("32px");
+
+    await userEvent.click(
+      within(dialog).getByRole("button", { name: "Close" }),
+    );
+    await waitFor(() =>
+      expect(
+        within(document.body).queryByRole("dialog"),
+      ).not.toBeInTheDocument(),
+    );
+    await waitFor(() => expect(trigger).toHaveFocus());
+  },
+};
+
+/** The four steps, in the order `--ui-dialog-width-*` declares them. */
+const DIALOG_WIDTHS = { sm: "384px", md: "448px", lg: "512px", xl: "672px" };
+
+/**
+ * Behaviour check, not a usage example — kept out of the docs page.
+ *
+ * Each `size` reads its own `--ui-dialog-width-*` step, and leaving `size` off is `md`,
+ * the 28rem the dialog had before the prop existed. The computed `max-width` is read
+ * rather than the box, because `w-full` inside the viewport's padding would make a
+ * width measurement depend on the window instead of the token.
+ */
+export const SizesFollowTheTokens: Story = {
+  tags: ["!autodocs"],
+  render: () => (
+    <div className="flex flex-wrap gap-2">
+      {(["sm", "md", "lg", "xl", undefined] as const).map((size) => (
+        <Dialog key={size ?? "default"}>
+          <DialogTrigger
+            render={
+              <Button variant="outline">{`Open ${size ?? "default"}`}</Button>
+            }
+          />
+          <DialogContent size={size}>
+            <DialogTitle>{`Dialog ${size ?? "default"}`}</DialogTitle>
+          </DialogContent>
+        </Dialog>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const expected = { ...DIALOG_WIDTHS, default: DIALOG_WIDTHS.md };
+
+    for (const [size, width] of Object.entries(expected)) {
+      await userEvent.click(
+        canvas.getByRole("button", { name: `Open ${size}` }),
+      );
+      const dialog = await within(document.body).findByRole("dialog");
+      await expect(`${size}: ${getComputedStyle(dialog).maxWidth}`).toBe(
+        `${size}: ${width}`,
+      );
+      await userEvent.keyboard("{Escape}");
+      await waitFor(() =>
+        expect(
+          within(document.body).queryByRole("dialog"),
+        ).not.toBeInTheDocument(),
+      );
+    }
   },
 };
 

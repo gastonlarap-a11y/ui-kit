@@ -30,19 +30,38 @@ export function TooltipTrigger(
   return <BaseTooltip.Trigger data-slot="tooltip-trigger" {...props} />;
 }
 
-export type TooltipContentProps = ComponentProps<typeof BaseTooltip.Popup>;
+type PositionerProps = ComponentProps<typeof BaseTooltip.Positioner>;
+
+export interface TooltipContentProps extends ComponentProps<
+  typeof BaseTooltip.Popup
+> {
+  /**
+   * Which side of the trigger the tooltip opens on. Defaults to `"top"`; `"inline-end"`
+   * suits a rail of icons, where a tooltip above would cover the item before it.
+   */
+  side?: PositionerProps["side"];
+  /** Alignment against the trigger on that side. Defaults to `"center"`. */
+  align?: PositionerProps["align"];
+  /** Gap between the trigger and the tooltip, in pixels. Defaults to `6`. */
+  sideOffset?: PositionerProps["sideOffset"];
+}
 
 /** Bundles the portal and positioner so consumers only write the text. */
 export function TooltipContent({
   className,
   children,
+  side,
+  align,
+  sideOffset = 6,
   ...props
 }: TooltipContentProps) {
   return (
     <BaseTooltip.Portal>
       <BaseTooltip.Positioner
         data-slot="tooltip-positioner"
-        sideOffset={6}
+        side={side}
+        align={align}
+        sideOffset={sideOffset}
         className="z-50"
       >
         <BaseTooltip.Popup

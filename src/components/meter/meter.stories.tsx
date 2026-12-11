@@ -23,7 +23,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: (args) => (
-    <div className="w-72">
+    <div className="w-full max-w-72">
       <Meter {...args} />
     </div>
   ),

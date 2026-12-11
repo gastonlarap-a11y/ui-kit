@@ -84,11 +84,14 @@ function ThemedCanvas({
   theme,
   scheme,
   direction,
+  fullscreen,
   children,
 }: {
   theme: string;
   scheme: string;
   direction: string;
+  /** A template is a whole page: no padding around it, and the full viewport height. */
+  fullscreen: boolean;
   children: ReactNode;
 }) {
   useEffect(() => {
@@ -98,7 +101,17 @@ function ThemedCanvas({
     root.classList.toggle("dark", scheme === "dark");
   }, [theme, scheme, direction]);
 
-  return <div className="min-h-24 bg-canvas p-6 text-fg">{children}</div>;
+  return (
+    <div
+      className={
+        fullscreen
+          ? "min-h-dvh bg-canvas text-fg"
+          : "min-h-24 bg-canvas p-6 text-fg"
+      }
+    >
+      {children}
+    </div>
+  );
 }
 
 const withTheme: Decorator = (Story, context) => (
@@ -106,6 +119,7 @@ const withTheme: Decorator = (Story, context) => (
     theme={String(context.globals.theme)}
     scheme={String(context.globals.scheme)}
     direction={String(context.globals.direction)}
+    fullscreen={context.parameters.layout === "fullscreen"}
   >
     <Story />
   </ThemedCanvas>

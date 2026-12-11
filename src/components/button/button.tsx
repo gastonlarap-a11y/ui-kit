@@ -28,6 +28,16 @@ export const buttonVariants = tv({
        * measured at 4.5:1 or more in `Guides/Tokens`.
        */
       "danger-ghost": "text-danger hover:bg-danger/10",
+      /**
+       * A confirming or a cautioning action, for the screens where the outcome has a
+       * colour of its own — approve a deploy, proceed despite a warning. Both fills and
+       * their ink are measured in `Guides/Tokens` (`success-fg on success`,
+       * `warning-fg on warning`). Never the only cue: the label still says what happens.
+       */
+      success:
+        "bg-success text-success-fg shadow-(--ui-shadow-sm) hover:opacity-90",
+      warning:
+        "bg-warning text-warning-fg shadow-(--ui-shadow-sm) hover:opacity-90",
     },
     /**
      * Height first: `sm`/`md`/`lg` are 32/36/44px, the same three steps `Input`,

@@ -29,9 +29,21 @@ const config: StorybookConfig = {
      */
     docsMode: true,
   },
-  /* Guides before the component reference. Storybook 11 moved this out of the
-     preview's `parameters.options.storySort`. */
-  storySorts: [{ order: ["Guides", "Atoms", "Molecules"] }],
+  /* Guides before the component reference, and Getting started first among them — it is
+     where someone who just installed the package lands. Storybook 11 moved this out of
+     the preview's `parameters.options.storySort`. */
+  storySorts: [
+    {
+      order: [
+        "Guides",
+        ["Getting started", "Tokens", "Sizing", "Direction", "Host"],
+        "Atoms",
+        "Molecules",
+        "Organisms",
+        "Templates",
+      ],
+    },
+  ],
 };
 
 export default config;

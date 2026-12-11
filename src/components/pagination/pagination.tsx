@@ -21,6 +21,13 @@ export interface PaginationProps extends Omit<
   siblingCount?: number;
   /** Adds the jump-to-first and jump-to-last controls. */
   showEdges?: boolean;
+  /**
+   * Replaces the page numbers with a "Page 2 of 10" status between the arrows. For a
+   * narrow container — a card, a sidebar, a phone with `showEdges` — where the numbers
+   * would not fit. It is a prop rather than a breakpoint because what runs out is the
+   * container's width, which a viewport query cannot see.
+   */
+  compact?: boolean;
   /** Accessible name of the navigation landmark. Change it if the page has two. */
   label?: string;
   ref?: Ref<HTMLElement>;
@@ -39,6 +46,10 @@ export interface PaginationProps extends Omit<
  *
  * @example
  * <Pagination page={page} pageCount={12} onPageChange={setPage} />
+ *
+ * @example
+ * // In a narrow container: arrows and a status instead of numbers.
+ * <Pagination compact page={page} pageCount={12} onPageChange={setPage} />
  */
 export function Pagination({
   page,
@@ -46,6 +57,7 @@ export function Pagination({
   onPageChange,
   siblingCount = 1,
   showEdges = false,
+  compact = false,
   label = "Pagination",
   className,
   ...props
@@ -88,32 +100,46 @@ export function Pagination({
         <ChevronLeftIcon className="size-4 rtl:-scale-x-100" />
       </PaginationControl>
 
-      {buildRange(page, pageCount, siblingCount).map((entry, index) =>
-        entry === "gap" ? (
-          /* Decorative: the gap says nothing a screen reader needs, and the page
+      {compact ? (
+        /* The arrows already say where they go; this says where the reader is. It is
+           plain text, not a live region: it changes only as a result of the reader's own
+           click, which a screen reader announces on its own. */
+        <span
+          data-slot="pagination-status"
+          aria-current="page"
+          className="px-2 text-(length:--ui-text-sm)/(--ui-text-sm--line-height) whitespace-nowrap text-fg-muted tabular-nums"
+        >
+          Page <span className="font-medium text-fg">{page}</span> of{" "}
+          {pageCount}
+        </span>
+      ) : (
+        buildRange(page, pageCount, siblingCount).map((entry, index) =>
+          entry === "gap" ? (
+            /* Decorative: the gap says nothing a screen reader needs, and the page
              numbers around it already convey that the list is not contiguous. */
-          <span
-            key={`gap-${index}`}
-            data-slot="pagination-gap"
-            aria-hidden
-            className="px-1 text-(length:--ui-text-sm)/(--ui-text-sm--line-height) text-fg-muted"
-          >
-            …
-          </span>
-        ) : (
-          <Button
-            key={entry}
-            data-slot="pagination-page"
-            size="sm"
-            variant={entry === page ? "solid" : "ghost"}
-            aria-label={`Page ${entry}`}
-            aria-current={entry === page ? "page" : undefined}
-            className="min-w-8 tabular-nums"
-            onClick={() => goTo(entry)}
-          >
-            {entry}
-          </Button>
-        ),
+            <span
+              key={`gap-${index}`}
+              data-slot="pagination-gap"
+              aria-hidden
+              className="px-1 text-(length:--ui-text-sm)/(--ui-text-sm--line-height) text-fg-muted"
+            >
+              …
+            </span>
+          ) : (
+            <Button
+              key={entry}
+              data-slot="pagination-page"
+              size="sm"
+              variant={entry === page ? "solid" : "ghost"}
+              aria-label={`Page ${entry}`}
+              aria-current={entry === page ? "page" : undefined}
+              className="min-w-8 tabular-nums"
+              onClick={() => goTo(entry)}
+            >
+              {entry}
+            </Button>
+          ),
+        )
       )}
 
       <PaginationControl

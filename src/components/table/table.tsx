@@ -41,9 +41,12 @@ export function Table({
   ...props
 }: TableHTMLAttributes<HTMLTableElement> & { ref?: Ref<HTMLTableElement> }) {
   return (
+    /* `relative` makes the scroll box the containing block of anything absolutely
+       positioned inside it. Without it a visually hidden header (`sr-only` is
+       `position: absolute`) escaped the clip and widened the whole page on a phone. */
     <div
       data-slot="table-container"
-      className="w-full scrollbar-thin scrollbar-thumb-border-strong scrollbar-track-transparent overflow-x-auto"
+      className="relative w-full scrollbar-thin scrollbar-thumb-border-strong scrollbar-track-transparent overflow-x-auto"
     >
       <table
         data-slot="table"

@@ -28,7 +28,7 @@ compiler's opinion on the same files.
 npm run test
 ```
 
-46 story files, 243 tests, ~7 s. Each story is an interaction test and an axe audit at
+61 story files, 309 tests, ~10 s. Each story is an interaction test and an axe audit at
 once; `a11y: { test: "error" }` makes any violation a failing test, and the run is pinned
 to WCAG 2.2 AA plus `best-practice` in `.storybook/preview.tsx`.
 
@@ -52,13 +52,14 @@ the colour never parsed. Add a failing case, watch it fail, remove it.
 Cheap greps that replace an import-graph tool. All three must print nothing.
 
 Each carries the exemptions the architecture actually allows, so a clean run means clean.
-Without them the composites (`confirm`, `data-table`, `pagination`) trip every check on
+Without them the composites (`confirm`, `data-table`, `pagination`, `app-shell`,
+`command-menu`) trip every check on
 every run, and a guard that always cries wolf stops being read. **Adding a name to
 `COMPOSITES` is a deliberate architecture decision, not a way to silence a failure** — see
 the composite rule in AGENTS.md.
 
 ```bash
-COMPOSITES='confirm|data-table|pagination'
+COMPOSITES='confirm|data-table|pagination|app-shell|command-menu'
 
 # Only a composite imports another component; an atom shares nothing but src/lib/
 grep -rn 'from "\.\./' src/components/*/[a-z]*.tsx | grep -v stories | grep -v '/lib/' \
@@ -89,7 +90,7 @@ npm run pack-check && npm run check:tarball
 `pack-check` builds, then runs publint and attw against the packed tarball rather than the
 source — it is what catches a broken `exports` map or a type that does not resolve.
 `check:tarball` asserts nothing but `LICENSE`, `README.md`, `dist` and `package.json` ever
-ship (187 files today).
+ship (239 files today). The templates in `.storybook/templates/` must never appear in it.
 
 Worth reading `dist/` directly when the change touched the build: the `"use client"` banners
 must survive, since `tsup` runs with `bundle: false` precisely to keep them.

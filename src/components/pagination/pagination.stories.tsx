@@ -26,6 +26,11 @@ const meta = {
     showEdges: {
       description: "Adds the jump-to-first and jump-to-last controls.",
     },
+    compact: {
+      description:
+        "Replaces the page numbers with a “Page 2 of 10” status, for a container too " +
+        "narrow for the numbers: a card, a sidebar, a phone with `showEdges`.",
+    },
     className: classNameArgType,
   },
 } satisfies Meta<typeof Pagination>;
@@ -62,6 +67,53 @@ export const WithEdges: Story = {
 export const ManyPages: Story = {
   args: { pageCount: 42 },
   render: (args) => <Interactive {...args} initialPage={20} />,
+};
+
+/**
+ * For a narrow container. The numbers give way to a status, and the arrows keep working
+ * exactly as they do in the full layout.
+ */
+export const Compact: Story = {
+  args: { compact: true, showEdges: true, pageCount: 12 },
+  render: (args) => (
+    <div className="w-64 rounded-(--ui-radius-lg) border border-border bg-surface p-2">
+      <Interactive {...args} initialPage={3} />
+    </div>
+  ),
+};
+
+/**
+ * Behaviour check, not a usage example — kept out of the docs page.
+ *
+ * `compact` with the edges on fits a 256px card — the full layout needs about 400px for
+ * the same eleven controls — and the status follows the arrows.
+ */
+export const CompactFitsANarrowContainer: Story = {
+  tags: ["!autodocs"],
+  args: Compact.args,
+  render: Compact.render,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const nav = canvas.getByRole("navigation", { name: "Pagination" });
+
+    await expect(
+      canvas.queryAllByRole("button", { name: /^Page \d+$/ }),
+    ).toEqual([]);
+    const status = canvasElement.querySelector(
+      '[data-slot="pagination-status"]',
+    );
+    if (!status) throw new Error("compact rendered no status");
+    await expect(status).toHaveTextContent("Page 3 of 12");
+
+    await userEvent.click(canvas.getByRole("button", { name: "Next page" }));
+    await expect(status).toHaveTextContent("Page 4 of 12");
+
+    const container = nav.parentElement;
+    if (!container) throw new Error("the nav has no container");
+    await expect(nav.getBoundingClientRect().right).toBeLessThanOrEqual(
+      container.getBoundingClientRect().right,
+    );
+  },
 };
 
 /** Behaviour check, not a usage example — kept out of the docs page. */

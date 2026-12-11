@@ -12,10 +12,19 @@ There is no separate test suite. `npm run test` runs these files in a real Chrom
 failing test. A story is therefore three things at once: a usage example, an interaction
 test and an accessibility audit.
 
-- **`title` is `Atoms/<Name>` or `Molecules/<Name>`** for a component. `Guides` is for the
-  pages that document the system rather than a component — the MDX pages and
-  `Guides/Tokens`, which measures the palette. `storySorts` in `.storybook/main.ts`
-  depends on all three.
+- **`title` is `Atoms/<Name>`, `Molecules/<Name>` or `Organisms/<Name>`** for a component.
+  `Organisms/` is for a ready-made section of a page — a shell, a command menu, a page
+  header. `Templates/<Name>` is for a whole page in `.storybook/templates/`, which ships
+  nowhere. `Guides` is for the pages that document the system rather than a component —
+  the MDX pages and `Guides/Tokens`, which measures the palette. `storySorts` in
+  `.storybook/main.ts` lists all five.
+- **A JSDoc above `meta` becomes `parameters.docs.description`** — Storybook merges it
+  into the `parameters` object, and it can only merge into a literal. With
+  `parameters: helper()` it writes a second `parameters` key that silently replaces yours:
+  every template lost its `layout: "fullscreen"` that way. Keep `parameters` a literal.
+- **Tests run at 1200 × 900**, which `@storybook/addon-vitest` sets before every story.
+  A story that needs a phone says so with `globals: { viewport: { value: "mobile1" } }`
+  (320 px) or `"mobile2"` (414 px).
 - **`satisfies Meta<typeof X>`**, never a bare annotation — it is what keeps `StoryObj`
   arg-typed. **CSF 3, not CSF Factories** — see the note at the end for why, and do not
   reopen it without new evidence.
@@ -37,7 +46,7 @@ test and an accessibility audit.
 - **Assert on class tokens, not substrings.** `hover:bg-accent-hover` contains `bg-accent`,
   so a substring check passes for the wrong reason.
 - **Every component ships a `ThemeMatrix` story**, built on `ThemeMatrixGrid` from
-  `.storybook/theme-matrix.js` — never a hand-rolled grid, so all 42 audit the same six
+  `.storybook/theme-matrix.js` — never a hand-rolled grid, so all 53 audit the same six
   combinations. The helper gives you `cell-<scheme>-<brand>` and `row-<scheme>` test ids,
   `readPerBrand` to sample one computed colour across the three palettes, and
   `expectSchemesDiffer` / `expectBrandsDiffer`. Address a cell by name rather than counting

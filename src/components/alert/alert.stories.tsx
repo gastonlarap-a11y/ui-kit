@@ -143,14 +143,18 @@ export const ThemeMatrix: Story = {
             className="flex flex-col gap-3 rounded-lg bg-canvas p-4"
           >
             {BRANDS.map((brand) => (
-              <div key={brand} data-theme={brand} className="flex gap-3">
+              <div
+                key={brand}
+                data-theme={brand}
+                className="flex flex-wrap gap-3"
+              >
                 {(["info", "warning", "danger"] as const).map((variant) => (
                   <Alert
                     key={variant}
                     variant={variant}
                     onDismiss={() => {}}
                     dismissLabel={`Dismiss ${scheme} ${brand} ${variant}`}
-                    className="flex-1"
+                    className="min-w-48 flex-1"
                   >
                     <AlertTitle>{`${scheme} ${brand}`}</AlertTitle>
                     <AlertDescription>{variant}</AlertDescription>

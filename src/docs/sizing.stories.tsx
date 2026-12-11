@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 
+import { Badge } from "../components/badge/badge.js";
 import { Button } from "../components/button/button.js";
+import { Card, CardContent } from "../components/card/card.js";
 import { Input } from "../components/input/input.js";
 import {
   Select,
@@ -16,6 +18,7 @@ import {
   ToolbarLink,
   ToolbarSeparator,
 } from "../components/toolbar/toolbar.js";
+import { cn } from "../lib/cn.js";
 
 /**
  * The control scale, measured instead of agreed.
@@ -46,36 +49,74 @@ const HEIGHTS: Record<(typeof SIZES)[number], number> = {
   lg: 44,
 };
 
-/** One row per size: the four controls that have to agree on a height. */
-function Row({ size }: { size: (typeof SIZES)[number] }) {
+/**
+ * The step each guide reads, written out in full so Tailwind can see the class names.
+ * They are the same custom properties the controls read, so a restated scale moves the
+ * guides with the controls instead of leaving them at the kit's default.
+ */
+const GUIDE_HEIGHT: Record<(typeof SIZES)[number], string> = {
+  sm: "h-(--ui-control-height-sm)",
+  md: "h-(--ui-control-height-md)",
+  lg: "h-(--ui-control-height-lg)",
+};
+
+/**
+ * One row per size: the four controls that have to agree on a height, drawn between two
+ * dashed guides set to that height. A control that drifted would cross a guide.
+ *
+ * The guides only appear once the card is wide enough for a row to sit on one line
+ * (`@container` on the card's content): wrapped onto several lines, the controls no
+ * longer share a baseline and a guide through the middle of them would mean nothing.
+ */
+function Row({
+  size,
+  heights = HEIGHTS,
+}: {
+  size: (typeof SIZES)[number];
+  heights?: Record<(typeof SIZES)[number], number>;
+}) {
   return (
-    <div
-      data-testid={`row-${size}`}
-      className="flex flex-wrap items-center gap-3"
-    >
-      <span className="w-8 text-xs text-fg-muted">{size}</span>
-      <Input
-        size={size}
-        aria-label={`Search ${size}`}
-        placeholder="Search"
-        className="w-40"
-      />
-      <Select>
-        <SelectTrigger
-          size={size}
-          aria-label={`Plan ${size}`}
-          placeholder="Plan"
-          className="w-32"
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+      <div className="flex w-24 items-center gap-2">
+        <Badge variant="outline">{size}</Badge>
+        <span className="text-(length:--ui-text-xs)/(--ui-text-xs--line-height) text-fg-muted tabular-nums">
+          {heights[size]}px
+        </span>
+      </div>
+      <div
+        data-testid={`row-${size}`}
+        className="relative isolate flex flex-wrap items-center gap-3"
+      >
+        <span
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute -inset-x-3 top-1/2 -z-10 hidden -translate-y-1/2 border-y border-dashed border-accent/40 @min-[36rem]:block",
+            GUIDE_HEIGHT[size],
+          )}
         />
-        <SelectContent>
-          <SelectItem value="free">Free</SelectItem>
-          <SelectItem value="pro">Pro</SelectItem>
-        </SelectContent>
-      </Select>
-      <Toggle size={size} aria-label={`Bold ${size}`}>
-        B
-      </Toggle>
-      <Button size={size}>Save</Button>
+        <Input
+          size={size}
+          aria-label={`Search ${size}`}
+          placeholder="Search"
+          className="w-40"
+        />
+        <Select>
+          <SelectTrigger
+            size={size}
+            aria-label={`Plan ${size}`}
+            placeholder="Plan"
+            className="w-32"
+          />
+          <SelectContent>
+            <SelectItem value="free">Free</SelectItem>
+            <SelectItem value="pro">Pro</SelectItem>
+          </SelectContent>
+        </Select>
+        <Toggle size={size} aria-label={`Bold ${size}`}>
+          B
+        </Toggle>
+        <Button size={size}>Save</Button>
+      </div>
     </div>
   );
 }
@@ -94,11 +135,13 @@ export const Scale: Story = {
     },
   },
   render: () => (
-    <div className="flex flex-col gap-4">
-      {SIZES.map((size) => (
-        <Row key={size} size={size} />
-      ))}
-    </div>
+    <Card>
+      <CardContent className="@container flex flex-col gap-6">
+        {SIZES.map((size) => (
+          <Row key={size} size={size} />
+        ))}
+      </CardContent>
+    </Card>
   ),
 };
 
@@ -229,7 +272,7 @@ export const RestatedScaleMovesEveryControl: Story = {
       }
     >
       {SIZES.map((size) => (
-        <Row key={size} size={size} />
+        <Row key={size} size={size} heights={COMPACT} />
       ))}
       <Toolbar aria-label="Compact toolbar">
         <ToolbarButton>Bold</ToolbarButton>

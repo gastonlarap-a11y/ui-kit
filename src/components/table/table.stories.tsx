@@ -89,6 +89,50 @@ export const ExposesRowsAndColumns: Story = {
 };
 
 /**
+ * Behaviour check, not a usage example — kept out of the docs page.
+ *
+ * A table wider than its container scrolls inside its own box, and so does everything
+ * in it — including a visually hidden header, which is `position: absolute` and used to
+ * escape the box and widen the whole page.
+ */
+export const HiddenTextStaysInsideTheScrollBox: Story = {
+  tags: ["!autodocs"],
+  render: () => (
+    <div className="w-40">
+      <Table className="min-w-[160rem]">
+        <TableCaption className="sr-only">Wide table</TableCaption>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Name</TableHead>
+            <TableHead>
+              <span className="sr-only">Actions</span>
+            </TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell>Ada</TableCell>
+            <TableCell>
+              <a href="#ada">Open</a>
+            </TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const box = canvasElement.querySelector<HTMLElement>(
+      '[data-slot="table-container"]',
+    );
+    if (!box) throw new Error("no table container");
+    await expect(box.scrollWidth).toBeGreaterThan(box.clientWidth);
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(
+      window.innerWidth,
+    );
+  },
+};
+
+/**
  * A table is mostly hairlines: every row is separated by `--ui-border` and nothing else.
  * That makes it the component where a border token that loses contrast stops the data
  * being readable as rows at all, which no amount of correct markup compensates for.

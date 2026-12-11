@@ -4,3 +4,5 @@
 @import "../src/styles/tokens.css";
 
 @source "../src";
+/* The docs-only helpers and templates live here, outside `src/` so they never ship. */
+@source "./";

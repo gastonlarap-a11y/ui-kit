@@ -33,8 +33,15 @@ export type Scheme = (typeof SCHEMES)[number];
  */
 export function ThemeMatrixGrid({
   children,
+  labelled = false,
 }: {
   children: (brand: Brand, scheme: Scheme) => ReactNode;
+  /**
+   * Names each row and cell. Off by default: a component's matrix is read as "all six
+   * look right", while a guide that compares the palettes needs to say which is which.
+   * The labels sit outside `children`, so the cell keeps the same test ids and contents.
+   */
+  labelled?: boolean;
 }) {
   return (
     <div className="flex flex-col gap-3">
@@ -44,16 +51,40 @@ export function ThemeMatrixGrid({
             data-testid={`row-${scheme}`}
             className="flex flex-wrap items-start gap-4 rounded-lg bg-canvas p-4"
           >
-            {BRANDS.map((brand) => (
-              <div
-                key={brand}
-                data-theme={brand}
-                data-testid={`cell-${scheme}-${brand}`}
-                className="flex items-center gap-2"
-              >
-                {children(brand, scheme)}
-              </div>
-            ))}
+            {labelled ? (
+              <p className="w-full text-(length:--ui-text-xs)/(--ui-text-xs--line-height) font-medium text-fg-muted capitalize">
+                {scheme}
+              </p>
+            ) : null}
+            {BRANDS.map((brand) => {
+              const cell = (
+                <div
+                  key={brand}
+                  data-theme={brand}
+                  data-testid={`cell-${scheme}-${brand}`}
+                  className="flex items-center gap-2"
+                >
+                  {children(brand, scheme)}
+                </div>
+              );
+              if (!labelled) return cell;
+              return (
+                <div
+                  key={brand}
+                  data-theme={brand}
+                  className="flex flex-col gap-2"
+                >
+                  <p className="flex items-center gap-1.5 text-(length:--ui-text-xs)/(--ui-text-xs--line-height) font-medium text-fg capitalize">
+                    <span
+                      aria-hidden
+                      className="size-2.5 rounded-full bg-accent"
+                    />
+                    {brand}
+                  </p>
+                  {cell}
+                </div>
+              );
+            })}
           </div>
         </div>
       ))}

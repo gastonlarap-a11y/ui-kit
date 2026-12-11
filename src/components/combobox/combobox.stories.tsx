@@ -29,15 +29,71 @@ const meta = {
   title: "Molecules/Combobox",
   component: Combobox,
   args: { items: FRUITS },
+  /* Written out by hand: Storybook's docgen cannot resolve the props of a generic
+     component, so without these the docs page listed none at all. */
   argTypes: {
     items: {
       description:
         "The selectable items. Base UI filters this list as the user types, so the " +
         "filtering and the rendering never disagree.",
+      table: {
+        type: { summary: "readonly Value[] | readonly Group<Value>[]" },
+      },
     },
     multiple: {
       description: "Switches the input to removable chips, one per selection.",
+      table: {
+        type: { summary: "boolean" },
+        defaultValue: { summary: "false" },
+      },
     },
+    value: {
+      description:
+        "Controlled selection: an item, `null`, or an array of items with `multiple`.",
+      table: { type: { summary: "Value | Value[] | null" } },
+    },
+    defaultValue: {
+      description: "Uncontrolled starting selection.",
+      table: { type: { summary: "Value | Value[] | null" } },
+    },
+    onValueChange: {
+      description: "Called with the new selection and the event details.",
+      table: {
+        type: { summary: "(value: Value | Value[] | null, details) => void" },
+      },
+    },
+    inputValue: {
+      description: "Controlled text in the input, separate from the selection.",
+      table: { type: { summary: "string" } },
+    },
+    onInputValueChange: {
+      description: "Called as the user types.",
+      table: { type: { summary: "(inputValue: string, details) => void" } },
+    },
+    itemToStringLabel: {
+      description:
+        "Turns an object item into the text shown and searched. Needed when items " +
+        "are objects without a `label`.",
+      table: { type: { summary: "(item: Value) => string" } },
+    },
+    isItemEqualToValue: {
+      description:
+        "How an item is matched against the selection, for objects that are not " +
+        "the same instance.",
+      table: { type: { summary: "(item: Value, value: Value) => boolean" } },
+    },
+    filter: {
+      description: "Replaces the built-in filter; `null` turns filtering off.",
+      table: {
+        type: { summary: "((item, query) => boolean) | null" },
+      },
+    },
+    name: {
+      description: "Submits the selection with a form under this name.",
+      table: { type: { summary: "string" } },
+    },
+    disabled: { table: { type: { summary: "boolean" } } },
+    required: { table: { type: { summary: "boolean" } } },
   },
 } satisfies Meta<typeof Combobox>;
 
@@ -46,7 +102,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: (args) => (
-    <div className="w-64">
+    <div className="w-full max-w-64">
       <Field name="fruit">
         <FieldLabel>Choose a fruit</FieldLabel>
         <Combobox {...args}>
@@ -68,7 +124,7 @@ export const Default: Story = {
 export const Multiple: Story = {
   args: { multiple: true },
   render: (args) => (
-    <div className="w-72">
+    <div className="w-full max-w-72">
       <Field name="fruits">
         <FieldLabel>Choose fruits</FieldLabel>
         <Combobox {...args}>

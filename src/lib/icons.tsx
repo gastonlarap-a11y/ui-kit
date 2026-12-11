@@ -116,6 +116,20 @@ export function SpinnerIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+/**
+ * A panel with a sidebar on its starting edge, for the control that shows or hides one.
+ * The sidebar sits on the left in a left-to-right document, so callers mirror it with
+ * `rtl:-scale-x-100`.
+ */
+export function SidebarIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M9 4v16" />
+    </svg>
+  );
+}
+
 /** Clearing an input, removing a chip, closing something. */
 export function XIcon(props: SVGProps<SVGSVGElement>) {
   return (

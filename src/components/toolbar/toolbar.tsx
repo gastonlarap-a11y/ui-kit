@@ -4,6 +4,7 @@ import { Toolbar as BaseToolbar } from "@base-ui/react/toolbar";
 import type { ComponentProps } from "react";
 
 import { cn } from "../../lib/cn.js";
+import { composedClassName } from "../../lib/composed-class-name.js";
 
 export type ToolbarProps = ComponentProps<typeof BaseToolbar.Root>;
 
@@ -79,27 +80,6 @@ const toolbarItemClasses = [
   "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
   "data-disabled:pointer-events-none data-disabled:opacity-50",
 ];
-
-/**
- * Drops the toolbar's own styling when the item is composed with another component
- * through `render`.
- *
- * Base UI merges the two class strings, and `tailwind-merge` never sees the composed
- * component's classes, so a toolbar item rendering a `danger` Button ended up with the
- * toolbar's `text-fg` over the button's red background — a 3.26:1 contrast failure that
- * axe caught. When you compose, the composed component owns its own appearance; the
- * toolbar only contributes the roving-focus behaviour.
- */
-function composedClassName(
-  render: unknown,
-  own: string[],
-  className: ComponentProps<typeof BaseToolbar.Button>["className"],
-) {
-  if (render !== undefined) {
-    return typeof className === "string" ? className : undefined;
-  }
-  return cn(own, typeof className === "string" ? className : undefined);
-}
 
 /** Groups related controls so a screen reader hears where one set ends. */
 export function ToolbarGroup({

@@ -40,7 +40,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: (args) => (
-    <div className="w-64">
+    <div className="w-full max-w-64">
       <Field name="tag">
         <FieldLabel>Search tags</FieldLabel>
         <Autocomplete {...args}>

@@ -2,8 +2,10 @@
 
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import type { ComponentProps, HTMLAttributes, Ref } from "react";
+import { tv, type VariantProps } from "tailwind-variants";
 
 import { cn } from "../../lib/cn.js";
+import { XIcon } from "../../lib/icons.js";
 
 export type DialogProps = ComponentProps<typeof BaseDialog.Root>;
 
@@ -13,6 +15,9 @@ export type DialogProps = ComponentProps<typeof BaseDialog.Root>;
  *
  * Uncontrolled by default; pass `open` and `onOpenChange` to drive it yourself.
  * Always give it a `DialogTitle` — it becomes the dialog's accessible name.
+ *
+ * `DialogContent` takes a `size` (`sm` to `xl`); `DialogHeader` groups the title and
+ * description, and `DialogCloseButton` adds the corner X for a dialog with no footer.
  *
  * @example
  * <Dialog>
@@ -41,7 +46,37 @@ export function DialogClose(props: ComponentProps<typeof BaseDialog.Close>) {
   return <BaseDialog.Close data-slot="dialog-close" {...props} />;
 }
 
-export type DialogContentProps = ComponentProps<typeof BaseDialog.Popup>;
+export const dialogContentVariants = tv({
+  base: [
+    "relative flex w-full flex-col gap-4 rounded-(--ui-radius-lg) border border-border bg-surface-overlay p-6 text-fg shadow-(--ui-shadow-lg)",
+    "transition-[opacity,transform] duration-(--ui-duration-base) ease-(--ui-ease-out)",
+    "data-ending-style:scale-95 data-ending-style:opacity-0",
+    "data-starting-style:scale-95 data-starting-style:opacity-0",
+    /* Leaves room for the corner X only when there is one, so a header without it keeps
+       its full width. */
+    "[&:has(>[data-slot=dialog-close-button])>[data-slot=dialog-header]]:pe-8",
+  ],
+  variants: {
+    /**
+     * Maximum width, from `--ui-dialog-width-*`. `md` is the default and the width the
+     * dialog always had; `xl` suits a form with two columns or a preview.
+     */
+    size: {
+      sm: "max-w-(--ui-dialog-width-sm)",
+      md: "max-w-(--ui-dialog-width-md)",
+      lg: "max-w-(--ui-dialog-width-lg)",
+      xl: "max-w-(--ui-dialog-width-xl)",
+    },
+  },
+  defaultVariants: {
+    size: "md",
+  },
+});
+
+export interface DialogContentProps
+  extends
+    ComponentProps<typeof BaseDialog.Popup>,
+    VariantProps<typeof dialogContentVariants> {}
 
 /**
  * Bundles the portal, backdrop and viewport so consumers only compose what they
@@ -51,6 +86,7 @@ export type DialogContentProps = ComponentProps<typeof BaseDialog.Popup>;
 export function DialogContent({
   className,
   children,
+  size,
   ...props
 }: DialogContentProps) {
   return (
@@ -69,19 +105,82 @@ export function DialogContent({
       >
         <BaseDialog.Popup
           data-slot="dialog-content"
-          className={cn(
-            "flex w-full max-w-md flex-col gap-4 rounded-(--ui-radius-lg) border border-border bg-surface-overlay p-6 text-fg shadow-(--ui-shadow-lg)",
-            "transition-[opacity,transform] duration-(--ui-duration-base) ease-(--ui-ease-out)",
-            "data-ending-style:scale-95 data-ending-style:opacity-0",
-            "data-starting-style:scale-95 data-starting-style:opacity-0",
-            className,
-          )}
+          className={dialogContentVariants({
+            size,
+            className: typeof className === "string" ? className : undefined,
+          })}
           {...props}
         >
           {children}
         </BaseDialog.Popup>
       </BaseDialog.Viewport>
     </BaseDialog.Portal>
+  );
+}
+
+/**
+ * Groups `DialogTitle` and `DialogDescription`. When the dialog has a
+ * `DialogCloseButton`, the header leaves room for it on the trailing side.
+ *
+ * @example
+ * <DialogHeader>
+ *   <DialogTitle>Invite people</DialogTitle>
+ *   <DialogDescription>They get an email with a link.</DialogDescription>
+ * </DialogHeader>
+ */
+export function DialogHeader({
+  className,
+  ...props
+}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {
+  return (
+    <div
+      data-slot="dialog-header"
+      className={cn("flex flex-col gap-1.5", className)}
+      {...props}
+    />
+  );
+}
+
+export interface DialogCloseButtonProps extends Omit<
+  ComponentProps<typeof BaseDialog.Close>,
+  "children"
+> {
+  /** Accessible name of the button, which shows only a glyph. Defaults to `"Close"`. */
+  label?: string;
+}
+
+/**
+ * The corner X. It sits on the trailing edge of the dialog — the right in a
+ * left-to-right document, the left in a right-to-left one — and is a real
+ * `BaseDialog.Close`, so focus returns to the trigger like any other way of closing.
+ *
+ * @example
+ * <DialogContent>
+ *   <DialogCloseButton />
+ *   <DialogHeader>
+ *     <DialogTitle>Keyboard shortcuts</DialogTitle>
+ *   </DialogHeader>
+ * </DialogContent>
+ */
+export function DialogCloseButton({
+  className,
+  label = "Close",
+  ...props
+}: DialogCloseButtonProps) {
+  return (
+    <BaseDialog.Close
+      data-slot="dialog-close-button"
+      aria-label={label}
+      className={cn(
+        "absolute end-4 top-4 inline-flex size-8 items-center justify-center rounded-(--ui-radius-md) text-fg-muted",
+        "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) hover:bg-muted hover:text-fg",
+        "outline-none focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
+        typeof className === "string" ? className : undefined,
+      )}
+      {...props}
+    >
+      <XIcon aria-hidden className="size-4" />
+    </BaseDialog.Close>
   );
 }
 
