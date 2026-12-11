@@ -51,21 +51,34 @@ export function ContextMenuTrigger(
   );
 }
 
-export type ContextMenuContentProps = ComponentProps<
+export interface ContextMenuContentProps extends ComponentProps<
   typeof BaseContextMenu.Popup
->;
+> {
+  /**
+   * Props for the positioner. Its `anchor` opens the menu somewhere other than the
+   * pointer: a point, as `{ getBoundingClientRect: () => DOMRect.fromRect({ x, y }) }`,
+   * for a menu opened from a "…" button or a keyboard shortcut with `open` controlled on
+   * `ContextMenu`. `className` is merged with the kit's `z-50`.
+   */
+  positionerProps?: Omit<
+    ComponentProps<typeof BaseContextMenu.Positioner>,
+    "className" | "children"
+  > & { className?: string };
+}
 
 /** Bundles the portal and the positioner, which anchors to the pointer. */
 export function ContextMenuContent({
   className,
   children,
+  positionerProps: { className: positionerClassName, ...positionerProps } = {},
   ...props
 }: ContextMenuContentProps) {
   return (
     <BaseContextMenu.Portal>
       <BaseContextMenu.Positioner
         data-slot="context-menu-positioner"
-        className="z-50"
+        {...positionerProps}
+        className={cn("z-50", positionerClassName)}
       >
         <BaseContextMenu.Popup
           data-slot="context-menu-content"

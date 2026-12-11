@@ -73,10 +73,41 @@ export const dialogContentVariants = tv({
   },
 });
 
+/**
+ * A part's props: `className` is a string merged with the kit's, so a class here replaces
+ * the kit's of the same group, and `data-*` attributes reach the element.
+ */
+type PartExtras = {
+  className?: string;
+  [dataAttribute: `data-${string}`]: string | undefined;
+};
+type BackdropPartProps = Omit<
+  ComponentProps<typeof BaseDialog.Backdrop>,
+  "className" | "children"
+> &
+  PartExtras;
+type ViewportPartProps = Omit<
+  ComponentProps<typeof BaseDialog.Viewport>,
+  "className" | "children"
+> &
+  PartExtras;
+
 export interface DialogContentProps
   extends
     ComponentProps<typeof BaseDialog.Popup>,
-    VariantProps<typeof dialogContentVariants> {}
+    VariantProps<typeof dialogContentVariants> {
+  /**
+   * Props for the full-screen backdrop behind the dialog: a different scrim, or a data
+   * attribute the host reads.
+   */
+  backdropProps?: BackdropPartProps;
+  /**
+   * Props for the full-screen viewport that places the dialog — centred by default. Pass
+   * `className` to place it elsewhere (`place-items-start pt-24` holds it near the top), or
+   * a data attribute that must cover the whole window rather than the panel.
+   */
+  viewportProps?: ViewportPartProps;
+}
 
 /**
  * Bundles the portal, backdrop and viewport so consumers only compose what they
@@ -87,21 +118,29 @@ export function DialogContent({
   className,
   children,
   size,
+  backdropProps: { className: backdropClassName, ...backdropProps } = {},
+  viewportProps: { className: viewportClassName, ...viewportProps } = {},
   ...props
 }: DialogContentProps) {
   return (
     <BaseDialog.Portal>
       <BaseDialog.Backdrop
         data-slot="dialog-backdrop"
+        {...backdropProps}
         className={cn(
           "fixed inset-0 bg-scrim",
           "transition-opacity duration-(--ui-duration-base) ease-(--ui-ease-out)",
           "data-ending-style:opacity-0 data-starting-style:opacity-0",
+          backdropClassName,
         )}
       />
       <BaseDialog.Viewport
         data-slot="dialog-viewport"
-        className="fixed inset-0 grid scrollbar-thin scrollbar-thumb-border-strong scrollbar-track-transparent place-items-center overflow-y-auto p-4"
+        {...viewportProps}
+        className={cn(
+          "fixed inset-0 grid scrollbar-thin scrollbar-thumb-border-strong scrollbar-track-transparent place-items-center overflow-y-auto p-4",
+          viewportClassName,
+        )}
       >
         <BaseDialog.Popup
           data-slot="dialog-content"

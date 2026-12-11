@@ -1,10 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import {
   expectSchemesDiffer,
   ThemeMatrixGrid,
 } from "../../../.storybook/theme-matrix.js";
+import { Button } from "../button/button.js";
 import {
   ContextMenu,
   ContextMenuCheckboxItem,
@@ -129,6 +131,74 @@ export const OpensAtThePointerAndRunsAnItem: Story = {
     );
     await expect(document.body.dataset.renamed).toBe("true");
     delete document.body.dataset.renamed;
+  },
+};
+
+/**
+ * The same menu opened from a visible control. With `open` controlled on `ContextMenu`, the
+ * positioner's `anchor` puts it at a point — here the "…" button's lower-left corner — and
+ * no `ContextMenuTrigger` is needed. A context menu is a shortcut; this is how its actions
+ * stay reachable without a right click.
+ */
+export const OpensAtAPoint: Story = {
+  tags: ["!autodocs"],
+  render: function Render() {
+    const [at, setAt] = useState<{ x: number; y: number } | null>(null);
+    return (
+      <>
+        <Button
+          variant="outline"
+          onClick={(event) => {
+            const box = event.currentTarget.getBoundingClientRect();
+            setAt({ x: box.left, y: box.bottom });
+          }}
+        >
+          More actions
+        </Button>
+        <ContextMenu
+          open={at !== null}
+          onOpenChange={(open) => {
+            if (!open) setAt(null);
+          }}
+        >
+          <ContextMenuContent
+            positionerProps={{
+              anchor: {
+                getBoundingClientRect: () =>
+                  DOMRect.fromRect({ x: at?.x ?? 0, y: at?.y ?? 0 }),
+              },
+              side: "bottom",
+              align: "start",
+            }}
+          >
+            <ContextMenuItem>Open</ContextMenuItem>
+            <ContextMenuItem>Rename</ContextMenuItem>
+          </ContextMenuContent>
+        </ContextMenu>
+      </>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole("button", {
+      name: "More actions",
+    });
+    await userEvent.click(button);
+
+    const menu = await within(document.body).findByRole("menu");
+    await waitFor(() => expect(menu).toBeVisible());
+    const box = button.getBoundingClientRect();
+    await waitFor(() => {
+      const popup = menu.getBoundingClientRect();
+      return Promise.all([
+        expect(Math.round(popup.left)).toBe(Math.round(box.left)),
+        expect(Math.round(popup.top)).toBe(Math.round(box.bottom)),
+      ]);
+    });
+
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() =>
+      expect(within(document.body).queryByRole("menu")).not.toBeInTheDocument(),
+    );
   },
 };
 

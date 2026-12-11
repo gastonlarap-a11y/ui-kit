@@ -236,6 +236,62 @@ export const SizesFollowTheTokens: Story = {
 };
 
 /**
+ * `viewportProps` and `backdropProps` reach the two full-screen parts around the panel.
+ * Here the viewport holds the dialog near the top instead of centring it, and carries a
+ * data attribute that must cover the whole window — a file drop target, say — while the
+ * backdrop is dimmed less.
+ */
+export const PlacedByItsViewport: Story = {
+  tags: ["!autodocs"],
+  render: () => (
+    <Dialog>
+      <DialogTrigger
+        render={<Button variant="outline">Open near the top</Button>}
+      />
+      <DialogContent
+        viewportProps={{
+          className: "place-items-start justify-items-center pt-24",
+          "data-drop-zone": "",
+        }}
+        backdropProps={{ className: "opacity-50", "data-scrim": "soft" }}
+      >
+        <DialogTitle>Import a collection</DialogTitle>
+        <DialogDescription>
+          Drop a file anywhere on the window.
+        </DialogDescription>
+      </DialogContent>
+    </Dialog>
+  ),
+  play: async ({ canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole("button", { name: "Open near the top" }),
+    );
+    const dialog = await within(document.body).findByRole("dialog");
+    const viewport = dialog.closest('[data-slot="dialog-viewport"]');
+    const backdrop = document.querySelector('[data-slot="dialog-backdrop"]');
+    if (
+      !(viewport instanceof HTMLElement) ||
+      !(backdrop instanceof HTMLElement)
+    ) {
+      throw new Error("the dialog has no viewport or backdrop");
+    }
+    await expect(viewport).toHaveAttribute("data-drop-zone");
+    await expect(backdrop).toHaveAttribute("data-scrim", "soft");
+    await waitFor(() => expect(getComputedStyle(backdrop).opacity).toBe("0.5"));
+    // Near the top, not centred: the panel starts at the viewport's 6rem of padding.
+    await waitFor(() =>
+      expect(Math.round(dialog.getBoundingClientRect().top)).toBe(96),
+    );
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() =>
+      expect(
+        within(document.body).queryByRole("dialog"),
+      ).not.toBeInTheDocument(),
+    );
+  },
+};
+
+/**
  * Triggers only. `DialogContent` renders into `<body>`, so it resolves the theme of
  * `<html>` and not the subtree its trigger sits in; six open dialogs here would audit
  * the document theme six times and would fight each other for the focus trap. The
