@@ -52,6 +52,33 @@ export const Default: Story = {
 };
 
 /**
+ * `CardTitle` is an `h3` by default, which suits a card inside a section with its own
+ * `h2`. A card that is itself a section of the page takes `level={2}`, so the outline
+ * never skips a level — axe's `heading-order` checks exactly that.
+ */
+export const HeadingLevel: Story = {
+  render: (args) => (
+    <section aria-labelledby="usage-title" className="max-w-sm">
+      <h1 id="usage-title" className="mb-4 font-semibold">
+        Usage
+      </h1>
+      <Card {...args}>
+        <CardHeader>
+          <CardTitle level={2}>This month</CardTitle>
+          <CardDescription>1,284 requests across 3 projects.</CardDescription>
+        </CardHeader>
+      </Card>
+    </section>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      canvas.getByRole("heading", { level: 2, name: "This month" }),
+    ).toHaveAttribute("data-slot", "card-title");
+  },
+};
+
+/**
  * The card is the kit's elevation test: it has to read as raised against the canvas in
  * both schemes, and the two do it differently. In light, `--ui-surface` is pure white in
  * every brand, so only the border and the canvas underneath carry the hue; in dark, the

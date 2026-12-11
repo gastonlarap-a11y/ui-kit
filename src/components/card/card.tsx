@@ -42,12 +42,21 @@ export function CardHeader({ className, ...props }: DivProps) {
   );
 }
 
-export function CardTitle({
-  className,
-  ...props
-}: HTMLAttributes<HTMLHeadingElement> & { ref?: Ref<HTMLHeadingElement> }) {
+export interface CardTitleProps extends HTMLAttributes<HTMLHeadingElement> {
+  /**
+   * Heading level, so the card slots into the page's outline. Defaults to `3`, a card
+   * inside a section with its own `h2`; use `2` for a card that is itself a section of
+   * the page, right under its `h1`, and `1` for a card that is the whole page — a
+   * sign-in form. The size stays the same: pass a `className` to change it.
+   */
+  level?: 1 | 2 | 3 | 4 | 5 | 6;
+  ref?: Ref<HTMLHeadingElement>;
+}
+
+export function CardTitle({ level = 3, className, ...props }: CardTitleProps) {
+  const Heading = `h${level}` as const;
   return (
-    <h3
+    <Heading
       data-slot="card-title"
       className={cn(
         "text-(length:--ui-text-base) leading-none font-semibold",

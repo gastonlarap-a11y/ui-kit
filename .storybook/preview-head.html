@@ -4,4 +4,29 @@
   .sbdocs.sbdocs-content {
     max-width: 1200px;
   }
+
+  /* The props table is wider than a phone (591–737px) and Storybook gives it no scroll
+     container of its own, so every component page scrolled sideways at 390px. Making the
+     table its own scroll box fixed all 43 affected pages; the code blocks already scroll. */
+  .sbdocs .docblock-argstable {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Storybook styles inline code only inside a p, li or heading. MDX wraps a table cell's
+     content in a <p> when it has several nodes but not when it is a single <code>, so the
+     same table showed some values as chips and others as bare text. These are the values
+     Storybook's own rule uses for code in a paragraph. */
+  .sbdocs td > code {
+    line-height: 1;
+    margin: 0 2px;
+    padding: 3px 5px;
+    white-space: nowrap;
+    border-radius: 3px;
+    font-size: 13px;
+    border: 1px solid rgb(236, 242, 249);
+    color: rgba(24, 24, 27, 0.9);
+    background-color: rgb(246, 249, 252);
+  }
 </style>

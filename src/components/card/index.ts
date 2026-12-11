@@ -5,4 +5,5 @@ export {
   CardFooter,
   CardHeader,
   CardTitle,
+  type CardTitleProps,
 } from "./card.js";

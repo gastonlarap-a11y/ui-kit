@@ -1,4 +1,14 @@
-import { Meta } from "@storybook/addon-docs/blocks";
+import { Meta, Unstyled } from "@storybook/addon-docs/blocks";
+
+import { GuideLink } from "../../.storybook/guide-link.js";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "../components/table/table.js";
 
 <Meta title="Guides/Getting started" />
 
@@ -7,7 +17,57 @@ import { Meta } from "@storybook/addon-docs/blocks";
 Accessible React components built on [Base UI](https://base-ui.com) and Tailwind CSS v4.
 
 Every component in the sidebar has its own page with a live example, the exact import
-line, a copyable snippet and the full list of props.
+line, a copyable snippet and the full list of props. The guides below cover what holds
+across all of them — and each one is a test that runs in CI, not just a page.
+
+<Unstyled>
+  <div className="my-8 grid gap-3 sm:grid-cols-2">
+    <GuideLink to="guides-tokens" level={2} title="Tokens">
+      Every colour pair, measured against WCAG AA in all three brands and both
+      schemes.
+    </GuideLink>
+    <GuideLink to="guides-sizing" level={2} title="Sizing">
+      One height per size step, so inputs, selects and buttons line up in a row.
+    </GuideLink>
+    <GuideLink to="guides-direction" level={2} title="Direction">
+      The same components side by side, left to right and right to left.
+    </GuideLink>
+    <GuideLink to="guides-host" level={2} title="Host">
+      What installing the kit does to your own Tailwind utilities: nothing.
+    </GuideLink>
+  </div>
+</Unstyled>
+
+## Start from a page
+
+The kit goes past single components. Four **organisms** are ready-made sections of an
+application, published with the rest; four **templates** are whole pages built from them,
+on the docs site only, written against `@galarap/ui` exactly as your app would — copy the
+file and replace the data.
+
+<Unstyled>
+  <div className="my-8 grid gap-3 sm:grid-cols-2">
+    <GuideLink to="templates-dashboard" title="Dashboard">
+      A collapsible sidebar, ⌘K search, the month's numbers and recent activity.
+    </GuideLink>
+    <GuideLink to="templates-crud-list" title="CRUD list">
+      Search, pages, a dialog to create and edit, a confirmation before
+      deleting.
+    </GuideLink>
+    <GuideLink to="templates-settings" title="Settings">
+      Tabs and cards of fields, with a bar to save or discard what changed.
+    </GuideLink>
+    <GuideLink to="templates-sign-in" title="Sign in">
+      Email and password, then a six-digit code, with every error state.
+    </GuideLink>
+    <GuideLink to="organisms-appshell" title="AppShell">
+      The frame of an app: sidebar, header and page, from phone to desktop.
+    </GuideLink>
+    <GuideLink to="organisms-commandmenu" title="CommandMenu">
+      A ⌘K palette of everything the application can do.
+    </GuideLink>
+  </div>
+</Unstyled>
 
 ## Install
 
@@ -36,7 +96,8 @@ utilities these components actually render:
 The tokens add colour utilities (`bg-surface`, `text-fg-muted`, …) and redefine none of
 Tailwind's own, so the `rounded-md` or `text-sm` in your markup keeps its value. To make the
 components match a design system you already have, restate the `--ui-*` properties once —
-see "Adopting the kit in an app with its own tokens" in the README.
+the Host guide shows how, and the README's "Adopting the kit in an app with its own tokens"
+walks through it.
 
 ### Without Tailwind
 
@@ -76,10 +137,30 @@ inside a React Server Component without wrapping them yourself. You can render
 
 Two independent attributes, both usable on `<html>` or on any subtree:
 
-| Attribute      | Values                                       |
-| -------------- | -------------------------------------------- |
-| `data-theme`   | `blue` (default), `green`, `purple`          |
-| `class="dark"` | opts that subtree into the dark color scheme |
+<Table className="my-4">
+  <TableHeader>
+    <TableRow>
+      <TableHead>Attribute</TableHead>
+      <TableHead>Values</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell>
+        <code>data-theme</code>
+      </TableCell>
+      <TableCell>
+        <code>blue</code> (default), <code>green</code>, <code>purple</code>
+      </TableCell>
+    </TableRow>
+    <TableRow>
+      <TableCell>
+        <code>class="dark"</code>
+      </TableCell>
+      <TableCell>opts that subtree into the dark color scheme</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>
 
 ```tsx
 <html lang="en" data-theme="green" className="dark">
@@ -101,11 +182,36 @@ Use the toolbar at the top of this page to preview any component in either theme
 
 Controls that can sit in a row share one scale, so they line up without a height override:
 
-| `size` | Height         |
-| ------ | -------------- |
-| `sm`   | 32px           |
-| `md`   | 36px (default) |
-| `lg`   | 44px           |
+<Table className="my-4">
+  <TableHeader>
+    <TableRow>
+      <TableHead>
+        <code>size</code>
+      </TableHead>
+      <TableHead>Height</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell>
+        <code>sm</code>
+      </TableCell>
+      <TableCell>32px</TableCell>
+    </TableRow>
+    <TableRow>
+      <TableCell>
+        <code>md</code>
+      </TableCell>
+      <TableCell>36px (default)</TableCell>
+    </TableRow>
+    <TableRow>
+      <TableCell>
+        <code>lg</code>
+      </TableCell>
+      <TableCell>44px</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>
 
 ```tsx
 <div className="flex items-center gap-2">

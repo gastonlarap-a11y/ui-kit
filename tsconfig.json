@@ -19,7 +19,13 @@
     "declaration": true,
     "noEmit": true,
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true
+    "forceConsistentCasingInFileNames": true,
+
+    /* The docs templates import `@galarap/ui` like an application would; this points
+       the checker at the source, as the Vite alias does for the bundler. */
+    "paths": {
+      "@galarap/ui": ["./src/index.ts"]
+    }
   },
   /* `.storybook` is spelled out with globs on purpose: a bare directory entry does
      not match dot-prefixed folders, which silently left it out of the program. */

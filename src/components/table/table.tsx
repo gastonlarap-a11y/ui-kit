@@ -36,14 +36,33 @@ type SectionProps = HTMLAttributes<HTMLTableSectionElement> & {
  *   </TableBody>
  * </Table>
  */
-export function Table({
-  className,
-  ...props
-}: TableHTMLAttributes<HTMLTableElement> & { ref?: Ref<HTMLTableElement> }) {
+export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
+  ref?: Ref<HTMLTableElement>;
+  /**
+   * Props for the scroll box the table sits in. A table wider than its container
+   * scrolls sideways, and when no cell holds a link or a button a keyboard user can only
+   * reach that scroll in browsers that focus scroll boxes on their own — not every
+   * browser does, and Safari does not. Give a wide table
+   * `containerProps={{ tabIndex: 0, role: "region", "aria-label": "…" }}` so it is one
+   * tab stop with a name in all of them.
+   */
+  containerProps?: HTMLAttributes<HTMLDivElement> & {
+    ref?: Ref<HTMLDivElement>;
+  };
+}
+
+export function Table({ className, containerProps, ...props }: TableProps) {
   return (
+    /* `relative` makes the scroll box the containing block of anything absolutely
+       positioned inside it. Without it a visually hidden header (`sr-only` is
+       `position: absolute`) escaped the clip and widened the whole page on a phone. */
     <div
+      {...containerProps}
       data-slot="table-container"
-      className="w-full scrollbar-thin scrollbar-thumb-border-strong scrollbar-track-transparent overflow-x-auto"
+      className={cn(
+        "relative w-full scrollbar-thin scrollbar-thumb-border-strong scrollbar-track-transparent overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
+        containerProps?.className,
+      )}
     >
       <table
         data-slot="table"

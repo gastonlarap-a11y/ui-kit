@@ -38,10 +38,19 @@ const meta = {
   },
   argTypes: {
     variant: variantArgType(
-      ["solid", "outline", "ghost", "danger", "danger-ghost"],
+      [
+        "solid",
+        "outline",
+        "ghost",
+        "danger",
+        "danger-ghost",
+        "success",
+        "warning",
+      ],
       "Visual weight. `solid` for the one primary action on the screen, `outline` and " +
-        "`ghost` for secondary ones, `danger` for destructive actions, and " +
-        "`danger-ghost` for a destructive action that is not the point of the screen.",
+        "`ghost` for secondary ones, `danger` for destructive actions, " +
+        "`danger-ghost` for a destructive action that is not the point of the screen, " +
+        "and `success` / `warning` for an action whose outcome has a colour of its own.",
     ),
     size: variantArgType(
       ["sm", "md", "lg", "icon-sm", "icon-md", "icon-lg"],
@@ -80,6 +89,12 @@ export const Variants: Story = {
       </Button>
       <Button {...args} variant="danger-ghost">
         Danger ghost
+      </Button>
+      <Button {...args} variant="success">
+        Success
+      </Button>
+      <Button {...args} variant="warning">
+        Warning
       </Button>
     </div>
   ),
@@ -308,6 +323,22 @@ export const ThemeMatrix: Story = {
                 >
                   <TrashGlyph />
                 </Button>
+                <Button
+                  {...args}
+                  variant="success"
+                  size="sm"
+                  aria-label={`Approve ${scheme} ${brand}`}
+                >
+                  Approve
+                </Button>
+                <Button
+                  {...args}
+                  variant="warning"
+                  size="sm"
+                  aria-label={`Proceed ${scheme} ${brand}`}
+                >
+                  Proceed
+                </Button>
               </div>
             ))}
           </div>
@@ -331,6 +362,20 @@ export const ThemeMatrix: Story = {
     await expect(
       getComputedStyle(light[0] as HTMLElement).backgroundColor,
     ).not.toBe(getComputedStyle(light[2] as HTMLElement).backgroundColor);
+
+    // `success` and `warning` carry no brand, but they are scheme-dependent: the dark
+    // fills are lighter so their dark ink keeps its ratio.
+    for (const name of ["Approve", "Proceed"]) {
+      await expect(
+        getComputedStyle(
+          canvas.getByRole("button", { name: `${name} light blue` }),
+        ).backgroundColor,
+      ).not.toBe(
+        getComputedStyle(
+          canvas.getByRole("button", { name: `${name} dark blue` }),
+        ).backgroundColor,
+      );
+    }
 
     // The neutrals must flip too, not just the accents. Checking only the accent
     // hid a real bug: the accents are declared on [data-theme], which re-resolves

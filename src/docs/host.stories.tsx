@@ -1,7 +1,17 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 
+import type { CSSProperties, ReactNode } from "react";
+
+import { Badge } from "../components/badge/badge.js";
 import { Button } from "../components/button/button.js";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "../components/card/card.js";
 
 /**
  * What importing the kit does to the application around it: nothing.
@@ -31,6 +41,7 @@ const TAILWIND_DEFAULTS = {
   radiusMd: "6px",
   shadowSm:
     "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+  textSm: "14px",
   textSmLineHeight: "20px",
   easeOut: "cubic-bezier(0, 0, 0.2, 1)",
 } as const;
@@ -50,6 +61,117 @@ function HostPage() {
   );
 }
 
+/** A host restating the kit's scale for a denser product, as `HostCanRestateTheScale` does. */
+const DENSE_SCALE = {
+  "--ui-radius-md": "6px",
+  "--ui-text-sm": "13px",
+  "--ui-text-sm--line-height": "20px",
+} as CSSProperties;
+
+/** One side of the comparison: who wrote the markup, what it renders, what it resolved to. */
+function Column({
+  owner,
+  title,
+  description,
+  facts,
+  children,
+}: {
+  owner: string;
+  title: string;
+  description: string;
+  facts: Array<[string, string]>;
+  children: ReactNode;
+}) {
+  return (
+    <Card>
+      <CardHeader>
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge variant="outline">{owner}</Badge>
+          <CardTitle>{title}</CardTitle>
+        </div>
+        <CardDescription>{description}</CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-4">
+        <div className="flex min-h-20 items-center">{children}</div>
+        <dl className="flex flex-col gap-1 border-t border-border pt-3">
+          {facts.map(([term, value]) => (
+            <div key={term} className="flex flex-wrap justify-between gap-x-4">
+              <dt className="whitespace-nowrap text-fg-muted">
+                <code>{term}</code>
+              </dt>
+              <dd className="whitespace-nowrap tabular-nums">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </CardContent>
+    </Card>
+  );
+}
+
+/**
+ * The three things that have to hold, side by side. Every value printed here is also
+ * asserted by one of this guide's behaviour checks, which run in CI but stay off this
+ * page, so the page cannot drift from what the kit does.
+ */
+export const SideBySide: Story = {
+  parameters: {
+    docs: {
+      source: {
+        language: "css",
+        code: [
+          "/* app/globals.css — only if you want the kit denser */",
+          ":root {",
+          "  --ui-radius-md: 6px;",
+          "  --ui-text-sm: 13px;",
+          "  --ui-text-sm--line-height: 20px;",
+          "}",
+        ].join("\n"),
+      },
+    },
+  },
+  render: () => (
+    <div className="grid gap-4 lg:grid-cols-3">
+      <Column
+        owner="host"
+        title="Your utilities"
+        description="Tailwind's stock keys keep their values after the kit is installed."
+        facts={[
+          ["rounded-md", "6px"],
+          ["text-sm", "14px / 20px"],
+        ]}
+      >
+        <div className="rounded-md border border-border bg-canvas p-3 text-sm shadow-sm">
+          The host application's own markup.
+        </div>
+      </Column>
+      <Column
+        owner="kit"
+        title="The kit's scale"
+        description="Components read --ui-* properties that nothing else in the app reads."
+        facts={[
+          ["--ui-radius-md", "10px"],
+          ["--ui-text-sm", "14px / 21px"],
+        ]}
+      >
+        <Button>Kit button</Button>
+      </Column>
+      <Column
+        owner="host + kit"
+        title="Restated by the host"
+        description="Set the properties once and every component follows, no className per call."
+        facts={[
+          ["--ui-radius-md", "6px"],
+          ["--ui-text-sm", "13px / 20px"],
+        ]}
+      >
+        <div style={DENSE_SCALE}>
+          <Button>Dense button</Button>
+        </div>
+      </Column>
+    </div>
+  ),
+};
+
 export const HostUtilitiesKeepTheirDefaults: Story = {
   tags: ["!autodocs"],
   render: () => <HostPage />,
@@ -64,6 +186,7 @@ export const HostUtilitiesKeepTheirDefaults: Story = {
       shadowSm: style.boxShadow.endsWith(TAILWIND_DEFAULTS.shadowSm)
         ? TAILWIND_DEFAULTS.shadowSm
         : style.boxShadow,
+      textSm: style.fontSize,
       textSmLineHeight: style.lineHeight,
       easeOut: style.transitionTimingFunction,
     }).toEqual(TAILWIND_DEFAULTS);
@@ -110,15 +233,7 @@ export const KitComponentsKeepTheKitScale: Story = {
 export const HostCanRestateTheScale: Story = {
   tags: ["!autodocs"],
   render: () => (
-    <div
-      style={
-        {
-          "--ui-radius-md": "6px",
-          "--ui-text-sm": "13px",
-          "--ui-text-sm--line-height": "20px",
-        } as React.CSSProperties
-      }
-    >
+    <div style={DENSE_SCALE}>
       <Button data-testid="dense-button">Dense button</Button>
     </div>
   ),

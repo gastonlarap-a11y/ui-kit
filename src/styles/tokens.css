@@ -108,6 +108,11 @@
   --ui-text-lg: 1.125rem;
   --ui-text-lg--line-height: 1.45;
   --ui-text-lg--letter-spacing: -0.01em;
+  /* A page's own title, set by `PageHeaderTitle`. One step, not a display scale: the
+     kit names a page, it does not set a hero. */
+  --ui-text-2xl: 1.5rem;
+  --ui-text-2xl--line-height: 1.25;
+  --ui-text-2xl--letter-spacing: -0.02em;
 
   --ui-radius-sm: 0.5rem;
   --ui-radius-md: 0.625rem;
@@ -123,6 +128,18 @@
   --ui-control-height-sm: 2rem;
   --ui-control-height-md: 2.25rem;
   --ui-control-height-lg: 2.75rem;
+
+  /* `DialogContent`'s `size` steps, as maximum widths. `md` is the default and is the
+     28rem the dialog always had, so a host that never passes `size` sees no change. */
+  --ui-dialog-width-sm: 24rem;
+  --ui-dialog-width-md: 28rem;
+  --ui-dialog-width-lg: 32rem;
+  --ui-dialog-width-xl: 42rem;
+
+  /* `AppShellSidebar`'s two widths: open, and collapsed to a rail of icons. The rail fits
+     one `md` control plus the sidebar's padding on each side. */
+  --ui-sidebar-width: 16rem;
+  --ui-sidebar-width-collapsed: 3.5rem;
 
   /* The gap between a focused control and its 2px focus outline. The inset outlines of
      the input group's own buttons stay at 1px: their outline sits inside the group. */

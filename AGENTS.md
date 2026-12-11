@@ -6,11 +6,18 @@ npm as `@galarap/ui`, documented as a Storybook site on GitHub Pages.
 ## Layout
 
 - `src/components/<name>/` — `<name>.tsx` + `<name>.stories.tsx` + `index.ts`, re-exported from `src/index.ts`
-- `src/lib/` — helpers; `cn`, `useDataTable` and `useConfirm` are public, `icons.tsx` and
-  `popup-classes.ts` never ship in the barrel
+- `src/lib/` — helpers; `cn` and the composites' hooks (`useDataTable`, `useConfirm`,
+  `useAppShell`, `useCommandMenu`) are public; `icons.tsx`, `popup-classes.ts`,
+  `composed-class-name.ts` and `use-shortcut.ts` never ship in the barrel
 - `src/styles/tokens.css` — the public token entrypoint, shipped uncompiled on purpose
-- `.storybook/` — docs-only helpers (`arg-types.ts`, `theme-matrix.tsx`); they live outside
-  `src/` because tsup builds every `src/**` module
+- `.storybook/` — docs-only helpers (`arg-types.ts`, `theme-matrix.tsx`, `guide-link.tsx`,
+  `glyphs.tsx`, `template-story.ts`); they live outside `src/` because tsup builds every
+  `src/**` module
+- `.storybook/templates/` — the `Templates/` pages (Dashboard, Settings, Sign in, CRUD
+  list). They import `@galarap/ui` exactly as an application would; an alias in
+  `vite.config.ts` and `paths` in `tsconfig.json` point that at `src/index.ts`. Their
+  stories live in `src/templates/` and show the page's own file through `?raw`, so what is
+  copied is what runs. Templates are documentation, never package API
 - `scripts/` — build and publish guards, run from npm scripts
 
 ## Commands
@@ -60,13 +67,15 @@ Do not "simplify" this to a single `typescript` dependency until 7.1 lands the A
 
 - `src/index.ts` is the only entry point; `src/lib/` is internal except for what the
   barrel re-exports.
-- **Atoms never import another component** — only `src/lib/`. That is 39 of the 42
+- **Atoms never import another component** — only `src/lib/`. That is 48 of the 53
   components and the invariant still holds for all of them.
 - **A composite may compose atoms**, and must keep its behaviour in a `src/lib/` hook with
   no JSX, exported on its own so a consumer can rebuild the markup and keep the logic.
-  There are exactly three: `DataTable`, `Pagination` and `ConfirmProvider`. Adding one is
-  a deliberate decision, not the default: reach for it only when the behaviour is worth
-  more than the coupling.
+  There are exactly five: `DataTable`, `Pagination`, `ConfirmProvider`, `AppShell` and
+  `CommandMenu` — the last two are the `Organisms/` that compose (see decision 0002 in
+  the harness). Adding one is a deliberate decision, not the default: reach for it only
+  when the behaviour is worth more than the coupling. `PageHeader` and `EmptyState` sit
+  under `Organisms/` too, but import nothing: the Storybook category is a separate axis.
 - **A wrapper that can be composed through `render` must not impose color.** Base UI
   merges both class strings and `tailwind-merge` never sees the composed component's, so
   the wrapper wins and silently overrides it — this produced a real contrast failure in
@@ -82,7 +91,7 @@ Do not "simplify" this to a single `typescript` dependency until 7.1 lands the A
 
 ## Theme coverage
 
-All 42 components render the 3 brands × 2 schemes matrix, so a contrast regression in
+All 53 components render the 3 brands × 2 schemes matrix, so a contrast regression in
 `green` or `dark` fails CI for every one of them. The grid, the cell lookup and the two
 assertions every matrix repeats live in `.storybook/theme-matrix.tsx`; a new component
 composes `ThemeMatrixGrid` and asserts what is brand- or scheme-dependent about itself

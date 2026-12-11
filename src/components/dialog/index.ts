@@ -1,11 +1,15 @@
 export {
   Dialog,
   DialogClose,
+  DialogCloseButton,
   DialogContent,
+  dialogContentVariants,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
   DialogTitle,
   DialogTrigger,
+  type DialogCloseButtonProps,
   type DialogContentProps,
   type DialogProps,
 } from "./dialog.js";

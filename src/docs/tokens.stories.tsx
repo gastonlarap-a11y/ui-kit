@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { expect, within } from "storybook/test";
 
 import {
@@ -18,7 +19,8 @@ import { cn } from "../lib/cn.js";
  *
  * This story renders each documented pair in all six brand/scheme combinations and
  * measures what the browser actually paints, so the contract fails here rather than in
- * someone's product.
+ * someone's product. The ratio printed next to each pair is that measurement, taken live
+ * in your browser: text needs 4.5:1 (SC 1.4.3), a control's boundary 3:1 (SC 1.4.11).
  */
 const meta = {
   title: "Guides/Tokens",
@@ -186,23 +188,74 @@ const ELEVATION_PAIRS = [
 
 const PAIRS = [...TEXT_PAIRS, ...BOUNDARY_PAIRS];
 
+/**
+ * Measures the swatch the way `MeetsItsContrastContract` does, after paint, so the number
+ * on the page is the one the browser produced rather than one copied into the source.
+ *
+ * It re-measures after every render because the toolbar's theme switch re-renders the
+ * story while the decorator rewrites `<html>` in an effect of its own; the frame delay
+ * lets that land first. Setting the same number again is a no-op, so this settles.
+ */
+function useMeasuredRatio(
+  ref: RefObject<HTMLDivElement | null>,
+  read: Pair["read"],
+): number | null {
+  const [ratio, setRatio] = useState<number | null>(null);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const swatch = ref.current;
+      const sample = swatch?.querySelector('[data-slot="sample"]');
+      if (!swatch || !sample) return;
+      setRatio(
+        contrastRatio(
+          getComputedStyle(sample)[read],
+          getComputedStyle(swatch).backgroundColor,
+        ),
+      );
+    });
+    return () => cancelAnimationFrame(frame);
+  });
+
+  return ratio;
+}
+
 /** Sample over `against`, tagged so the assertion can find it again. */
 function Swatch({ pair }: { pair: Pair }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const ratio = useMeasuredRatio(ref, pair.read);
+  const measured = ratio === null ? "…" : `${ratio.toFixed(2)}:1`;
+
   return (
     <div
+      ref={ref}
       data-pair={pair.name}
       className={cn(
-        "flex w-40 items-center gap-2 rounded-sm px-2 py-1",
+        "flex w-56 items-center gap-2 rounded-(--ui-radius-sm) px-2.5 py-1.5",
         pair.against,
       )}
     >
       {pair.read === "color" ? (
-        <span
-          data-slot="sample"
-          className={cn("text-xs font-medium", pair.sample)}
-        >
-          {pair.name}
-        </span>
+        <>
+          <span
+            data-slot="sample"
+            className={cn(
+              "text-(length:--ui-text-xs)/(--ui-text-xs--line-height) font-medium",
+              pair.sample,
+            )}
+          >
+            {pair.name}
+          </span>
+          {/* Same ink as the sample, so it is held to the very ratio it reports. */}
+          <span
+            className={cn(
+              "ms-auto text-(length:--ui-text-xs)/(--ui-text-xs--line-height) tabular-nums",
+              pair.sample,
+            )}
+          >
+            {measured}
+          </span>
+        </>
       ) : (
         <>
           <span
@@ -210,9 +263,27 @@ function Swatch({ pair }: { pair: Pair }) {
             aria-hidden
             className={cn("size-4 shrink-0 rounded-full", pair.sample)}
           />
-          <span className="text-xs text-fg">{pair.name}</span>
+          <span className="text-(length:--ui-text-xs)/(--ui-text-xs--line-height) text-fg">
+            {pair.name}
+          </span>
+          <span className="ms-auto text-(length:--ui-text-xs)/(--ui-text-xs--line-height) text-fg tabular-nums">
+            {measured}
+          </span>
         </>
       )}
+    </div>
+  );
+}
+
+function PairGroup({ title, pairs }: { title: string; pairs: Pair[] }) {
+  return (
+    <div className="flex flex-col gap-1">
+      <p className="px-2.5 pb-1 text-(length:--ui-text-xs)/(--ui-text-xs--line-height) text-fg-muted">
+        {title}
+      </p>
+      {pairs.map((pair) => (
+        <Swatch key={pair.name} pair={pair} />
+      ))}
     </div>
   );
 }
@@ -230,12 +301,11 @@ export const Palette: Story = {
     },
   },
   render: () => (
-    <ThemeMatrixGrid>
+    <ThemeMatrixGrid labelled>
       {() => (
-        <div className="flex flex-col gap-1">
-          {PAIRS.map((pair) => (
-            <Swatch key={pair.name} pair={pair} />
-          ))}
+        <div className="flex flex-col gap-4">
+          <PairGroup title="Text · needs 4.5:1" pairs={TEXT_PAIRS} />
+          <PairGroup title="Boundaries · need 3:1" pairs={BOUNDARY_PAIRS} />
         </div>
       )}
     </ThemeMatrixGrid>

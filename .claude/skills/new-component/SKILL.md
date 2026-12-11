@@ -32,8 +32,9 @@ The rule is mechanical: `"use client"` if and only if the file imports `@base-ui
 **or holds state**. Base UI wrappers inherit `ref` through `ComponentProps` — never
 redeclare it there.
 
-Composing other components is a third shape — a composite, like `DataTable`. It needs a
-headless hook in `src/lib/` exported alongside it. Do not reach for it by default; see
+Composing other components is a third shape — a composite, like `DataTable` or
+`AppShell`. It needs a headless hook in `src/lib/` exported alongside it, and its name
+added to `COMPOSITES` in the `verify` skill. Do not reach for it by default; see
 the composite rule in `.claude/rules/components.md`.
 
 ## 3. Create the directory
@@ -52,14 +53,15 @@ Relative imports carry the `.js` extension.
 
 Copy the structure from `src/components/button/button.stories.tsx`:
 
-- `title: "Atoms/<Name>"` or `"Molecules/<Name>"`; `satisfies Meta<typeof X>`.
+- `title: "Atoms/<Name>"`, `"Molecules/<Name>"` or `"Organisms/<Name>"`;
+  `satisfies Meta<typeof X>`.
 - Describe variant props and `className` with `variantArgType` / `classNameArgType` from
   `.storybook/arg-types.js` — docgen lists a variant's values without a description, and
   drops `className`.
 - A `play` function per behaviour worth guaranteeing. Behaviour-only stories get
   `tags: ["!autodocs"]`.
 - **A `ThemeMatrix` story**, built on `ThemeMatrixGrid` from `.storybook/theme-matrix.js`
-  so all 42 components audit the same six combinations. Do not hand-roll the grid. Assert
+  so all 53 components audit the same six combinations. Do not hand-roll the grid. Assert
   what is genuinely brand- or scheme-dependent about _your_ component with `readPerBrand`
   — `--ui-surface` is white in all three light palettes, so a test that samples it in
   light can never fail. `button.stories.tsx` is the exemplar for an in-place component,

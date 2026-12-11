@@ -22,9 +22,13 @@ instead of class overrides.
   Importing the kit never redefines a Tailwind default in your own markup.
 - **It stays out of your way.** No font family, no icon dependency, no CSS reset. ESM-only
   and tree-shakeable, with `"use client"` boundaries intact for React Server Components.
-- **42 components**, from `Button` and `Select` to `DataTable`, `Combobox` and `Toast` —
-  and headless hooks (`useDataTable`, `useConfirm`) where the behaviour is worth keeping
-  without the markup.
+- **53 components**, from `Button` and `Select` to `DataTable`, `Combobox` and `Toast`,
+  plus ready-made organisms — `AppShell`, `CommandMenu`, `PageHeader`, `EmptyState` —
+  and headless hooks (`useDataTable`, `useConfirm`, `useAppShell`, `useCommandMenu`)
+  where the behaviour is worth keeping without the markup.
+- **Whole pages to copy.** The docs site has four templates — a dashboard, settings, sign
+  in and a CRUD list — each written against `@galarap/ui` exactly as your app would, with
+  every state included: loading, empty, error and success.
 
 > Status: pre-release. The public API is not stable until `1.0.0`; see the
 > [changelog](https://github.com/gastonlarap-a11y/ui-kit/blob/main/CHANGELOG.md).
@@ -99,11 +103,12 @@ the tokens are written for.
 
 One caveat worth knowing before you rely on it: components that render in a portal —
 `Dialog`, `AlertDialog`, `Drawer`, `Select`, `Combobox`, `Autocomplete`, `Popover`,
-`Tooltip`, `DropdownMenu` and `ConfirmProvider` — are attached to `<body>`, so they
+`Tooltip`, `DropdownMenu`, `ContextMenu`, `NavigationMenu`, `PreviewCard`, `CommandMenu`
+and `ConfirmProvider` — are attached to `<body>`, so they
 resolve the theme on `<html>` rather than the subtree their trigger sits in. Scoped
 theming applies to in-place components; popups follow the document.
 
-All 42 components are rendered in all six brand/scheme combinations on every test run, so
+All 53 components are rendered in all six brand/scheme combinations on every test run, so
 a contrast regression in any of them fails CI. axe runs pinned to WCAG 2.2 AA, and every
 documented token pair is measured against its WCAG ratio in all six combinations.
 
@@ -189,9 +194,10 @@ npm run check:tarball   # assert nothing but dist/ ever ships
 ### Project structure
 
 - `src/components/<name>/` — component, its stories and a one-line barrel
-- `src/lib/` — internal helpers; `cn`, `useDataTable` and `useConfirm` are public
+- `src/lib/` — internal helpers; `cn` and the composites' hooks are public
 - `src/styles/tokens.css` — the public token entrypoint, shipped uncompiled
 - `.storybook/` — docs-only helpers, kept out of `src/` so they never ship
+- `.storybook/templates/` — the template pages; their stories live in `src/templates/`
 
 `pack-check` and `check:tarball` are the gates that matter: they pack the package exactly
 as npm would, verify module and type resolution against that artifact, and fail if

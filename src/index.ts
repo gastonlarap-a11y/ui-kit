@@ -1,5 +1,18 @@
 export { cn } from "./lib/cn.js";
 export {
+  useAppShell,
+  type AppShellInstance,
+  type UseAppShellOptions,
+} from "./lib/use-app-shell.js";
+export {
+  filterCommandGroups,
+  useCommandMenu,
+  type CommandMenuCommand,
+  type CommandMenuGroup,
+  type CommandMenuInstance,
+  type UseCommandMenuOptions,
+} from "./lib/use-command-menu.js";
+export {
   useConfirm,
   useConfirmState,
   type ConfirmFn,
@@ -44,6 +57,25 @@ export {
   type AlertDialogProps,
 } from "./components/alert-dialog/index.js";
 export {
+  AppShell,
+  AppShellContent,
+  AppShellHeader,
+  AppShellMain,
+  AppShellNav,
+  AppShellNavGroup,
+  AppShellNavItem,
+  AppShellSidebar,
+  AppShellSidebarFooter,
+  AppShellSidebarHeader,
+  AppShellSidebarTrigger,
+  type AppShellNavGroupProps,
+  type AppShellNavItemProps,
+  type AppShellNavProps,
+  type AppShellProps,
+  type AppShellSidebarProps,
+  type AppShellSidebarTriggerProps,
+} from "./components/app-shell/index.js";
+export {
   Autocomplete,
   AutocompleteContent,
   AutocompleteGroup,
@@ -69,6 +101,18 @@ export {
   type BadgeProps,
 } from "./components/badge/index.js";
 export {
+  Breadcrumb,
+  BreadcrumbEllipsis,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+  type BreadcrumbEllipsisProps,
+  type BreadcrumbLinkProps,
+  type BreadcrumbProps,
+} from "./components/breadcrumb/index.js";
+export {
   Button,
   buttonVariants,
   type ButtonProps,
@@ -80,6 +124,7 @@ export {
   CardFooter,
   CardHeader,
   CardTitle,
+  type CardTitleProps,
 } from "./components/card/index.js";
 export { Checkbox, type CheckboxProps } from "./components/checkbox/index.js";
 export {
@@ -97,6 +142,18 @@ export {
   type ConfirmProviderProps,
 } from "./components/confirm/index.js";
 export {
+  ContextMenu,
+  ContextMenuCheckboxItem,
+  ContextMenuContent,
+  ContextMenuGroup,
+  ContextMenuGroupLabel,
+  ContextMenuItem,
+  ContextMenuSeparator,
+  ContextMenuTrigger,
+  type ContextMenuContentProps,
+  type ContextMenuProps,
+} from "./components/context-menu/index.js";
+export {
   Combobox,
   ComboboxChip,
   ComboboxChips,
@@ -113,17 +170,25 @@ export {
   type ComboboxProps,
 } from "./components/combobox/index.js";
 export {
+  CommandMenu,
+  type CommandMenuProps,
+} from "./components/command-menu/index.js";
+export {
   DataTable,
   type DataTableProps,
 } from "./components/data-table/index.js";
 export {
   Dialog,
   DialogClose,
+  DialogCloseButton,
   DialogContent,
+  dialogContentVariants,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
   DialogTitle,
   DialogTrigger,
+  type DialogCloseButtonProps,
   type DialogContentProps,
   type DialogProps,
 } from "./components/dialog/index.js";
@@ -151,6 +216,14 @@ export {
   type DropdownMenuProps,
 } from "./components/dropdown-menu/index.js";
 export {
+  EmptyState,
+  EmptyStateActions,
+  EmptyStateDescription,
+  EmptyStateIcon,
+  EmptyStateTitle,
+  type EmptyStateTitleProps,
+} from "./components/empty-state/index.js";
+export {
   Field,
   FieldDescription,
   FieldError,
@@ -168,12 +241,34 @@ export {
   inputVariants,
   type InputProps,
 } from "./components/input/index.js";
+export { Kbd, KbdGroup } from "./components/kbd/index.js";
+export {
+  Menubar,
+  MenubarTrigger,
+  type MenubarProps,
+} from "./components/menubar/index.js";
 export { Meter, type MeterProps } from "./components/meter/index.js";
+export {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  type NavigationMenuProps,
+} from "./components/navigation-menu/index.js";
 export {
   NumberField,
   type NumberFieldProps,
 } from "./components/number-field/index.js";
 export { OtpField, type OtpFieldProps } from "./components/otp-field/index.js";
+export {
+  PageHeader,
+  PageHeaderActions,
+  PageHeaderContent,
+  PageHeaderDescription,
+  PageHeaderTitle,
+} from "./components/page-header/index.js";
 export {
   Pagination,
   type PaginationProps,
@@ -188,6 +283,13 @@ export {
   type PopoverContentProps,
   type PopoverProps,
 } from "./components/popover/index.js";
+export {
+  PreviewCard,
+  PreviewCardContent,
+  PreviewCardTrigger,
+  type PreviewCardContentProps,
+  type PreviewCardProps,
+} from "./components/preview-card/index.js";
 export { Progress, type ProgressProps } from "./components/progress/index.js";
 export {
   Radio,
@@ -222,6 +324,11 @@ export {
   SliderThumb,
   type SliderProps,
 } from "./components/slider/index.js";
+export {
+  Spinner,
+  spinnerVariants,
+  type SpinnerProps,
+} from "./components/spinner/index.js";
 export { Switch, type SwitchProps } from "./components/switch/index.js";
 export {
   Table,
@@ -231,6 +338,7 @@ export {
   TableFooter,
   TableHead,
   TableHeader,
+  type TableProps,
   TableRow,
 } from "./components/table/index.js";
 export {

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, within } from "storybook/test";
+import { expect, userEvent, within } from "storybook/test";
 
 import { classNameArgType } from "../../../.storybook/arg-types.js";
 import {
@@ -85,6 +85,111 @@ export const ExposesRowsAndColumns: Story = {
     );
     await expect(canvas.getAllByRole("columnheader")).toHaveLength(3);
     await expect(canvas.getAllByRole("row")).toHaveLength(invoices.length + 2);
+  },
+};
+
+/**
+ * Behaviour check, not a usage example — kept out of the docs page.
+ *
+ * A table wider than its container scrolls inside its own box, and so does everything
+ * in it — including a visually hidden header, which is `position: absolute` and used to
+ * escape the box and widen the whole page.
+ */
+export const HiddenTextStaysInsideTheScrollBox: Story = {
+  tags: ["!autodocs"],
+  render: () => (
+    <div className="w-40">
+      <Table className="min-w-[160rem]">
+        <TableCaption className="sr-only">Wide table</TableCaption>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Name</TableHead>
+            <TableHead>
+              <span className="sr-only">Actions</span>
+            </TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell>Ada</TableCell>
+            <TableCell>
+              <a href="#ada">Open</a>
+            </TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const box = canvasElement.querySelector<HTMLElement>(
+      '[data-slot="table-container"]',
+    );
+    if (!box) throw new Error("no table container");
+    await expect(box.scrollWidth).toBeGreaterThan(box.clientWidth);
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(
+      window.innerWidth,
+    );
+  },
+};
+
+/**
+ * A table wider than its container, with nothing focusable in its cells, scrolls
+ * sideways — and Safari gives a keyboard user no way into that scroll. `containerProps`
+ * makes the scroll box one named tab stop: Tab reaches it, the arrow keys scroll it, and
+ * a screen reader announces it as a region.
+ */
+export const WideTableScrollsFromTheKeyboard: Story = {
+  render: () => (
+    <div className="max-w-sm">
+      <Table
+        className="min-w-[40rem]"
+        containerProps={{
+          tabIndex: 0,
+          role: "region",
+          "aria-label": "Quarterly revenue",
+        }}
+      >
+        <TableCaption>Quarterly revenue by region</TableCaption>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Region</TableHead>
+            <TableHead>Q1</TableHead>
+            <TableHead>Q2</TableHead>
+            <TableHead>Q3</TableHead>
+            <TableHead>Q4</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell>Europe</TableCell>
+            <TableCell>€120,400</TableCell>
+            <TableCell>€131,900</TableCell>
+            <TableCell>€128,300</TableCell>
+            <TableCell>€144,700</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell>Americas</TableCell>
+            <TableCell>€98,200</TableCell>
+            <TableCell>€104,600</TableCell>
+            <TableCell>€111,000</TableCell>
+            <TableCell>€119,800</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const region = within(canvasElement).getByRole("region", {
+      name: "Quarterly revenue",
+    });
+    await expect(region).toHaveAttribute("data-slot", "table-container");
+    await expect(region.scrollWidth).toBeGreaterThan(region.clientWidth);
+
+    await userEvent.tab();
+    await expect(region).toHaveFocus();
+    await expect(getComputedStyle(region).outlineStyle).toBe("solid");
+    // Scrolling a focused box with the arrow keys is the browser's own behaviour, and
+    // user-event's synthetic keys do not trigger it — so the story stops at focus.
   },
 };
 

@@ -24,7 +24,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: (args) => (
-    <div className="w-72">
+    <div className="w-full max-w-72">
       <Slider {...args} />
     </div>
   ),
@@ -51,7 +51,7 @@ export const Stepped: Story = {
 export const Range: Story = {
   args: { label: "Price", defaultValue: [20, 80], showValue: true },
   render: (args) => (
-    <div className="w-72">
+    <div className="w-full max-w-72">
       <Slider {...args}>
         <SliderThumb index={0} aria-label="Minimum price" />
         <SliderThumb index={1} aria-label="Maximum price" />

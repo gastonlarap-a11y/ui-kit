@@ -40,7 +40,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: (args) => (
-    <div className="w-64">
+    <div className="w-full max-w-64">
       <Field name="tag">
         <FieldLabel>Search tags</FieldLabel>
         <Autocomplete {...args}>
@@ -92,9 +92,12 @@ export const FreeTextSurvivesClosingThePopup: Story = {
     });
 
     await userEvent.keyboard("{Escape}");
-    // Wait for the exit transition to unmount the popup. Without this the axe audit
-    // that follows the play function can land mid-transition, on a listbox that is
-    // still in the DOM, and the run becomes order- and load-dependent.
+    // Wait for the exit transition to unmount the popup. On Escape the input drops
+    // `aria-controls` and turns `aria-expanded` false at once, while the listbox stays
+    // in the DOM until its transition ends. axe exempts a combobox's popup from needing
+    // a name, but in that window the list is no longer anyone's popup, so an audit
+    // landing there reports `aria-input-field-name` on it. An open list passes: the
+    // typing stories end with one open and are audited that way.
     await waitFor(async () => {
       await expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
     });
