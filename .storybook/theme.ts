@@ -30,10 +30,24 @@ const dark = {
   accent: "#609efa",
 } as const;
 
+const fontCode = "ui-monospace, SFMono-Regular, Menlo, monospace";
+
 /** The kit never imposes a font family, so the docs inherit whatever the page uses. */
 const typography = {
   fontBase: "inherit",
-  fontCode: "ui-monospace, SFMono-Regular, Menlo, monospace",
+  fontCode,
+} as const;
+
+/**
+ * The manager is its own document with no host stylesheet above it, so `inherit` there
+ * resolves to the browser default — Times — and the whole sidebar rendered in a serif.
+ * "Never impose a font" is a rule about the components, not about this chrome, which has
+ * no host to defer to. Tailwind's default stack: the platform's UI font, no download.
+ */
+const managerTypography = {
+  fontBase:
+    'ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"',
+  fontCode,
 } as const;
 
 function docsThemeFor(base: "light" | "dark", c: typeof light | typeof dark) {
@@ -76,7 +90,7 @@ export const docsDark = docsThemeFor("dark", dark);
  */
 export const managerTheme = create({
   base: "dark",
-  ...typography,
+  ...managerTypography,
 
   brandTitle: "@galarap/ui",
   brandUrl: "https://github.com/gastonlarap-a11y/ui-kit",

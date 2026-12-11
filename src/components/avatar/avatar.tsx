@@ -94,10 +94,10 @@ export function AvatarGroup({
         /* The ring is what separates one avatar from the one it overlaps; without it
            the stack reads as a single blob at small sizes. */
         "flex items-center [&_[data-slot=avatar]]:ring-2 [&_[data-slot=avatar]]:ring-surface",
-        /* `space-x-*` compiles to a physical `margin-left` and Tailwind has no logical
-           form of it, so the stack is reversed by hand to keep overlapping toward the
-           reading direction. */
-        "-space-x-2 rtl:space-x-reverse",
+        /* Tailwind v4 compiles `space-x-*` to `margin-inline-*`, so the overlap already
+           follows the reading direction. Do not add `rtl:space-x-reverse`: it moves the
+           negative margin to the start edge and pushes the first avatar out of the group. */
+        "-space-x-2",
         className,
       )}
       {...props}
