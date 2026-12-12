@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import {
@@ -86,6 +87,88 @@ export const OpensAndNavigatesWithArrowKeys: Story = {
     await waitFor(() =>
       expect(within(document.body).queryByRole("menu")).not.toBeInTheDocument(),
     );
+  },
+};
+
+/**
+ * A menu opened at a point, with no trigger: `open` controlled on `DropdownMenu`, and the
+ * positioner's `anchor` put where the menu belongs — here a right click on the area, for an
+ * app whose context menu must not be modal. `modal={false}` leaves the page scrollable and
+ * clickable while it is open, so a click elsewhere both closes the menu and reaches what it
+ * lands on.
+ */
+export const OpensAtAPointWithoutATrigger: Story = {
+  tags: ["!autodocs"],
+  render: function Render() {
+    const [at, setAt] = useState<{ x: number; y: number } | null>(null);
+    const [clicked, setClicked] = useState(false);
+    return (
+      <div className="flex flex-col gap-2">
+        <div
+          className="grid h-32 w-72 place-items-center rounded-(--ui-radius-lg) border border-dashed border-border-strong text-(length:--ui-text-sm)/(--ui-text-sm--line-height) text-fg-muted select-none"
+          onContextMenu={(event) => {
+            event.preventDefault();
+            setAt({ x: event.clientX, y: event.clientY });
+          }}
+        >
+          Right-click here
+        </div>
+        <Button variant="outline" onClick={() => setClicked(true)}>
+          {clicked ? "Clicked" : "Elsewhere"}
+        </Button>
+        <DropdownMenu
+          open={at !== null}
+          modal={false}
+          onOpenChange={(open) => {
+            if (!open) setAt(null);
+          }}
+        >
+          <DropdownMenuContent
+            positionerProps={{
+              anchor: {
+                getBoundingClientRect: () =>
+                  DOMRect.fromRect({ x: at?.x ?? 0, y: at?.y ?? 0 }),
+              },
+              side: "bottom",
+              align: "start",
+              sideOffset: 0,
+            }}
+          >
+            <DropdownMenuItem>Open</DropdownMenuItem>
+            <DropdownMenuItem>Rename</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const area = canvas.getByText("Right-click here");
+    const box = area.getBoundingClientRect();
+    const at = { x: Math.round(box.left + 30), y: Math.round(box.top + 20) };
+    await userEvent.pointer({
+      keys: "[MouseRight]",
+      target: area,
+      coords: { clientX: at.x, clientY: at.y },
+    });
+
+    const menu = await within(document.body).findByRole("menu");
+    await waitFor(() => {
+      const popup = menu.getBoundingClientRect();
+      return Promise.all([
+        expect(Math.round(popup.left)).toBe(at.x),
+        expect(Math.round(popup.top)).toBe(at.y),
+      ]);
+    });
+
+    // Not modal: the click outside closes the menu and reaches the button.
+    await userEvent.click(canvas.getByRole("button", { name: "Elsewhere" }));
+    await waitFor(() =>
+      expect(within(document.body).queryByRole("menu")).not.toBeInTheDocument(),
+    );
+    await expect(
+      canvas.getByRole("button", { name: "Clicked" }),
+    ).toBeInTheDocument();
   },
 };
 

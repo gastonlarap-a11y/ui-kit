@@ -40,11 +40,26 @@ export function DropdownMenuTrigger(
   return <BaseMenu.Trigger data-slot="dropdown-menu-trigger" {...props} />;
 }
 
-export type DropdownMenuContentProps = ComponentProps<typeof BaseMenu.Popup>;
+export interface DropdownMenuContentProps extends ComponentProps<
+  typeof BaseMenu.Popup
+> {
+  /**
+   * Props for the positioner, which places the menu below its trigger, 6px away. Its
+   * `anchor` places it elsewhere — a point, as
+   * `{ getBoundingClientRect: () => DOMRect.fromRect({ x, y }) }`, for a menu with `open`
+   * controlled on `DropdownMenu` and no trigger; `side`, `align`, the offsets and
+   * `collisionAvoidance` are passed through. `className` is merged with the kit's `z-50`.
+   */
+  positionerProps?: Omit<
+    ComponentProps<typeof BaseMenu.Positioner>,
+    "className" | "children"
+  > & { className?: string };
+}
 
 export function DropdownMenuContent({
   className,
   children,
+  positionerProps: { className: positionerClassName, ...positionerProps } = {},
   ...props
 }: DropdownMenuContentProps) {
   return (
@@ -52,7 +67,8 @@ export function DropdownMenuContent({
       <BaseMenu.Positioner
         data-slot="dropdown-menu-positioner"
         sideOffset={6}
-        className="z-50"
+        {...positionerProps}
+        className={cn("z-50", positionerClassName)}
       >
         <BaseMenu.Popup
           data-slot="dropdown-menu-content"
