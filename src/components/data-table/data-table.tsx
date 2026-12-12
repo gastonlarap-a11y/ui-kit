@@ -259,7 +259,7 @@ function DataTableHeadCell<TRow>({
           className={cn(
             "-mx-1 inline-flex items-center gap-1 rounded-(--ui-radius-sm) px-1 py-0.5 font-medium",
             "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) hover:text-fg",
-            "outline-none focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
+            "outline-none focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
             column.align === "end" && "flex-row-reverse",
           )}
         >

@@ -65,7 +65,7 @@ export function ToolbarLink({
         [
           "inline-flex h-(--ui-control-height-sm) shrink-0 items-center rounded-(--ui-radius-md) px-3 text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-medium text-fg underline-offset-4",
           "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none hover:underline",
-          "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
+          "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
         ],
         className,
       )}
@@ -77,7 +77,7 @@ export function ToolbarLink({
 const toolbarItemClasses = [
   "inline-flex h-(--ui-control-height-sm) shrink-0 items-center justify-center gap-2 rounded-(--ui-radius-md) px-3 text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-medium text-fg",
   "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none hover:bg-muted",
-  "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
+  "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
   "data-disabled:pointer-events-none data-disabled:opacity-50",
 ];
 

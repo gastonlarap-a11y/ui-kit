@@ -47,7 +47,7 @@ export function Radio({ className, ...props }: RadioProps) {
            sized for the text beside it, the thing you can hit is not. */
         "before:absolute before:top-1/2 before:left-1/2 before:size-6 before:-translate-x-1/2 before:-translate-y-1/2",
         "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none",
-        "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
+        "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
         "data-checked:border-accent data-checked:bg-accent",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,

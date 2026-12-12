@@ -7,7 +7,7 @@ export const buttonVariants = tv({
   base: [
     "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap",
     "font-medium transition-[color,background-color,box-shadow,translate] duration-(--ui-duration-fast) ease-(--ui-ease-out)",
-    "outline-none focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
+    "outline-none focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
     /* A button that visibly gives under the pointer feels connected to the click. */
     "active:translate-y-px",
     "disabled:pointer-events-none disabled:opacity-50",

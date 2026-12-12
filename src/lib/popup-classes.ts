@@ -18,7 +18,7 @@
 export const inputGroupClasses = [
   "flex h-(--ui-control-height-md) w-full items-center gap-1 rounded-(--ui-radius-md) border border-border-strong bg-surface px-3 shadow-(--ui-shadow-sm)",
   "transition-[border-color,box-shadow] duration-(--ui-duration-fast) ease-(--ui-ease-out)",
-  "focus-within:outline-2 focus-within:outline-offset-(--ui-focus-ring-offset) focus-within:outline-ring",
+  "focus-within:outline-2 focus-within:outline-solid focus-within:outline-offset-(--ui-focus-ring-offset) focus-within:outline-ring",
   "data-disabled:cursor-not-allowed data-disabled:opacity-50",
   "data-invalid:border-danger",
 ];
@@ -29,7 +29,7 @@ export const textInputClasses =
 export const iconButtonClasses = [
   "flex size-6 shrink-0 items-center justify-center rounded-(--ui-radius-sm) text-fg-muted",
   "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none hover:text-fg",
-  "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring",
+  "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-1 focus-visible:outline-ring",
 ];
 
 /** What a popup is made of, with no opinion about how big it is. */

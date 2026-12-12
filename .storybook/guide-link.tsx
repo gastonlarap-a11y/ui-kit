@@ -34,7 +34,7 @@ export function GuideLink({
     <a
       href={`./?path=/docs/${to}--docs`}
       target="_top"
-      className="group rounded-(--ui-radius-lg) no-underline outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      className="group rounded-(--ui-radius-lg) no-underline outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid"
     >
       <Card className="h-full gap-2 p-5 transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) group-hover:border-accent">
         <CardHeader>

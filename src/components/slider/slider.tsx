@@ -96,7 +96,7 @@ export function SliderThumb({
       className={cn(
         "size-4 rounded-full border-2 border-accent bg-surface shadow-(--ui-shadow-sm)",
         "transition-[box-shadow] duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none",
-        "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
+        "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,
       )}

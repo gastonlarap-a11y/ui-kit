@@ -44,6 +44,15 @@ export interface TooltipContentProps extends ComponentProps<
   align?: PositionerProps["align"];
   /** Gap between the trigger and the tooltip, in pixels. Defaults to `6`. */
   sideOffset?: PositionerProps["sideOffset"];
+  /**
+   * Any other prop of the positioner — `collisionPadding`, `collisionAvoidance`,
+   * `alignOffset`, a different `anchor`. `className` is merged with the kit's `z-50`, so a
+   * product whose own layers sit higher can lift the tooltip above them.
+   */
+  positionerProps?: Omit<
+    PositionerProps,
+    "className" | "children" | "side" | "align" | "sideOffset"
+  > & { className?: string };
 }
 
 /** Bundles the portal and positioner so consumers only write the text. */
@@ -53,6 +62,7 @@ export function TooltipContent({
   side,
   align,
   sideOffset = 6,
+  positionerProps: { className: positionerClassName, ...positionerProps } = {},
   ...props
 }: TooltipContentProps) {
   return (
@@ -62,7 +72,8 @@ export function TooltipContent({
         side={side}
         align={align}
         sideOffset={sideOffset}
-        className="z-50"
+        {...positionerProps}
+        className={cn("z-50", positionerClassName)}
       >
         <BaseTooltip.Popup
           data-slot="tooltip-content"

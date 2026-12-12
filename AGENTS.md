@@ -62,6 +62,10 @@ Do not "simplify" this to a single `typescript` dependency until 7.1 lands the A
   `--radius-md` declared there would restyle every `rounded-md` the host wrote itself.
 - Never impose a font family and never add an icon dependency: the kit inherits the host
   application's typography and draws its few glyphs inline.
+- A focus outline width always comes with `outline-solid` under the same variant
+  (`focus-visible:outline-2 focus-visible:outline-solid`). `outline-none` sets
+  `--tw-outline-style: none`, and a width on its own draws with that style: nothing. The
+  `Guides/Focus` stories refuse a source that forgets it.
 
 ## Architecture
 

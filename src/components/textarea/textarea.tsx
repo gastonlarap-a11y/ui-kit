@@ -8,7 +8,7 @@ export const textareaVariants = tv({
     "flex w-full rounded-(--ui-radius-md) border border-border-strong bg-surface text-fg",
     "placeholder:text-muted-fg",
     "transition-[border-color,box-shadow] duration-(--ui-duration-fast) ease-(--ui-ease-out)",
-    "outline-none focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
+    "outline-none focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
     "disabled:cursor-not-allowed disabled:opacity-50",
     "aria-invalid:border-danger aria-invalid:focus-visible:outline-danger",
   ],

@@ -107,7 +107,7 @@ export function NavigationMenuItem(
 const entryClasses = [
   "inline-flex h-(--ui-control-height-md) items-center gap-1 rounded-(--ui-radius-md) px-3 text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-medium text-fg select-none",
   "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none hover:bg-muted",
-  "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
+  "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
 ];
 
 /**
@@ -175,7 +175,7 @@ export function NavigationMenuLink({
       className={cn(
         "flex flex-col gap-0.5 rounded-(--ui-radius-md) px-3 py-2 text-(length:--ui-text-sm)/(--ui-text-sm--line-height)",
         "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none hover:bg-muted",
-        "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+        "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid",
         "data-active:bg-muted data-active:font-medium",
         typeof className === "string" ? className : undefined,
       )}
