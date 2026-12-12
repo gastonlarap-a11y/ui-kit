@@ -40,7 +40,7 @@ export function Checkbox({ className, ...props }: CheckboxProps) {
            pseudo-elements — so the guarantee is `PointerTargetReachesTwentyFourPixels`. */
         "before:absolute before:top-1/2 before:left-1/2 before:size-6 before:-translate-x-1/2 before:-translate-y-1/2",
         "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none",
-        "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
+        "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
         "data-checked:border-accent data-checked:bg-accent data-checked:text-accent-fg",
         "data-indeterminate:border-accent data-indeterminate:bg-accent data-indeterminate:text-accent-fg",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",

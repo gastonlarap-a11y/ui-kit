@@ -61,7 +61,7 @@ export function MenubarTrigger({
           "inline-flex h-(--ui-control-height-sm) items-center rounded-(--ui-radius-sm) px-3 text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-medium text-fg select-none",
           "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none",
           "hover:bg-muted data-popup-open:bg-muted",
-          "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+          "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid",
           "data-disabled:pointer-events-none data-disabled:opacity-50",
         ],
         className,

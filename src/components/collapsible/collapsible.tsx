@@ -43,7 +43,7 @@ export function CollapsibleTrigger({
       className={cn(
         "flex cursor-default items-center gap-2 rounded-(--ui-radius-md) text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-medium text-fg",
         "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none hover:text-fg-muted",
-        "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
+        "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
         "data-disabled:pointer-events-none data-disabled:opacity-50",
         className,
       )}

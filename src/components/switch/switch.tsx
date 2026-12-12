@@ -27,7 +27,7 @@ export function Switch({ className, ...props }: SwitchProps) {
       className={cn(
         "relative inline-flex h-6 w-10 shrink-0 items-center rounded-full border border-border-strong bg-muted p-0.5",
         "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none",
-        "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
+        "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
         "data-checked:border-accent data-checked:bg-accent",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,

@@ -209,7 +209,7 @@ export function DashboardPage() {
             <DropdownMenu>
               <DropdownMenuTrigger
                 aria-label="Account"
-                className="rounded-full outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="rounded-full outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid"
               >
                 <Avatar className="size-8">
                   <AvatarFallback>AL</AvatarFallback>

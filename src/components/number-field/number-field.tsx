@@ -33,7 +33,7 @@ export function NumberField({ className, ...props }: NumberFieldProps) {
         data-slot="number-field-group"
         className={cn(
           "flex h-(--ui-control-height-md) w-full items-center overflow-hidden rounded-(--ui-radius-md) border border-border-strong bg-surface shadow-(--ui-shadow-sm)",
-          "focus-within:outline-2 focus-within:outline-offset-(--ui-focus-ring-offset) focus-within:outline-ring",
+          "focus-within:outline-2 focus-within:outline-offset-(--ui-focus-ring-offset) focus-within:outline-ring focus-within:outline-solid",
           "data-disabled:cursor-not-allowed data-disabled:opacity-50",
         )}
       >

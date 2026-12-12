@@ -353,7 +353,21 @@ export {
   textareaVariants,
   type TextareaProps,
 } from "./components/textarea/index.js";
-export { ToastProvider, useToast } from "./components/toast/index.js";
+export {
+  createToastManager,
+  ToastAction,
+  ToastClose,
+  ToastContent,
+  ToastDescription,
+  ToastProvider,
+  ToastRoot,
+  ToastTitle,
+  ToastViewport,
+  useToast,
+  type ToastManager,
+  type ToastObject,
+  type ToastViewportProps,
+} from "./components/toast/index.js";
 export {
   Toolbar,
   ToolbarButton,

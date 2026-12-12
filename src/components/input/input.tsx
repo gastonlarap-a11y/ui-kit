@@ -23,7 +23,7 @@ export const inputVariants = tv({
   base: [
     "flex w-full items-center gap-1 rounded-(--ui-radius-md) border border-border-strong bg-surface text-fg shadow-(--ui-shadow-sm)",
     "transition-[border-color,box-shadow] duration-(--ui-duration-fast) ease-(--ui-ease-out)",
-    "focus-within:outline-2 focus-within:outline-offset-(--ui-focus-ring-offset) focus-within:outline-ring",
+    "focus-within:outline-2 focus-within:outline-offset-(--ui-focus-ring-offset) focus-within:outline-ring focus-within:outline-solid",
     "has-disabled:cursor-not-allowed has-disabled:opacity-50",
     "has-data-invalid:border-danger has-data-invalid:focus-within:outline-danger",
   ],
@@ -157,7 +157,7 @@ export function Input({
           className={cn(
             "flex size-6 shrink-0 items-center justify-center rounded-(--ui-radius-sm) text-fg-muted",
             "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none hover:text-fg",
-            "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring",
+            "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid",
           )}
         >
           <XIcon className="size-4" />

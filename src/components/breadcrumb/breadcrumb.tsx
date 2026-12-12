@@ -88,7 +88,7 @@ export function BreadcrumbLink({
       "data-slot": "breadcrumb-link",
       className: cn(
         "rounded-(--ui-radius-sm) transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) hover:text-fg",
-        "outline-none focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
+        "outline-none focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
         className,
       ),
     },

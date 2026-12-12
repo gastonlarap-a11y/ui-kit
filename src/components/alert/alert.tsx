@@ -87,7 +87,7 @@ export function Alert({
           className={cn(
             "absolute inset-e-3 top-3 rounded-(--ui-radius-sm) p-1 text-fg-muted",
             "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none hover:text-fg",
-            "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
+            "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
           )}
         >
           <XIcon className="size-4" />

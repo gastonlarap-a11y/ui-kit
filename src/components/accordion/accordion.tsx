@@ -58,7 +58,7 @@ export function AccordionTrigger({
         className={cn(
           "flex flex-1 cursor-default items-center justify-between gap-4 py-4 text-start text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-medium text-fg",
           "outline-none hover:underline",
-          "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
+          "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
           className,
         )}
         {...props}

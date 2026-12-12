@@ -63,7 +63,7 @@ export function TabsTab({
       className={cn(
         "-mb-px cursor-default border-b-2 border-transparent px-3 py-2 text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-medium text-fg-muted",
         "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none hover:text-fg",
-        "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
+        "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
         // Base UI marks the selected tab with `data-active`; there is no `data-selected`
         // on `Tabs.Tab`. Styling the wrong attribute left the selected tab with no
         // visible state at all — `aria-selected` was the only thing that changed.

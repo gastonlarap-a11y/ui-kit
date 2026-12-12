@@ -9,7 +9,7 @@ export const toggleVariants = tv({
     "inline-flex shrink-0 items-center justify-center rounded-(--ui-radius-md) font-medium text-fg",
     "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none",
     "hover:bg-muted",
-    "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
+    "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
     "data-pressed:bg-accent data-pressed:text-accent-fg",
     "data-disabled:pointer-events-none data-disabled:opacity-50",
   ],

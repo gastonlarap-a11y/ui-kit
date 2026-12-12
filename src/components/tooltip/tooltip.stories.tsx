@@ -76,6 +76,43 @@ export const OpensOnKeyboardFocus: Story = {
 };
 
 /**
+ * A product whose own overlay sits above the kit's `z-50` lifts the tooltip through
+ * `positionerProps`. Here the trigger lives in a full-window layer at `z-[60]`.
+ */
+export const AboveAHigherLayer: Story = {
+  tags: ["!autodocs"],
+  render: (args) => (
+    <div className="fixed inset-0 z-[60] grid place-items-center bg-surface">
+      <TooltipProvider delay={0}>
+        <Tooltip {...args}>
+          <TooltipTrigger render={<Button variant="ghost">Archive</Button>} />
+          <TooltipContent positionerProps={{ className: "z-[70]" }}>
+            Moves the project out of your active list
+          </TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
+    </div>
+  ),
+  play: async () => {
+    await userEvent.tab();
+    const hint = await within(document.body).findByText(
+      "Moves the project out of your active list",
+    );
+    await waitFor(() => expect(hint).toBeVisible());
+
+    const box = hint.getBoundingClientRect();
+    const onTop = document.elementFromPoint(
+      box.left + box.width / 2,
+      box.top + box.height / 2,
+    );
+    await expect(hint.contains(onTop)).toBe(true);
+    await expect(hint.closest("[data-slot=tooltip-positioner]")).toHaveClass(
+      "z-[70]",
+    );
+  },
+};
+
+/**
  * Triggers only, and deliberately so.
  *
  * `TooltipContent` is portalled to `<body>`, so it resolves the theme of `<html>` and

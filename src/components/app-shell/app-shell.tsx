@@ -295,7 +295,7 @@ export function AppShellNavItem({
       className: cn(
         "flex h-(--ui-control-height-md) items-center gap-2.5 rounded-(--ui-radius-md) px-2.5 text-(length:--ui-text-sm)/(--ui-text-sm--line-height) text-fg-muted",
         "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) hover:bg-muted hover:text-fg",
-        "outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+        "outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid",
         "data-active:bg-muted data-active:font-medium data-active:text-fg",
         className,
       ),

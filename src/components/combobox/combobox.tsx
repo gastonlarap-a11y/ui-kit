@@ -200,7 +200,7 @@ export function ComboboxChip({
       <BaseCombobox.ChipRemove
         data-slot="combobox-chip-remove"
         aria-label={removeLabel}
-        className="rounded-(--ui-radius-sm) opacity-60 outline-none hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring"
+        className="rounded-(--ui-radius-sm) opacity-60 outline-none hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid"
       >
         <XIcon className="size-3" />
       </BaseCombobox.ChipRemove>

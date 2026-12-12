@@ -44,7 +44,7 @@ export function PreviewCardTrigger({
         props.render,
         [
           "rounded-(--ui-radius-sm) font-medium text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent",
-          "outline-none focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
+          "outline-none focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
         ],
         className,
       )}
