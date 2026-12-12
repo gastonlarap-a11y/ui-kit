@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import {
@@ -282,6 +283,44 @@ export const PlacedByItsViewport: Story = {
     await waitFor(() =>
       expect(Math.round(dialog.getBoundingClientRect().top)).toBe(96),
     );
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() =>
+      expect(
+        within(document.body).queryByRole("dialog"),
+      ).not.toBeInTheDocument(),
+    );
+  },
+};
+
+/**
+ * `portalProps.container` renders the dialog into an element of the consumer's instead of
+ * `<body>`: placed where the dialog is declared, it keeps the dialog in that part of the
+ * document, so it stacks among its neighbours.
+ */
+export const RendersIntoAContainer: Story = {
+  tags: ["!autodocs"],
+  render: function Render() {
+    const [host, setHost] = useState<HTMLElement | null>(null);
+    return (
+      <div data-testid="host" ref={setHost}>
+        <Dialog>
+          <DialogTrigger
+            render={<Button variant="outline">Open in place</Button>}
+          />
+          <DialogContent portalProps={{ container: host }}>
+            <DialogTitle>In place</DialogTitle>
+          </DialogContent>
+        </Dialog>
+      </div>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Open in place" }),
+    );
+    const dialog = await within(document.body).findByRole("dialog");
+    await expect(canvas.getByTestId("host").contains(dialog)).toBe(true);
     await userEvent.keyboard("{Escape}");
     await waitFor(() =>
       expect(

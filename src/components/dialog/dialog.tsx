@@ -107,6 +107,12 @@ export interface DialogContentProps
    * a data attribute that must cover the whole window rather than the panel.
    */
   viewportProps?: ViewportPartProps;
+  /**
+   * Props for the portal. Its `container` renders the dialog into an element other than
+   * `<body>` — one placed where the dialog is declared keeps it in that part of the
+   * document, so it stacks among its neighbours as an inline overlay would.
+   */
+  portalProps?: Omit<ComponentProps<typeof BaseDialog.Portal>, "children">;
 }
 
 /**
@@ -120,10 +126,11 @@ export function DialogContent({
   size,
   backdropProps: { className: backdropClassName, ...backdropProps } = {},
   viewportProps: { className: viewportClassName, ...viewportProps } = {},
+  portalProps,
   ...props
 }: DialogContentProps) {
   return (
-    <BaseDialog.Portal>
+    <BaseDialog.Portal {...portalProps}>
       <BaseDialog.Backdrop
         data-slot="dialog-backdrop"
         {...backdropProps}
