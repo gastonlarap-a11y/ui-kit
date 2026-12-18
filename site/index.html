@@ -23,11 +23,8 @@
           /* No storage, or nothing of ours in it: the defaults apply. */
         }
         var root = document.documentElement;
-        var dark =
-          chosen.scheme === "dark" ||
-          (chosen.scheme !== "light" &&
-            matchMedia("(prefers-color-scheme: dark)").matches);
-        if (dark) root.classList.add("dark");
+        if (chosen.scheme === "dark") root.classList.add("dark");
+        else if (chosen.scheme !== "light") root.classList.add("system");
         if (chosen.brand) root.setAttribute("data-theme", chosen.brand);
         if (chosen.direction) root.setAttribute("dir", chosen.direction);
       })();

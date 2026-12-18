@@ -156,10 +156,14 @@ export const AppearanceIsWrittenOnTheDocument: Story = {
     await userEvent.click(panel.getByRole("button", { name: "Right to left" }));
     await expect(root).toHaveAttribute("dir", "rtl");
 
+    // Following the system is a class of the site's, which `site.css` turns into
+    // `color-scheme: light dark`; no script decides which scheme that is.
+    await userEvent.click(panel.getByRole("button", { name: "Dark" }));
+    await expect(root).toHaveClass("dark");
+    await expect(root).not.toHaveClass("system");
     await userEvent.click(panel.getByRole("button", { name: "System" }));
-    await expect(root.classList.contains("dark")).toBe(
-      window.matchMedia("(prefers-color-scheme: dark)").matches,
-    );
+    await expect(root).toHaveClass("system");
+    await expect(root).not.toHaveClass("dark");
   },
 };
 

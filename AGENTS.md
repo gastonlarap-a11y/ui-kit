@@ -101,6 +101,11 @@ linter does not support.
   `tsup --no-bundle` output valid ESM instead of bundler-only output.
 - Colors come from the semantic tokens (`bg-surface`, `text-fg-muted`, …), never from a raw
   Tailwind palette color.
+- A colour token is declared once in `tokens.css`, as `light-dark(light, dark)`. The scheme
+  is the platform's `color-scheme`: `.dark` and `.light` set it, and a host that declares
+  `color-scheme: light dark` follows the system with no script. Never a `.dark { --ui-… }`
+  block, and never the `dark:` variant in a component. The floor that sets is Chrome 123,
+  Firefox 120 and Safari 17.5.
 - Scales come from `--ui-*` custom properties, never from a Tailwind default key:
   `rounded-(--ui-radius-md)`, `shadow-(--ui-shadow-sm)`,
   `text-(length:--ui-text-sm)/(--ui-text-sm--line-height)`, `ease-(--ui-ease-out)`,
@@ -180,8 +185,8 @@ Control boundaries meet SC 1.4.11: `--ui-border-strong` measures between 3.08:1 
 story asserts it. `--ui-border` stays a soft hairline for what only groups or separates,
 which 1.4.11 does not reach.
 
-Portalled components resolve the theme of `<html>`, not of the `[data-theme]` / `.dark`
-subtree their trigger sits in, because they render into `<body>`. Scoped theming works
+Portalled components resolve the theme of `<html>`, not of the `[data-theme]` / `.dark` /
+`.light` subtree their trigger sits in, because they render into `<body>`. Scoped theming works
 in place; popups follow the document. Their matrices therefore audit the trigger in all
 six combinations and leave the popup to the document theme. See the tokens rule and
 `PortalledDialogFollowsTheDocumentTheme` in `confirm.stories.tsx`.

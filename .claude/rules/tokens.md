@@ -20,19 +20,33 @@ breaks that.
 - **`@theme inline` is load-bearing.** It keeps the utilities pointing at the custom
   properties instead of inlining their values at build time; without `inline`, runtime theme
   switching stops working.
-- **The `var()` trap — this broke subtree dark mode once already.** A `var()` inside a
-  custom property resolves on the element that _declares_ it, so
+- **A colour is declared once, as `light-dark(light, dark)`.** The scheme is the
+  platform's `color-scheme`, which `.dark` and `.light` set and a host can set itself
+  (`color-scheme: light dark` on `html`, or the `<meta>` of the same name, follows the
+  system with no script). `light-dark()` is not resolved where it is declared: it travels
+  down as written and resolves on the element that paints with it, so one declaration on
+  `:root` is right inside a nested `.dark` and inside a `.light` within it.
+  `ASubtreeHasItsOwnScheme` in `Guides/Tokens` holds that in the three engines. Tailwind
+  does not lower the function, so the kit's floor is Chrome 123, Firefox 120, Safari 17.5.
+- **Never a `.dark { --ui-… }` block.** A second value for the dark scheme is the second
+  argument of the `light-dark()` that is already there. A block per scheme is what the
+  file had — six of them, brand × scheme — and every colour had to be kept in step in two
+  places by hand.
+- **The `var()` trap is still there for everything that is not a colour.** A `var()`
+  inside a custom property resolves on the element that _declares_ it, so
   `--ui-surface: oklch(0.98 0.004 var(--ui-hue))` written once on `:root` makes a nested
-  `[data-theme]` inherit the already-resolved color and change nothing. That is why the file
-  splits into scheme-only tokens (`:root` / `.dark`) and six brand × scheme blocks with
-  literal values. The repetition is the price of correctness; do not "DRY it up".
-- **Both axes must be scopeable to any subtree**, not just `<html>`. Neutrals live on
-  `[data-theme]` blocks for the same reason the accents do — declaring them on `:root` alone
-  leaves them light forever inside a nested `.dark`.
+  `[data-theme]` inherit the already-resolved colour and change nothing. That is why the
+  brand's neutrals are literals in each of the three `[data-theme]` blocks instead of one
+  formula over a hue. Do not "DRY it up".
+- **Both axes must be scopeable to any subtree**, not just `<html>`: the brand because
+  its tokens sit on `[data-theme]`, the scheme because `color-scheme` is inherited and
+  `light-dark()` reads it where it paints.
+- **`:root` declares no `color-scheme`.** Light is the browser's default; declaring it
+  would override a host that asked for `light dark`, which is how it follows the system.
 - **Portalled components are the exception, and it is not fixable in CSS.** `Dialog`,
   `AlertDialog`, `Drawer`, `Select`, `Combobox`, `Autocomplete`, `Popover`, `Tooltip`,
   `DropdownMenu` and `ConfirmProvider` render into `<body>`, so they resolve the theme of
-  `<html>` and ignore the `[data-theme]` / `.dark` subtree their trigger sits in. Verified
+  `<html>` and ignore the `[data-theme]` / `.dark` / `.light` subtree their trigger sits in. Verified
   by `PortalledDialogFollowsTheDocumentTheme` in `confirm.stories.tsx`. Scoped theming is
   for in-place components; an app that themes per subtree _and_ needs matching popups has
   to pass Base UI's `container` prop, which the kit does not surface today.
@@ -43,13 +57,13 @@ breaks that.
   its field) stays a utility in the component. A new look property gets a line in `LOOK`
   in `Guides/Host`, which restates it on the document and measures the element it must
   reach, and a slider in `site/guides/customization.tsx`.
-- **A look property is a literal, never a `var()` to a scheme token.**
-  `--ui-control-shadow` is `0 0 #0000`: controls are flat, and a transparent shadow rather
-  than `none`, which would void the whole box-shadow list Tailwind composes, a ring
-  included. Declared on `:root` as `var(--ui-shadow-sm)` it would resolve once, there, and
-  every control inside a nested `.dark` would keep the light shadow: the `var()` trap
-  above, caught by comparing 408 stories pixel by pixel. A host that wants the shadow
-  back declares it on `:root, .dark`, which is the block the Customization guide prints.
+- **`--ui-control-shadow` is `0 0 #0000`, not `none`.** Controls are flat, and a
+  transparent shadow rather than `none`, which would void the whole box-shadow list
+  Tailwind composes, a ring included. A host that wants the shadow back writes
+  `--ui-control-shadow: var(--ui-shadow-sm)` once on `:root` — the block the
+  Customization guide prints. That used to need `:root, .dark`, because the shadow's
+  colour was resolved where the alias was declared; its colour is a `light-dark()` now,
+  and resolves on the control.
 - **A default changes with a preset that restores it.** The values of 0.11 (radii of
   6/8/12px, flat controls, no press offset) replaced the ones the kit drew before, and the
   old look stayed as the `Classic` preset in `site/guides/customization.tsx`, with its CSS

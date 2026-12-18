@@ -9,24 +9,12 @@
  * Two independent axes, both scopeable to any subtree:
  *
  *   data-theme="blue|green|purple"  picks the brand palette
- *   class="dark"                    picks the color scheme
+ *   class="dark" / class="light"    picks the color scheme, which is `color-scheme`
  *
- * ---------------------------------------------------------------------------
- * Why the file is split the way it is
- *
- * The neutrals carry a trace of the brand hue, which is what stops the palette looking
- * like every other grey kit. That tint cannot be expressed as
- * `oklch(0.985 0.004 var(--ui-hue))` declared once on `:root`: `var()` inside a custom
- * property resolves on the element that declares it, so a nested `[data-theme]` would
- * inherit the already-resolved colour and change nothing. The same trap broke subtree
- * dark mode once already.
- *
- * So tokens live in two groups:
- *
- *   - scheme-only (`:root` / `.dark`) — ink, semantic colours, radii, shadows, motion
- *   - brand x scheme (six blocks) — surfaces, borders, muted text, accents
- *
- * The repetition is the price of correctness under any build pipeline.
+ * A colour is declared once, as `light-dark(light, dark)`, and the element that uses it
+ * picks the side from its own `color-scheme` — see "Colour" below. So the scheme-only
+ * tokens (ink, semantic colours, shadows) sit once on `:root`, and the ones that carry
+ * the brand's hue (surfaces, borders, muted text, accents) once per brand.
  *
  * Contrast is measured, not promised: `Guides/Tokens` in `src/docs/tokens.stories.tsx`
  * paints every documented pair in all six combinations and asserts its WCAG ratio, so a
@@ -191,10 +179,9 @@
   /* The shadow a Button, an Input or a SelectTrigger sits on. Controls are flat: a
      transparent shadow rather than `none`, because `none` inside the list Tailwind
      composes a box-shadow from would void the whole list, a ring you add included.
-     A literal on purpose. Pointed at a scheme token — `var(--ui-shadow-sm)` — on `:root`
-     alone it would resolve once, there, and a control inside a nested `.dark` would
-     keep the light shadow; a host that wants that shadow declares it on
-     `:root, .dark` so it resolves where the scheme changes. */
+     A host that wants a control to sit on the small shadow points it there:
+     `--ui-control-shadow: var(--ui-shadow-sm)`, once, on `:root`. The shadow's colour is
+     a `light-dark()`, so it follows the scheme of the control that draws it. */
   --ui-control-shadow: 0 0 #0000;
 
   /* Indicators. Checkbox and Radio share one box, and their tick and dot scale with it;
@@ -252,72 +239,96 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Scheme-only tokens
+   Colour: one declaration per token, two values
+
+   Every colour is written once, as `light-dark(light, dark)`, and the platform picks the
+   side from the element's own `color-scheme`. Nothing is redeclared for the dark scheme.
+
+   This is what the six brand x scheme blocks used to do by hand. A `var()` inside a custom
+   property resolves on the element that declares it, so a token written once on `:root`
+   stayed light inside a nested `.dark` — that broke subtree dark mode once, and the file
+   repeated every neutral in a block per brand and scheme to avoid it. `light-dark()` is
+   not substituted where it is declared: it travels down as it was written and resolves on
+   the element that uses it, with that element's scheme. `Guides/Tokens` holds that in
+   Chromium, Firefox and WebKit (`ASubtreeHasItsOwnScheme`).
+
+   Three ways to choose the scheme, all of them the platform's own switch:
+
+     class="dark"                  that subtree is dark
+     class="light"                 that subtree is light, inside a dark one too
+     color-scheme: light dark      on your own root: the kit follows the system, no script
+
+   An application that declares none of them is light, as it always was.
+
+   `light-dark()` is Baseline Widely Available (every engine since May 2024: Chrome 123,
+   Firefox 120, Safari 17.5). Tailwind does not lower it — the compiled `styles.css`
+   carries it as written — so those versions are the floor for the kit's colours.
    --------------------------------------------------------------------------- */
 
-/* No `color-scheme` here. Light is the browser's default already, and declaring it on
-   `:root` overrode a host that had set `color-scheme: light dark` for its own reasons.
-   `.dark` still sets it, because there the native controls and scrollbars must follow. */
+/* No `color-scheme` on `:root`. Light is the browser's default already, and declaring it
+   here would override a host that set `color-scheme: light dark` for its own reasons —
+   which is now also how a host asks the kit to follow the system. */
+.dark {
+  color-scheme: dark;
+}
+
+.light {
+  color-scheme: light;
+}
+
 :root {
-  --ui-fg: oklch(0.21 0.006 286);
+  --ui-fg: light-dark(oklch(0.21 0.006 286), oklch(0.985 0 0));
 
-  /* Brand accents are dark in light mode, so the ink on top of them is near-white. */
-  --ui-accent-fg: oklch(0.985 0 0);
+  /* Brand accents are dark in light mode, so the ink on top of them is near-white; in
+     dark they are bright and the ink flips. */
+  --ui-accent-fg: light-dark(oklch(0.985 0 0), oklch(0.21 0.006 286));
 
-  --ui-danger: oklch(0.55 0.22 27); /* 5.20:1 */
-  --ui-danger-fg: oklch(0.985 0 0);
-  --ui-success: oklch(0.52 0.14 156); /* 4.85:1 */
-  --ui-success-fg: oklch(0.985 0 0);
-  --ui-warning: oklch(0.75 0.16 76); /* 7.79:1 against ink */
+  --ui-danger: light-dark(
+    oklch(0.55 0.22 27),
+    oklch(0.68 0.19 27)
+  ); /* 5.20:1 · 5.65:1 */
+  --ui-danger-fg: light-dark(oklch(0.985 0 0), oklch(0.21 0.006 286));
+  --ui-success: light-dark(
+    oklch(0.52 0.14 156),
+    oklch(0.72 0.14 156)
+  ); /* 4.85:1 · 7.59:1 */
+  --ui-success-fg: light-dark(oklch(0.985 0 0), oklch(0.21 0.006 286));
+  --ui-warning: light-dark(
+    oklch(0.75 0.16 76),
+    oklch(0.8 0.15 76)
+  ); /* 7.79:1 · 9.31:1, against ink */
   --ui-warning-fg: oklch(0.21 0.006 286);
 
   /* The veil behind a modal. Tinted like the shadows rather than flat black, so the
-     page dims into the palette instead of towards a colour the kit uses nowhere else. */
-  --ui-scrim: oklch(0.21 0.03 258 / 0.5);
+     page dims into the palette. Denser in dark: the page underneath is already dark, so
+     a half-opaque veil would barely register as a change of state. */
+  --ui-scrim: light-dark(oklch(0.21 0.03 258 / 0.5), oklch(0 0 0 / 0.7));
 
-  /* Tinted rather than pure black, so shadows sit in the same palette as everything else. */
-  --ui-shadow-sm: 0 1px 2px 0 oklch(0.21 0.03 258 / 0.06);
+  /* Tinted rather than pure black in light, so shadows sit in the palette. Deeper and
+     more opaque in dark: on a dark surface a soft shadow reads as nothing, so it only
+     has to separate the layer, while the lift comes from the surface colour. The
+     geometry is the same in both; only the colour is chosen by the scheme. */
+  --ui-shadow-sm: 0 1px 2px 0
+    light-dark(oklch(0.21 0.03 258 / 0.06), oklch(0 0 0 / 0.4));
   --ui-shadow-md:
-    0 4px 12px -2px oklch(0.21 0.03 258 / 0.1),
-    0 2px 4px -2px oklch(0.21 0.03 258 / 0.06);
+    0 4px 12px -2px light-dark(oklch(0.21 0.03 258 / 0.1), oklch(0 0 0 / 0.5)),
+    0 2px 4px -2px light-dark(oklch(0.21 0.03 258 / 0.06), oklch(0 0 0 / 0.4));
   --ui-shadow-lg:
-    0 16px 40px -12px oklch(0.21 0.03 258 / 0.18),
-    0 4px 8px -4px oklch(0.21 0.03 258 / 0.08);
-}
-
-.dark {
-  color-scheme: dark;
-
-  --ui-fg: oklch(0.985 0 0);
-
-  /* Accents are bright here, so the ink flips to dark. */
-  --ui-accent-fg: oklch(0.21 0.006 286);
-
-  --ui-danger: oklch(0.68 0.19 27); /* 5.65:1 */
-  --ui-danger-fg: oklch(0.21 0.006 286);
-  --ui-success: oklch(0.72 0.14 156); /* 7.59:1 */
-  --ui-success-fg: oklch(0.21 0.006 286);
-  --ui-warning: oklch(0.8 0.15 76); /* 9.31:1 */
-  --ui-warning-fg: oklch(0.21 0.006 286);
-
-  /* Denser than in light: the page underneath is already dark, so a half-opaque veil
-     would barely register as a change of state. */
-  --ui-scrim: oklch(0 0 0 / 0.7);
-
-  /* Deeper and more opaque: on a dark surface a soft shadow reads as nothing, so it
-     only has to separate the layer, while the lift comes from the surface colour. */
-  --ui-shadow-sm: 0 1px 2px 0 oklch(0 0 0 / 0.4);
-  --ui-shadow-md:
-    0 4px 12px -2px oklch(0 0 0 / 0.5), 0 2px 4px -2px oklch(0 0 0 / 0.4);
-  --ui-shadow-lg:
-    0 16px 40px -12px oklch(0 0 0 / 0.65), 0 4px 8px -4px oklch(0 0 0 / 0.45);
+    0 16px 40px -12px
+      light-dark(oklch(0.21 0.03 258 / 0.18), oklch(0 0 0 / 0.65)),
+    0 4px 8px -4px light-dark(oklch(0.21 0.03 258 / 0.08), oklch(0 0 0 / 0.45));
 }
 
 /* ---------------------------------------------------------------------------
-   Brand x scheme. `:root` carries blue so no attribute is needed.
+   Brand. `:root` carries blue so no attribute is needed.
 
-   Note `--ui-canvas` sits *below* `--ui-surface` in lightness: a card on a page has
-   to read as raised without relying on its border alone.
+   The neutrals carry a trace of the brand hue, which is what stops the palette looking
+   like every other grey kit, so they are declared per brand rather than once.
+
+   Note `--ui-canvas` sits *below* `--ui-surface` in lightness: a card on a page has to
+   read as raised without relying on its border alone. `--ui-surface-overlay` is the same
+   white as the surface in light, where the shadow does the lifting, and one step above
+   it in dark, the same size of step the canvas takes below.
 
    `--ui-chart-1` to `-5` are the charts' series colours: the same five hues in the same
    cycle — blue, orange, purple, green, magenta — and each brand starts the cycle at its
@@ -328,137 +339,91 @@
    in light, 9.4 in dark), so the order is free and a rotation is safe. No red and no
    amber: those are `--ui-danger` and `--ui-warning`. Restate all five together, and
    measure them again, or not at all.
+
+   The ratios in the comments are light · dark, and `Guides/Tokens` is what holds them.
    --------------------------------------------------------------------------- */
 
 :root,
 [data-theme="blue"] {
-  --ui-canvas: oklch(0.985 0.004 258);
-  --ui-surface: oklch(1 0 0);
-  /* Same white as the surface in light mode: here the shadow does the lifting. */
-  --ui-surface-overlay: oklch(1 0 0);
-  --ui-muted: oklch(0.965 0.006 258);
-  --ui-muted-fg: oklch(0.5 0.02 258); /* 5.42:1 on --ui-muted */
-  --ui-fg-muted: oklch(0.44 0.02 258); /* 7.43:1 on --ui-canvas */
-  --ui-border: oklch(0.915 0.008 258);
-  --ui-border-strong: oklch(
-    0.65 0.02 258
-  ); /* 3.23:1 on surface, 3.10:1 on canvas */
-  --ui-accent: oklch(0.53 0.2 258); /* 5.20:1 */
-  --ui-accent-hover: oklch(0.46 0.19 258);
+  --ui-canvas: light-dark(oklch(0.985 0.004 258), oklch(0.17 0.008 258));
+  --ui-surface: light-dark(oklch(1 0 0), oklch(0.215 0.008 258));
+  --ui-surface-overlay: light-dark(oklch(1 0 0), oklch(0.26 0.01 258));
+  --ui-muted: light-dark(oklch(0.965 0.006 258), oklch(0.27 0.01 258));
+  /* 5.42:1 · 6.08:1 on --ui-muted */
+  --ui-muted-fg: light-dark(oklch(0.5 0.02 258), oklch(0.72 0.018 258));
+  /* 7.43:1 · 7.71:1 on --ui-canvas */
+  --ui-fg-muted: light-dark(oklch(0.44 0.02 258), oklch(0.72 0.018 258));
+  --ui-border: light-dark(oklch(0.915 0.008 258), oklch(0.32 0.012 258));
+  /* on surface 3.23:1 · 3.18:1, on canvas 3.10:1 · 3.47:1 */
+  --ui-border-strong: light-dark(oklch(0.65 0.02 258), oklch(0.52 0.02 258));
+  /* 5.20:1 · 6.59:1 */
+  --ui-accent: light-dark(oklch(0.53 0.2 258), oklch(0.7 0.15 258));
+  --ui-accent-hover: light-dark(oklch(0.46 0.19 258), oklch(0.76 0.13 258));
   --ui-ring: var(--ui-accent);
-  --ui-chart-1: oklch(0.5 0.17 258); /* blue */
-  --ui-chart-2: oklch(0.65 0.17 45); /* orange */
-  --ui-chart-3: oklch(0.65 0.21 302); /* purple */
-  --ui-chart-4: oklch(0.62 0.15 156); /* green */
-  --ui-chart-5: oklch(0.5 0.19 350); /* magenta */
+  /* blue */
+  --ui-chart-1: light-dark(oklch(0.5 0.17 258), oklch(0.69 0.15 258));
+  /* orange */
+  --ui-chart-2: light-dark(oklch(0.65 0.17 45), oklch(0.63 0.17 45));
+  /* purple */
+  --ui-chart-3: light-dark(oklch(0.65 0.21 302), oklch(0.6 0.21 302));
+  /* green */
+  --ui-chart-4: light-dark(oklch(0.62 0.15 156), oklch(0.6 0.13 156));
+  /* magenta */
+  --ui-chart-5: light-dark(oklch(0.5 0.19 350), oklch(0.69 0.21 350));
 }
 
 [data-theme="green"] {
-  --ui-canvas: oklch(0.985 0.004 156);
-  --ui-surface: oklch(1 0 0);
-  --ui-surface-overlay: oklch(1 0 0);
-  --ui-muted: oklch(0.965 0.006 156);
-  --ui-muted-fg: oklch(0.5 0.02 156); /* 5.38:1 */
-  --ui-fg-muted: oklch(0.44 0.02 156); /* 7.37:1 */
-  --ui-border: oklch(0.915 0.008 156);
-  --ui-border-strong: oklch(
-    0.65 0.02 156
-  ); /* 3.20:1 on surface, 3.07:1 on canvas */
-  --ui-accent: oklch(0.52 0.14 156); /* 4.85:1 */
-  --ui-accent-hover: oklch(0.45 0.13 156);
+  --ui-canvas: light-dark(oklch(0.985 0.004 156), oklch(0.17 0.008 156));
+  --ui-surface: light-dark(oklch(1 0 0), oklch(0.215 0.008 156));
+  --ui-surface-overlay: light-dark(oklch(1 0 0), oklch(0.26 0.01 156));
+  --ui-muted: light-dark(oklch(0.965 0.006 156), oklch(0.27 0.01 156));
+  /* 5.38:1 · 6.10:1 */
+  --ui-muted-fg: light-dark(oklch(0.5 0.02 156), oklch(0.72 0.018 156));
+  /* 7.37:1 · 7.76:1 */
+  --ui-fg-muted: light-dark(oklch(0.44 0.02 156), oklch(0.72 0.018 156));
+  --ui-border: light-dark(oklch(0.915 0.008 156), oklch(0.32 0.012 156));
+  /* on surface 3.20:1 · 3.21:1, on canvas 3.07:1 · 3.50:1 */
+  --ui-border-strong: light-dark(oklch(0.65 0.02 156), oklch(0.52 0.02 156));
+  /* 4.85:1 · 7.59:1 */
+  --ui-accent: light-dark(oklch(0.52 0.14 156), oklch(0.72 0.14 156));
+  --ui-accent-hover: light-dark(oklch(0.45 0.13 156), oklch(0.78 0.13 156));
   --ui-ring: var(--ui-accent);
-  --ui-chart-1: oklch(0.62 0.15 156); /* green */
-  --ui-chart-2: oklch(0.5 0.19 350); /* magenta */
-  --ui-chart-3: oklch(0.5 0.17 258); /* blue */
-  --ui-chart-4: oklch(0.65 0.17 45); /* orange */
-  --ui-chart-5: oklch(0.65 0.21 302); /* purple */
+  /* green */
+  --ui-chart-1: light-dark(oklch(0.62 0.15 156), oklch(0.6 0.13 156));
+  /* magenta */
+  --ui-chart-2: light-dark(oklch(0.5 0.19 350), oklch(0.69 0.21 350));
+  /* blue */
+  --ui-chart-3: light-dark(oklch(0.5 0.17 258), oklch(0.69 0.15 258));
+  /* orange */
+  --ui-chart-4: light-dark(oklch(0.65 0.17 45), oklch(0.63 0.17 45));
+  /* purple */
+  --ui-chart-5: light-dark(oklch(0.65 0.21 302), oklch(0.6 0.21 302));
 }
 
 [data-theme="purple"] {
-  --ui-canvas: oklch(0.985 0.004 302);
-  --ui-surface: oklch(1 0 0);
-  --ui-surface-overlay: oklch(1 0 0);
-  --ui-muted: oklch(0.965 0.006 302);
-  --ui-muted-fg: oklch(0.5 0.02 302); /* 5.45:1 */
-  --ui-fg-muted: oklch(0.44 0.02 302); /* 7.49:1 */
-  --ui-border: oklch(0.915 0.008 302);
-  --ui-border-strong: oklch(
-    0.65 0.02 302
-  ); /* 3.26:1 on surface, 3.11:1 on canvas */
-  --ui-accent: oklch(0.53 0.22 302); /* 5.67:1 */
-  --ui-accent-hover: oklch(0.46 0.21 302);
+  --ui-canvas: light-dark(oklch(0.985 0.004 302), oklch(0.17 0.008 302));
+  --ui-surface: light-dark(oklch(1 0 0), oklch(0.215 0.008 302));
+  --ui-surface-overlay: light-dark(oklch(1 0 0), oklch(0.26 0.01 302));
+  --ui-muted: light-dark(oklch(0.965 0.006 302), oklch(0.27 0.01 302));
+  /* 5.45:1 · 6.06:1 */
+  --ui-muted-fg: light-dark(oklch(0.5 0.02 302), oklch(0.72 0.018 302));
+  /* 7.49:1 · 7.67:1 */
+  --ui-fg-muted: light-dark(oklch(0.44 0.02 302), oklch(0.72 0.018 302));
+  --ui-border: light-dark(oklch(0.915 0.008 302), oklch(0.32 0.012 302));
+  /* on surface 3.26:1 · 3.16:1, on canvas 3.11:1 · 3.45:1 */
+  --ui-border-strong: light-dark(oklch(0.65 0.02 302), oklch(0.52 0.02 302));
+  /* 5.67:1 · 6.74:1 */
+  --ui-accent: light-dark(oklch(0.53 0.22 302), oklch(0.72 0.16 302));
+  --ui-accent-hover: light-dark(oklch(0.46 0.21 302), oklch(0.78 0.14 302));
   --ui-ring: var(--ui-accent);
-  --ui-chart-1: oklch(0.65 0.21 302); /* purple */
-  --ui-chart-2: oklch(0.62 0.15 156); /* green */
-  --ui-chart-3: oklch(0.5 0.19 350); /* magenta */
-  --ui-chart-4: oklch(0.5 0.17 258); /* blue */
-  --ui-chart-5: oklch(0.65 0.17 45); /* orange */
-}
-
-.dark,
-.dark [data-theme="blue"],
-[data-theme="blue"].dark {
-  --ui-canvas: oklch(0.17 0.008 258);
-  --ui-surface: oklch(0.215 0.008 258);
-  /* One step above the surface, the same size of step the canvas takes below it. */
-  --ui-surface-overlay: oklch(0.26 0.01 258);
-  --ui-muted: oklch(0.27 0.01 258);
-  --ui-muted-fg: oklch(0.72 0.018 258); /* 6.08:1 on --ui-muted */
-  --ui-fg-muted: oklch(0.72 0.018 258); /* 7.71:1 on --ui-canvas */
-  --ui-border: oklch(0.32 0.012 258);
-  --ui-border-strong: oklch(
-    0.52 0.02 258
-  ); /* 3.18:1 on surface, 3.47:1 on canvas */
-  --ui-accent: oklch(0.7 0.15 258); /* 6.59:1 */
-  --ui-accent-hover: oklch(0.76 0.13 258);
-  --ui-ring: var(--ui-accent);
-  --ui-chart-1: oklch(0.69 0.15 258); /* blue */
-  --ui-chart-2: oklch(0.63 0.17 45); /* orange */
-  --ui-chart-3: oklch(0.6 0.21 302); /* purple */
-  --ui-chart-4: oklch(0.6 0.13 156); /* green */
-  --ui-chart-5: oklch(0.69 0.21 350); /* magenta */
-}
-
-.dark [data-theme="green"],
-[data-theme="green"].dark {
-  --ui-canvas: oklch(0.17 0.008 156);
-  --ui-surface: oklch(0.215 0.008 156);
-  --ui-surface-overlay: oklch(0.26 0.01 156);
-  --ui-muted: oklch(0.27 0.01 156);
-  --ui-muted-fg: oklch(0.72 0.018 156); /* 6.10:1 */
-  --ui-fg-muted: oklch(0.72 0.018 156); /* 7.76:1 */
-  --ui-border: oklch(0.32 0.012 156);
-  --ui-border-strong: oklch(
-    0.52 0.02 156
-  ); /* 3.21:1 on surface, 3.50:1 on canvas */
-  --ui-accent: oklch(0.72 0.14 156); /* 7.59:1 */
-  --ui-accent-hover: oklch(0.78 0.13 156);
-  --ui-ring: var(--ui-accent);
-  --ui-chart-1: oklch(0.6 0.13 156); /* green */
-  --ui-chart-2: oklch(0.69 0.21 350); /* magenta */
-  --ui-chart-3: oklch(0.69 0.15 258); /* blue */
-  --ui-chart-4: oklch(0.63 0.17 45); /* orange */
-  --ui-chart-5: oklch(0.6 0.21 302); /* purple */
-}
-
-.dark [data-theme="purple"],
-[data-theme="purple"].dark {
-  --ui-canvas: oklch(0.17 0.008 302);
-  --ui-surface: oklch(0.215 0.008 302);
-  --ui-surface-overlay: oklch(0.26 0.01 302);
-  --ui-muted: oklch(0.27 0.01 302);
-  --ui-muted-fg: oklch(0.72 0.018 302); /* 6.06:1 */
-  --ui-fg-muted: oklch(0.72 0.018 302); /* 7.67:1 */
-  --ui-border: oklch(0.32 0.012 302);
-  --ui-border-strong: oklch(
-    0.52 0.02 302
-  ); /* 3.16:1 on surface, 3.45:1 on canvas */
-  --ui-accent: oklch(0.72 0.16 302); /* 6.74:1 */
-  --ui-accent-hover: oklch(0.78 0.14 302);
-  --ui-ring: var(--ui-accent);
-  --ui-chart-1: oklch(0.6 0.21 302); /* purple */
-  --ui-chart-2: oklch(0.6 0.13 156); /* green */
-  --ui-chart-3: oklch(0.69 0.21 350); /* magenta */
-  --ui-chart-4: oklch(0.69 0.15 258); /* blue */
-  --ui-chart-5: oklch(0.63 0.17 45); /* orange */
+  /* purple */
+  --ui-chart-1: light-dark(oklch(0.65 0.21 302), oklch(0.6 0.21 302));
+  /* green */
+  --ui-chart-2: light-dark(oklch(0.62 0.15 156), oklch(0.6 0.13 156));
+  /* magenta */
+  --ui-chart-3: light-dark(oklch(0.5 0.19 350), oklch(0.69 0.21 350));
+  /* blue */
+  --ui-chart-4: light-dark(oklch(0.5 0.17 258), oklch(0.69 0.15 258));
+  /* orange */
+  --ui-chart-5: light-dark(oklch(0.65 0.17 45), oklch(0.63 0.17 45));
 }

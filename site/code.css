@@ -3,10 +3,5 @@
    background is the kit's own surface, not the theme's. */
 .shiki,
 .shiki span {
-  color: var(--shiki-light);
-}
-
-.dark .shiki,
-.dark .shiki span {
-  color: var(--shiki-dark);
+  color: light-dark(var(--shiki-light), var(--shiki-dark));
 }

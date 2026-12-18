@@ -473,22 +473,12 @@ const rule = (selector: string, declarations: readonly Declaration[]) =>
   `${selector} {\n${declarations.map(([token, value]) => `  ${token}: ${value};`).join("\n")}\n}`;
 
 /**
- * The block to paste. A value that points at a scheme token goes on `.dark` as well as
- * on `:root`: a `var()` resolves on the element that declares it, so on `:root` alone a
- * control inside a nested `.dark` would keep the light value.
+ * The block to paste: one rule on `:root`. A value that points at a scheme token —
+ * `var(--ui-shadow-sm)` — goes there too: that token's colour is a `light-dark()`, which
+ * resolves on the control that draws it, so a nested `.dark` gets its own.
  */
-function stylesheet(
-  values: readonly Declaration[],
-  schemeAware: readonly Declaration[],
-): string {
-  return [
-    values.length > 0 ? rule(":root", values) : "",
-    schemeAware.length > 0
-      ? `/* On both, so it resolves where the scheme changes. */\n${rule(":root,\n.dark", schemeAware)}`
-      : "",
-  ]
-    .filter(Boolean)
-    .join("\n\n");
+function stylesheet(declarations: readonly Declaration[]): string {
+  return rule(":root", declarations);
 }
 
 /** A slider lands on 0.30000000000000004; a stylesheet says 0.3. */
@@ -629,19 +619,19 @@ export function CustomizationGuide() {
   const css =
     declarations.length === 0
       ? "/* Move a slider: the properties you change are listed here. */"
-      : stylesheet(numeric, Object.entries(extra));
+      : stylesheet(declarations);
   const preset = PRESETS.find(
     (candidate) =>
       Object.keys(candidate.values).length === overrides.length &&
       overrides.every(([token, value]) => candidate.values[token] === value) &&
       JSON.stringify(candidate.extra ?? {}) === JSON.stringify(extra),
   );
-  const classic = stylesheet(
-    Object.entries(CLASSIC.values).map(
+  const classic = stylesheet([
+    ...Object.entries(CLASSIC.values).map(
       ([token, value]) => [token, `${value}${unitOf(token)}`] as const,
     ),
-    Object.entries(CLASSIC.extra ?? {}),
-  );
+    ...Object.entries(CLASSIC.extra ?? {}),
+  ]);
 
   const serialized = JSON.stringify(declarations);
   useEffect(() => {

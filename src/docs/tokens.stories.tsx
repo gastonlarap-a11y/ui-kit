@@ -272,3 +272,161 @@ export const ElevationStepsApart: Story = {
     }
   },
 };
+
+const background = (element: HTMLElement) =>
+  getComputedStyle(element).backgroundColor;
+
+/**
+ * Behaviour check, not a usage example.
+ *
+ * A colour is declared once, as `light-dark()`, on `:root` or on a `[data-theme]`. What
+ * makes that enough is that the function is not resolved where it is declared: it
+ * resolves on the element that paints with it, by that element's `color-scheme`. If an
+ * engine resolved it early, a `.dark` inside a light page would stay light — the failure
+ * the six brand × scheme blocks existed to prevent — and a `.light` inside a dark one,
+ * which the kit could not do before, would stay dark.
+ *
+ * Three levels deep, with a different brand on the innermost, so a scheme that only
+ * reached the first level, or dropped the brand on the way, fails.
+ */
+export const ASubtreeHasItsOwnScheme: Story = {
+  render: () => {
+    const box = "flex flex-col gap-2 rounded-lg bg-canvas p-3 text-fg";
+    return (
+      <div className="flex flex-col gap-3 text-(length:--ui-text-sm)/(--ui-text-sm--line-height)">
+        <div className={`light ${box}`} data-testid="reference-light">
+          Light
+        </div>
+        <div className={`dark ${box}`} data-testid="reference-dark">
+          Dark
+          <span
+            data-testid="reference-dark-accent"
+            className="bg-accent p-1 text-accent-fg"
+          >
+            Accent
+          </span>
+          <span
+            data-theme="green"
+            data-testid="reference-dark-green"
+            className="bg-accent p-1 text-accent-fg"
+          >
+            Green accent
+          </span>
+        </div>
+        <div className={`dark ${box}`} data-testid="outer">
+          Dark
+          <div className={`light ${box}`} data-testid="light-in-dark">
+            Light inside dark
+            <div
+              data-theme="green"
+              className={`dark ${box}`}
+              data-testid="dark-in-light-in-dark"
+            >
+              Dark inside light inside dark
+              <span
+                data-testid="inner-accent"
+                className="bg-accent p-1 text-accent-fg"
+              >
+                Green accent
+              </span>
+              {/* `--ui-ring` is `var(--ui-accent)`: an alias travels with its scheme too. */}
+              <span
+                data-testid="inner-ring"
+                className="bg-ring p-1 text-accent-fg"
+              >
+                Ring
+              </span>
+              <span
+                data-testid="inner-shadow"
+                className="rounded-sm bg-surface p-1 shadow-(--ui-shadow-md)"
+              >
+                Shadow
+              </span>
+            </div>
+            <span
+              data-testid="light-shadow"
+              className="rounded-sm bg-surface p-1 shadow-(--ui-shadow-md)"
+            >
+              Shadow
+            </span>
+          </div>
+        </div>
+      </div>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const light = background(canvas.getByTestId("reference-light"));
+    const dark = background(canvas.getByTestId("reference-dark"));
+    await expect(light).not.toBe(dark);
+
+    await expect(background(canvas.getByTestId("outer"))).toBe(dark);
+    await expect(background(canvas.getByTestId("light-in-dark"))).toBe(light);
+
+    // The innermost is green: its canvas carries green's hue, so it is neither reference.
+    const inner = background(canvas.getByTestId("dark-in-light-in-dark"));
+    await expect(inner).not.toBe(light);
+    await expect(inner).not.toBe(dark);
+
+    const greenInDark = background(canvas.getByTestId("reference-dark-green"));
+    await expect(greenInDark).not.toBe(
+      background(canvas.getByTestId("reference-dark-accent")),
+    );
+    await expect(background(canvas.getByTestId("inner-accent"))).toBe(
+      greenInDark,
+    );
+    await expect(background(canvas.getByTestId("inner-ring"))).toBe(
+      greenInDark,
+    );
+
+    // Same geometry, the colour of its own scheme.
+    await expect(
+      getComputedStyle(canvas.getByTestId("inner-shadow")).boxShadow,
+    ).not.toBe(getComputedStyle(canvas.getByTestId("light-shadow")).boxShadow);
+  },
+};
+
+/**
+ * Behaviour check, not a usage example.
+ *
+ * `color-scheme: light dark` on a host's root is how it asks the kit to follow the
+ * system, with no script and no class. The box below declares it; what it must paint is
+ * whichever scheme the reader's system prefers, read here from the same media query.
+ *
+ * The suite's browsers prefer light, so this run holds the light half. The dark half
+ * was measured once by running this story with Playwright's `colorScheme: "dark"`
+ * (Chromium 161, Firefox 162, WebKit 27.2): the box went dark, and a box that declares
+ * no `color-scheme` at all stayed light — which is what keeps an application that never
+ * asked from changing.
+ */
+export const FollowsTheSystemWhenTheHostAsks: Story = {
+  render: () => {
+    const box = "rounded-lg bg-canvas p-3 text-fg";
+    return (
+      <div className="flex flex-col gap-3 text-(length:--ui-text-sm)/(--ui-text-sm--line-height)">
+        <div className={`light ${box}`} data-testid="reference-light">
+          Light
+        </div>
+        <div className={`dark ${box}`} data-testid="reference-dark">
+          Dark
+        </div>
+        <div
+          className={box}
+          style={{ colorScheme: "light dark" }}
+          data-testid="system"
+        >
+          Whatever the system prefers
+        </div>
+      </div>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
+    await expect(background(canvas.getByTestId("system"))).toBe(
+      background(
+        canvas.getByTestId(prefersDark ? "reference-dark" : "reference-light"),
+      ),
+    );
+  },
+};

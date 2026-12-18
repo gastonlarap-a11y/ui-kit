@@ -25,10 +25,6 @@ To keep the look of 0.10 and before, paste this once after the kit's import:
   --ui-surface-padding: 24px;
   --ui-cell-padding-x: 12px;
   --ui-cell-padding-y: 8px;
-}
-/* On both, so it resolves where the scheme changes. */
-:root,
-.dark {
   --ui-control-shadow: var(--ui-shadow-sm);
 }
 ```

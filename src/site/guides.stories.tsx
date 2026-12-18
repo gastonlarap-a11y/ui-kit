@@ -93,7 +93,7 @@ export const CustomizationRestatesTheScale: Story = {
 /**
  * The look the kit drew before is a preset like the others: choosing it restates the
  * corners, the padding and the control shadow on the preview, and the block to paste
- * declares the shadow where the scheme changes too.
+ * declares all of it once, on `:root`.
  */
 export const CustomizationKeepsTheClassicLook: Story = {
   args: { path: "/guides/customization" },
@@ -136,8 +136,10 @@ export const CustomizationKeepsTheClassicLook: Story = {
     await expect(code()).toContain("--ui-radius-md: 10px;");
     await expect(code()).toContain("--ui-press-offset: 1px;");
     await expect(code()).toContain(
-      ":root,\n.dark {\n  --ui-control-shadow: var(--ui-shadow-sm);\n}",
+      "  --ui-control-shadow: var(--ui-shadow-sm);\n}",
     );
+    // One rule: the shadow's colour is a `light-dark()`, so `:root` is enough.
+    await expect(code().match(/\{/g)).toHaveLength(1);
     await expect(
       canvas.getByRole("button", { name: "Classic" }),
     ).toHaveAttribute("aria-pressed", "true");

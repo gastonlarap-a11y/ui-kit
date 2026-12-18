@@ -105,11 +105,17 @@ export function resolveScheme(scheme: Scheme): "light" | "dark" {
   return window.matchMedia(DARK_QUERY).matches ? "dark" : "light";
 }
 
+/**
+ * `dark` is the kit's class. `system` is the site's own: `site.css` gives it
+ * `color-scheme: light dark`, and the kit's colours follow the system from there with
+ * no script watching for the change. Neither class is the light scheme.
+ */
 export function applySettings(settings: Settings = snapshot()): void {
   const root = document.documentElement;
   root.setAttribute("data-theme", settings.brand);
   root.setAttribute("dir", settings.direction);
-  root.classList.toggle("dark", resolveScheme(settings.scheme) === "dark");
+  root.classList.toggle("dark", settings.scheme === "dark");
+  root.classList.toggle("system", settings.scheme === "system");
 }
 
 function publish(next: Settings): void {
@@ -144,15 +150,10 @@ function subscribe(listener: () => void): () => void {
   const onStorage = (event: StorageEvent) => {
     if (event.key === KEY) publish(read());
   };
-  // The system switched scheme while the reader follows it.
-  const media = window.matchMedia(DARK_QUERY);
-  const onMedia = () => applySettings();
   window.addEventListener("storage", onStorage);
-  media.addEventListener("change", onMedia);
   return () => {
     listeners.delete(listener);
     window.removeEventListener("storage", onStorage);
-    media.removeEventListener("change", onMedia);
   };
 }
 
