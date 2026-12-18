@@ -1368,12 +1368,12 @@ export const API_ES: Readonly<Record<string, string>> = {
     'Nombre del botón que muestra el mes siguiente. Por defecto, `"Next month"`.',
   '`"single"` picks one day; `"range"` picks a first and a last.':
     '`"single"` elige un día; `"range"` elige un primero y un último.',
-  "The picked day when controlled, `null` for none. The picked span when controlled, `null` for none.":
-    "El día elegido cuando es controlado, `null` si no hay ninguno. El rango elegido cuando es controlado, `null` si no hay ninguno.",
-  "The day picked at first when uncontrolled. The span picked at first when uncontrolled.":
-    "El día elegido al comienzo cuando no es controlado. El rango elegido al comienzo cuando no es controlado.",
-  "Called with the day that was just picked. Called once both ends are picked, earliest first whichever was picked first. The first of the two picks calls nothing.":
-    "Se llama con el día que se acaba de elegir. Se llama cuando ambos extremos están elegidos, el más temprano primero sin importar cuál se eligió antes. La primera de las dos elecciones no llama a nada.",
+  "The picked span when controlled, `null` for none. The picked day when controlled, `null` for none.":
+    "El rango elegido cuando es controlado, `null` si no hay ninguno. El día elegido cuando es controlado, `null` si no hay ninguno.",
+  "The span picked at first when uncontrolled. The day picked at first when uncontrolled.":
+    "El rango elegido al comienzo cuando no es controlado. El día elegido al comienzo cuando no es controlado.",
+  "Called once both ends are picked, earliest first whichever was picked first. The first of the two picks calls nothing. Called with the day that was just picked.":
+    "Se llama cuando ambos extremos están elegidos, el más temprano primero sin importar cuál se eligió antes. La primera de las dos elecciones no llama a nada. Se llama con el día que se acaba de elegir.",
   "The month shown first, as any date in it. Defaults to the month of the value, and with no value to the current month.":
     "El mes que se muestra primero, como cualquier fecha dentro de él. Por defecto, el mes del valor, y sin valor, el mes actual.",
   "The earliest day that can be picked. The calendar does not move before its month.":

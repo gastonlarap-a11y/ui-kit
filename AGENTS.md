@@ -37,8 +37,9 @@ npm as `@galarap/ui`, documented by a site of its own, built with the kit, on Gi
   - `site/keyboard.ts` — the "Keyboard" table of a component's page: only keys that
     component's stories press
   - `site/build/` — `api.ts` reads the reference tables from the package's types with the
-    TypeScript 6 API; `plugins.ts` holds the Vite plugins (build-time highlighting with
-    Shiki, the API as `virtual:kit-api`, one HTML file per route)
+    TypeScript 7 API (`@typescript/native/sync`, a child process it closes when done);
+    `plugins.ts` holds the Vite plugins (build-time highlighting with Shiki, the API as
+    `virtual:kit-api`, one HTML file per route)
 - `.storybook/` — the test bench's configuration and story helpers (`arg-types.ts`,
   `theme-matrix.tsx`, `template-story.ts`, `site-story.tsx`). Storybook is not published:
   it is where a story is watched and debugged
@@ -57,22 +58,30 @@ npm as `@galarap/ui`, documented by a site of its own, built with the kit, on Gi
 
 ## TypeScript is installed twice
 
-`tsc` is **7.0.2**, the Go compiler — it runs `typecheck` and `build:types`, and it is 4x
-faster on this repo (1.70s → 0.41s). The bare name `typescript` resolves to a **6.0.2**
-shim, because TS 7.0 exposes no stable programmatic API until 7.1 and `typescript-eslint`,
-`tsup` and the docs site's own `site/build/api.ts` can only consume TS 6. `tsc6` is that compiler's
-binary, kept as the escape hatch.
+`tsc` is **7.1.2**, the Go compiler — it runs `typecheck` and `build:types`, and the docs
+site reads its reference tables through that compiler's own API (`site/build/api.ts`).
+The bare name `typescript` resolves to a **6.0.2** shim for one consumer only:
+`typescript-eslint`, which declares `typescript: ">=4.8.4 <6.1.0"` in both its `latest`
+(8.76.0) and its `canary` (read on 2026-12-18). `tsc6` is that compiler's binary, kept as
+the escape hatch.
 
-Two consequences worth knowing before they surprise you:
+Three consequences worth knowing before they surprise you:
 
 - **The editor needs `.vscode/settings.json`.** The shim ships no `lib.*.d.ts`, so an
   editor pointed at `node_modules/typescript/lib` reports `Cannot find name 'Promise'`
   everywhere. That file points it at the real library instead; accept the prompt once.
 - **Two checkers coexist.** `lint` and the editor use TS 6, `typecheck` uses TS 7. They
-  agree today — the 91 emitted `.d.ts` files are byte-identical between the two — and
-  `typecheck` is the authority if they ever stop agreeing.
+  agree today — the emitted `.d.ts` files were byte-identical between the two when TS 7
+  was adopted, and between 7.0.2 and 7.1.2 (147 files) — and `typecheck` is the authority
+  if they ever stop agreeing.
+- **TS 7 prints a union in its own order, not the written one.** The reference shows
+  `"lg" | "md" | "sm"` for a `size`, as an editor on TS 7 does. A description merged from
+  two declarations (`Calendar`'s `value`) can change the order of its sentences with the
+  compiler, and its entry in `site/i18n/api.es.ts` with it.
 
-Do not "simplify" this to a single `typescript` dependency until 7.1 lands the API.
+Do not "simplify" this to a single `typescript` dependency until a stable
+`typescript-eslint` accepts TypeScript 7: forcing the peer would lint with a compiler the
+linter does not support.
 
 ## Rules
 

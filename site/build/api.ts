@@ -1,13 +1,31 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import ts from "typescript";
+import type { Declaration, Node } from "@typescript/native/ast";
+import {
+  isArrowFunction,
+  isFunctionDeclaration,
+  isFunctionExpression,
+  isObjectBindingPattern,
+  isVariableDeclaration,
+} from "@typescript/native/ast/is";
+import {
+  API,
+  type Checker,
+  type NodeHandle,
+  SignatureKind,
+  SymbolFlags,
+  type Symbol as TsSymbol,
+  TypeFormatFlags,
+} from "@typescript/native/sync";
 
 /**
  * The reference tables of the docs site, read from the package's own types.
  *
- * `typescript` here is the TypeScript 6 shim: 7.0 has no programmatic API yet (see
- * AGENTS.md). Nothing is described by hand, so a prop cannot be documented and missing,
- * or present and undocumented, without the page showing it.
+ * `@typescript/native` is TypeScript 7, the compiler that runs `typecheck` and emits the
+ * published `.d.ts`: the tables are read by the checker that decides what ships. Its API
+ * talks to the native compiler in a child process, so `extractApi` closes it when done.
+ * Nothing is described by hand, so a prop cannot be documented and missing, or present
+ * and undocumented, without the page showing it.
  */
 
 export interface ApiProp {
@@ -64,8 +82,8 @@ const FALLBACK_DESCRIPTION: Record<string, string> = {
 
 const CATEGORIES = ["Atoms", "Molecules", "Organisms"] as const;
 
-function docOf(symbol: ts.Symbol, checker: ts.TypeChecker): string {
-  return ts.displayPartsToString(symbol.getDocumentationComment(checker));
+function docOf(symbol: TsSymbol, checker: Checker): string {
+  return symbol.getDocumentationComment(checker);
 }
 
 function firstSentence(text: string): string {
@@ -74,24 +92,27 @@ function firstSentence(text: string): string {
   return end === -1 ? flat : flat.slice(0, end + 1);
 }
 
-function isForeign(declaration: ts.Declaration): boolean {
-  const file = declaration.getSourceFile().fileName;
-  return file.includes("/@types/react/") || file.includes("/typescript/lib/");
+/* Read off the handle: resolving the node would fetch React's and the DOM's own files
+   for every attribute of every part. */
+function isForeign(declaration: NodeHandle<Declaration>): boolean {
+  const file = String(declaration.path);
+  return file.includes("/@types/react/") || /\/lib\.[\w.]+\.d\.ts$/.test(file);
 }
 
-function destructuredDefaults(declaration: ts.Node): Map<string, string> {
+function destructuredDefaults(declaration: Node): Map<string, string> {
   const defaults = new Map<string, string>();
   const fn =
-    ts.isFunctionDeclaration(declaration) ||
-    ts.isArrowFunction(declaration) ||
-    ts.isFunctionExpression(declaration)
+    isFunctionDeclaration(declaration) ||
+    isArrowFunction(declaration) ||
+    isFunctionExpression(declaration)
       ? declaration
       : undefined;
   const pattern = fn?.parameters[0]?.name;
-  if (!pattern || !ts.isObjectBindingPattern(pattern)) return defaults;
+  if (!pattern || !isObjectBindingPattern(pattern)) return defaults;
   for (const element of pattern.elements) {
-    if (!element.initializer) continue;
-    const key = (element.propertyName ?? element.name).getText();
+    const name = element.propertyName ?? element.name;
+    if (!element.initializer || !name) continue;
+    const key = name.getText();
     const text = element.initializer.getText();
     // An object or a function as a default says nothing a reader can use.
     if (text.length <= 24 && !text.includes("{")) defaults.set(key, text);
@@ -113,29 +134,21 @@ function variantDefaults(source: string): Map<string, string> {
 }
 
 export function extractApi(root: string): Api {
-  const configPath = path.join(root, "tsconfig.json");
-  const config = ts.getParsedCommandLineOfConfigFile(
-    configPath,
-    {},
-    {
-      ...ts.sys,
-      onUnRecoverableConfigFileDiagnostic(diagnostic) {
-        throw new Error(
-          ts.flattenDiagnosticMessageText(diagnostic.messageText, "\n"),
-        );
-      },
-    },
-  );
-  if (!config) throw new Error(`Cannot read ${configPath}`);
+  const api = new API({ cwd: root });
+  try {
+    return readApi(api, root);
+  } finally {
+    // The compiler is a child process: left open, it keeps the build from exiting.
+    api.close();
+  }
+}
 
+function readApi(api: API, root: string): Api {
+  const config = api.parseConfigFile(path.join(root, "tsconfig.json"));
   const entry = path.join(root, "src/index.ts");
-  const program = ts.createProgram({
-    rootNames: [entry],
-    options: config.options,
-  });
-  const checker = program.getTypeChecker();
-  const entryFile = program.getSourceFile(entry);
-  const moduleSymbol = entryFile && checker.getSymbolAtLocation(entryFile);
+  const program = api.createProgram([entry], config.options);
+  const checker = program.getProject().checker;
+  const moduleSymbol = checker.getSymbolOfSourceFile(entry);
   if (!moduleSymbol) throw new Error(`${entry} exports nothing`);
 
   const componentsDir = path.join(root, "src/components");
@@ -178,17 +191,17 @@ export function extractApi(root: string): Api {
 
   for (const exported of checker.getExportsOfModule(moduleSymbol)) {
     const symbol =
-      exported.flags & ts.SymbolFlags.Alias
+      exported.flags & SymbolFlags.Alias
         ? checker.getAliasedSymbol(exported)
         : exported;
-    const declaration = symbol.valueDeclaration;
+    const declaration = symbol.valueDeclaration?.resolve();
     // Types have no value declaration; they show up as the type of a prop.
     if (!declaration) continue;
 
     const file = declaration.getSourceFile();
     const relative = path.relative(root, file.fileName).split(path.sep);
     const type = checker.getTypeOfSymbolAtLocation(symbol, declaration);
-    const signature = type.getCallSignatures()[0];
+    const signature = checker.getSignaturesOfType(type, SignatureKind.Call)[0];
     const description = docOf(symbol, checker);
 
     let owner: ApiComponent | undefined;
@@ -209,7 +222,7 @@ export function extractApi(root: string): Api {
       const value: ApiValue = {
         name: exported.name,
         signature: checker
-          .typeToString(type, declaration, ts.TypeFormatFlags.NoTruncation)
+          .typeToString(type, declaration, TypeFormatFlags.NoTruncation)
           .replace(/\s+/g, " "),
         description,
       };
@@ -220,13 +233,13 @@ export function extractApi(root: string): Api {
     const source = file.getFullText();
     /* A component declared as `const X = (…) => …` has its function one level in. */
     const body =
-      ts.isVariableDeclaration(declaration) && declaration.initializer
+      isVariableDeclaration(declaration) && declaration.initializer
         ? declaration.initializer
         : declaration;
     const defaults = destructuredDefaults(body);
     const variants = variantDefaults(source);
 
-    const parameter = signature.parameters[0];
+    const parameter = signature.getParameters()[0];
     const propsType = parameter
       ? checker.getApparentType(
           checker.getTypeOfSymbolAtLocation(parameter, declaration),
@@ -242,7 +255,7 @@ export function extractApi(root: string): Api {
         .typeToString(
           checker.getTypeOfSymbolAtLocation(prop, declaration),
           declaration,
-          ts.TypeFormatFlags.NoTruncation,
+          TypeFormatFlags.NoTruncation,
         )
         .replace(/\s+/g, " ")
         .replace(/ \| undefined$/, "");
@@ -263,8 +276,8 @@ export function extractApi(root: string): Api {
       props.push({
         name: prop.name,
         type: propType,
-        required: !(prop.flags & ts.SymbolFlags.Optional),
-        default: tagged ? ts.displayPartsToString(tagged.text) : fallback,
+        required: !(prop.flags & SymbolFlags.Optional),
+        default: tagged ? (tagged.text ?? "") : fallback,
         description:
           docOf(prop, checker) || (FALLBACK_DESCRIPTION[prop.name] ?? ""),
       });
