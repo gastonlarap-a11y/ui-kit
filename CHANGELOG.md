@@ -1,5 +1,304 @@
 # @galarap/ui
 
+## 0.11.0
+
+### Minor Changes
+
+- 0754514: `AppShellNavGroup` takes `collapsible`: its heading becomes a button that folds the
+  group, for a navigation long enough to scroll. `defaultOpen`, or `open` with
+  `onOpenChange`, say which groups start open; the rail ignores all three and shows every
+  item. A group without `collapsible` is drawn exactly as before.
+- 0754514: `Button` gains `variant="link"`: an action that reads as a link.
+
+  For the "Forgot your password?", the "Send the code again" and the "Undo" that every form ends up drawing with a `ghost` button and three overriding classes. It is still a `<button>` — what goes to another page is an `<a>`, styled with `buttonVariants()` if it should look like one.
+
+  ```tsx
+  <Button variant="link" onClick={resend}>Send the code again</Button>
+
+  <p>
+    No account yet?{" "}
+    <Button variant="link" className="h-auto px-0">Create one</Button>
+  </p>
+  ```
+
+  It is underlined at rest, the way the kit's other inline link is, because colour alone does not tell it from the words around it (SC 1.4.1). In a row it keeps the height of its `size`, so it lines up with the controls beside it and stays a 24px target; inside a sentence, `h-auto px-0` sets it flush with the words.
+
+  The accent as ink is now a measured pair: `Guides/Tokens` paints it on `--ui-surface` and on `--ui-canvas` in the six combinations, and the tightest is 4.89:1 (green, light, on canvas).
+
+- 0754514: `Calendar` and `DatePicker`, drawn by the kit itself: no date library, no new dependency.
+
+  - `Calendar` is a month of days to pick one from, or a first and a last with
+    `mode="range"`. `min`, `max` and `isDateDisabled` say which days are on offer,
+    `locale` names the month, the weekdays and each day through `Intl`, and
+    `weekStartsOn` says where a week begins — it defaults to what `Intl.Locale` says and
+    to Monday where a browser does not say. The grid follows the WAI-ARIA date grid: one
+    tab stop, arrows by day and week, Home and End for the week, Page Up and Page Down by
+    month and by year with Shift, mirrored under `dir="rtl"`.
+  - `DatePicker` is a field that opens a `Calendar` in a `Popover` and closes once a day
+    is picked. It shows the day in the locale's long form, sends it with a form under
+    `name`, and adds it to the name a visible label gives the field through
+    `aria-labelledby`.
+
+  A day is a string written `YYYY-MM-DD`, like the value of `<input type="date">`: no
+  time and no zone, so no reader's zone can move it.
+
+  `useCalendar` and `useDatePicker` are exported, with their types, for markup of your
+  own. `DatePicker` composes `Button`, `Popover` and `Calendar`: it is the kit's sixth
+  composite.
+
+- 0754514: New: `Carousel`, with no dependency behind it. The scrolling is CSS scroll snap, so a
+  swipe, a trackpad and a wheel work as they do everywhere; `CarouselPrevious`,
+  `CarouselNext`, `CarouselDots` and the arrow keys, Home and End move the same scroll.
+
+  `Carousel`, `CarouselViewport` and `CarouselSlide` follow the WAI-ARIA carousel pattern:
+  the group and each slide say what they are (`aria-roledescription`), a slide is named
+  by its position ("2 of 5", or `slideLabel`), and a move is announced. A narrower
+  `CarouselSlide` shows several at once and the stops follow. It mirrors under
+  `dir="rtl"`, animates only without `prefers-reduced-motion`, and neither plays on its
+  own nor loops.
+
+  The behaviour is `useCarousel`, exported with `CarouselInstance` and
+  `UseCarouselOptions`, to build a carousel of your own markup on the same logic.
+
+- 0754514: Charts, drawn by the kit itself in SVG and CSS: no charting library, no new dependency.
+
+  - `BarChart` compares amounts across categories; with several series, each category
+    holds a bar of each. Bars always grow from zero.
+  - `LineChart` shows a number over time, one line per series on one value axis. `area`
+    washes under the line, `fitDomain` lets the axis leave zero, and a `null` breaks the
+    line instead of dropping it to zero.
+  - `DonutChart` shows how one whole splits into up to five parts, with a list beside the
+    ring that prints each part's name, value and share.
+  - `Sparkline` is the shape of a number, small enough to sit in a `Stat` or a table cell.
+
+  Every value can be read without seeing a colour: a bar or line chart's plot is one tab
+  stop whose arrow keys, Home and End read a category at a time, the same readout follows
+  the pointer, and a table with every number sits in the page for a screen reader. They
+  are laid out in percentages, so they render on the server at any width and mirror under
+  `dir="rtl"`. A chart takes up to five series and throws on a sixth; `color` on a series
+  keeps its colour when the list is filtered. `ChartSeries` and `ChartColor` are exported.
+
+  New in `tokens.css`: `--ui-chart-1` to `--ui-chart-5`, with the utilities `bg-chart-1`,
+  `fill-chart-1`, `stroke-chart-1` and so on. The same five hues for every brand — blue,
+  orange, purple, green, magenta — in a cycle each brand starts at its own hue, with
+  steps of their own for the dark scheme. Each clears 3:1 against `--ui-surface` and
+  `--ui-canvas` in all six combinations (tightest painted pair: 3.23:1 in light, green on the purple canvas; 4.00:1 in dark), and any two of
+  the five stay apart under simulated protanopia and deuteranopia (OKLab distance of 8.9
+  or more in light, 9.4 in dark). A host that restates them should restate all five.
+
+- 0754514: Adds `Code`: a word of code inside a sentence.
+
+  ```tsx
+  <p>
+    Run <Code>npm install @galarap/ui</Code> and import <Code>tokens.css</Code>.
+  </p>
+  ```
+
+  A `<code>` tinted with `--ui-muted`, sized to the text around it, and left to right whatever the page is — inside a right-to-left sentence its quotes and slashes stay where they were typed. For one word or one line; a block of code with highlighting is the application's own.
+
+  It is set in `--ui-font-mono`, a new property whose default is the `--font-mono` of your own Tailwind (and the platform's monospace where there is none). The kit still ships no font and imposes no family: this is the one place it asks for a monospace, and it asks you which.
+
+- 0754514: Every colour is declared once, as `light-dark()`, and the kit can follow the system with no script. **Read this before updating if your page declares `color-scheme: light dark`, or supports a browser older than May 2024.**
+
+  `tokens.css` wrote each colour twice, in six brand × scheme blocks, and `class="dark"` chose between them. Each colour is now one `light-dark(light, dark)` and the browser picks the side from the element's `color-scheme`, which is all `class="dark"` sets. Every one of the 168 values resolves to the colour it resolved to before, in the three brands and both schemes — compared in Chromium, Firefox and WebKit.
+
+  What is new:
+
+  - **`class="light"`** opts a subtree into the light scheme, inside a dark page too. Before, nothing could.
+  - **The kit follows the system when the page asks for it**: `html { color-scheme: light dark; }`, and no class. It changes with the system, with no script and no flash before the first paint. `class="dark"` or `class="light"` on `<html>` outranks it — written on `html` or on `:root`, before the kit's import or after — which is how a reader's own choice is applied.
+  - A value that points at a scheme token is declared once. `--ui-control-shadow: var(--ui-shadow-sm)` on `:root` is enough; it no longer needs `:root, .dark`.
+
+  What changes for an application that is already using the kit:
+
+  - **A page that already declared both schemes now goes dark with the system.** If your stylesheet has `color-scheme: light dark` on the root, or your HTML has `<meta name="color-scheme" content="light dark">`, and you never added `class="dark"`, the kit drew light on a dark system — beside native scrollbars and form controls that were already dark. It now follows them. To keep it light, put `class="light"` on `<html>`. A page that declares neither stays light, as before.
+  - **A colour restated on `:root` alone now holds in both schemes**, where a nested `.dark` used to take the kit's dark value back. To give it two values write `--ui-accent: light-dark(…, …)`; a `.dark { --ui-accent: … }` block of your own still works as it did.
+  - **The browser floor is Chrome 123, Firefox 120 and Safari 17.5** (`light-dark()`, in every engine since May 2024). Tailwind does not lower it, so the precompiled `styles.css` carries it too. In an older browser the colours do not resolve.
+
+- 0754514: `DataTable` takes `paginationLabel`, the accessible name of its pagination landmark. Two tables on one page both announced "Pagination" and could not be told apart in a screen reader's landmark list; name each after its table.
+- 0754514: Translucency and blur are properties, off unless you ask: `--ui-overlay-backdrop`, `--ui-scrim-backdrop`, `--ui-bar-backdrop` and `--ui-bar-opacity`.
+
+  An application whose window is translucent, or whose design frosts what floats, had no way to say so short of a class on every popup. Four properties now carry it, and their defaults are what the kit always drew, so nothing changes until one is restated:
+
+  | Property                | Default     | What it is                                                                                                                                                                                                   |
+  | ----------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+  | `--ui-overlay-backdrop` | `none`      | The `backdrop-filter` of everything that floats: `Dialog`, `AlertDialog`, `Drawer`, `Popover`, `PreviewCard`, `NavigationMenu`, the menus, `Select`, `Combobox`, `Autocomplete`, `Toast`, a chart's readout. |
+  | `--ui-scrim-backdrop`   | `none`      | The `backdrop-filter` of the veil behind a `Dialog`, an `AlertDialog` and a `Drawer`.                                                                                                                        |
+  | `--ui-bar-backdrop`     | `blur(8px)` | The `backdrop-filter` of `AppShellHeader`, which was a literal.                                                                                                                                              |
+  | `--ui-bar-opacity`      | `85%`       | How opaque that header is over what scrolls under it, which was a literal too.                                                                                                                               |
+
+  Frosted popups are a filter and a surface the page shows through:
+
+  ```css
+  :root {
+    --ui-overlay-backdrop: blur(20px) saturate(1.6);
+    --ui-surface-overlay: light-dark(
+      oklch(1 0 0 / 0.72),
+      oklch(0.26 0.01 258 / 0.72)
+    );
+  }
+  ```
+
+  A header with no effect at all is `--ui-bar-backdrop: none` and `--ui-bar-opacity: 100%`.
+
+  Text on a translucent surface is only as readable as what is behind it: the contrast the kit measures is against the opaque token. Put the effect back to `none` and the surface back to opaque under `@media (prefers-reduced-transparency: reduce)` for the people who asked their system for that.
+
+  A class of your own still wins, as everywhere else: `className="backdrop-blur-sm"` on one of these parts replaces the property there. `cn` learned that the two conflict — the kit's class writes the whole `backdrop-filter`, and unmerged it would have dropped yours in silence.
+
+- 0754514: `EmptyState` can be a status screen: `EmptyStateIcon` takes a `tone`, and `EmptyStateTitle` takes `level={1}`.
+
+  ```tsx
+  <EmptyState>
+    <EmptyStateIcon tone="danger">
+      <UnpluggedGlyph />
+    </EmptyStateIcon>
+    <EmptyStateTitle level={1}>Could not reach the server</EmptyStateTitle>
+    <EmptyStateDescription>
+      Check the address and try again.
+    </EmptyStateDescription>
+    <EmptyStateActions>
+      <Button>Try again</Button>
+    </EmptyStateActions>
+  </EmptyState>
+  ```
+
+  - `tone` is `neutral` (the default, and what the disc always was), `accent`, `success`, `warning` or `danger`. It tints the disc and keeps the page's ink for the glyph, the way a soft `Badge` does. Never the only cue: the title says it in words. `emptyStateIconVariants` and `EmptyStateIconProps` are exported.
+  - `level` accepted `2`, `3` and `4`. A state that is the whole page — "could not connect", "not found", "all set" — has nothing else to carry the `h1`, so `1` is now allowed.
+
+- 0754514: `Input` can show a password: `revealable`.
+
+  ```tsx
+  <Input type="password" revealable autoComplete="current-password" />
+  ```
+
+  On a `type="password"` field it adds a button at the end that shows what was typed and hides it again. The button is a toggle with one name — `"Show password"`, or what you pass as `revealLabel` — and `aria-pressed` says which way it is; a button renamed on every press is announced with the wrong state. It sits inside the field's box like the clear button, is the next tab stop after the field, and is disabled with it. The eye is drawn by the kit: no icon dependency.
+
+  Opt-in, and ignored on any other `type`, so no existing field changes. The kit's own sign-in, sign-up and reset-password templates drew this by hand.
+
+- 0754514: Everything that decides how a component looks is now a `--ui-*` property a host can restate, with the value the kit always drew as its default — nothing moves for an application that restates nothing (408 stories compared pixel by pixel before and after).
+
+  New properties in `tokens.css`: `--ui-border-width`, `--ui-border-width-thick`, `--ui-focus-ring-width`, `--ui-font-weight-medium`, `--ui-font-weight-semibold`, `--ui-disabled-opacity`, `--ui-hover-opacity`, `--ui-press-offset`, `--ui-control-padding-{sm,md,lg}`, `--ui-button-padding-{sm,md,lg}`, `--ui-control-gap`, `--ui-icon-size`, `--ui-indicator-size`, `--ui-switch-width`, `--ui-switch-height`, `--ui-surface-padding`, `--ui-surface-gap`, `--ui-popover-padding`, `--ui-popup-padding`, `--ui-item-padding-{x,y}`, `--ui-cell-padding-{x,y}` and `--ui-badge-padding-{x,y}`. `--ui-control-shadow` is read by Button, Input, Select, NumberField, OTPField and the typeahead inputs and is deliberately left undeclared: unset, a control sits on `--ui-shadow-sm` as before.
+
+  The classes changed with them — `border` is `border-(length:--ui-border-width)`, `font-medium` is `font-(--ui-font-weight-medium)`, `px-3` on an input is `px-(--ui-control-padding-md)` and so on. A `className` you pass still wins (`tailwind-merge` resolves each new form against its plain utility), but a test or a selector that matched one of the old class names on a kit element needs the new one.
+
+  `Switch`'s thumb is sized from the track instead of a fixed 18px, so a restated height or border keeps it round and its travel exact.
+
+- 0754514: The default look is tighter and flatter, and `Badge` gains `appearance="soft"`.
+
+  Nine values changed in `tokens.css`, and no colour: corners are 6/8/12px instead of
+  8/10/14, a control sits on no shadow and no longer travels when pressed, `md` and `lg`
+  buttons and cards carry a little less padding, and a table's cells carry more. Every
+  control height is what it was.
+
+  `--ui-control-shadow` is now declared (`0 0 #0000`) instead of falling back in the
+  class, so a host restates it like any other property.
+
+  To keep the look of 0.10 and before, paste this once after the kit's import:
+
+  ```css
+  :root {
+    --ui-radius-sm: 8px;
+    --ui-radius-md: 10px;
+    --ui-radius-lg: 14px;
+    --ui-press-offset: 1px;
+    --ui-button-padding-md: 16px;
+    --ui-button-padding-lg: 24px;
+    --ui-surface-padding: 24px;
+    --ui-cell-padding-x: 12px;
+    --ui-cell-padding-y: 8px;
+    --ui-control-shadow: var(--ui-shadow-sm);
+  }
+  ```
+
+  `<Badge appearance="soft">` tints the badge with its tone and keeps the page's ink,
+  the way `Alert` does. `solid` stays the default, so no existing badge changes.
+
+- 0754514: `PopoverContent` can be placed: `side`, `align`, `sideOffset` and `positionerProps`, the same four `TooltipContent` already takes. Until now a popover always opened centred under its trigger, and one opened from the end of a header could only rely on collision avoidance to stay on screen.
+- 0754514: Adds `RadioCard`: a `Radio` drawn as a card.
+
+  ```tsx
+  <RadioGroup
+    name="theme"
+    defaultValue="system"
+    className="grid gap-3 sm:grid-cols-3"
+  >
+    <RadioCard value="light">Light</RadioCard>
+    <RadioCard value="dark">Dark</RadioCard>
+    <RadioCard value="system">
+      <span>System</span>
+      <span className="text-fg-muted">Follows your device.</span>
+    </RadioCard>
+  </RadioGroup>
+  ```
+
+  For a choice between a few options that each deserve a sentence: a plan, a theme, where the data lives. The card is a `<label>` around its radio, so the whole card is the target and what it holds names the radio; the selected card wears the accent on its border, and a disabled one fades with its radio. It goes in a `RadioGroup` like any `Radio` and takes the same props; the group's `className` lays the cards out.
+
+  The kit's own Settings template drew this by hand. It lives in `radio.tsx`, next to `Radio`, and adds no dependency between components.
+
+- 0754514: Three new components, for the pages that show one record or one account. None wraps Base UI or holds state, so all three render on the server.
+
+  - `Stat` — a number that matters with what it measures and how it moved: `StatLabel`, `StatValue`, `StatChange` and `StatDescription`. `StatChange` takes `trend` for the arrow and `tone` for the colour, because up is not always good.
+  - `DescriptionList` — the facts about a record as a real `<dl>`: `DescriptionListItem`, `DescriptionListTerm` and `DescriptionListDetails`, side by side from `sm` up or always stacked with `orientation="vertical"`.
+  - `Timeline` — what happened to a record, in order, as an `<ol>`: `TimelineItem` draws its marker (a dot, or a glyph in a `tone`) and the line to the next item; `TimelineTitle`, `TimelineDescription` and `TimelineTime` go inside.
+
+  `success` as text on `surface` and `canvas` joins the pairs `Guides/Tokens` measures: 4.5:1 or more in all six combinations.
+
+- 0754514: Two new components, with no dependency behind them.
+
+  `Stepper` shows where someone is in a process with a known number of steps. It is an
+  ordered list — `Stepper`, `StepperItem`, `StepperTitle`, `StepperDescription` — whose steps
+  number themselves, where `status` is `complete`, `current` or `upcoming`, the step in
+  progress carries `aria-current="step"` and a completed one says so in words.
+  `orientation="vertical"` stacks it.
+
+  `FileUpload` is a drop zone over a native file input, with the list of what was chosen
+  and a button to remove each file. `accept`, `maxSize` and `multiple` say what is taken —
+  a drop is not filtered by the browser, so the component refuses it — and `onReject`
+  reports what was refused and why. The input holds exactly the files listed, dropped ones
+  included, so a plain form post sends them under `name`.
+
+- 0754514: `TabsList` gains `variant="segmented"`: a segmented control.
+
+  ```tsx
+  <Tabs defaultValue="list">
+    <TabsList variant="segmented" aria-label="View">
+      <TabsTab value="list">List</TabsTab>
+      <TabsTab value="board">Board</TabsTab>
+    </TabsList>
+    <TabsPanel value="list">…</TabsPanel>
+    <TabsPanel value="board">…</TabsPanel>
+  </Tabs>
+  ```
+
+  For two or three short views of the same thing, where the underlined row reads as the sections of a page. The list is a box exactly as tall as an `md` control, so it sits in a row with a button or a field, and the selected tab is filled with the accent — the fill a pressed `Toggle` wears. A raised neutral pill, the usual drawing, sits at about 1.1:1 against its box and would not meet SC 1.4.11.
+
+  The tabs take no prop: they ask the list (`data-variant` on `tabs-list`). `underline` stays the default, so no existing list changes. `TabsListProps` is exported.
+
+### Patch Changes
+
+- 0754514: A folded `AppShellNavGroup` keeps its items in the document as `hidden="until-found"`,
+  so the browser's find-in-page reads them and opens the group on a match (`onOpenChange`
+  is called, as for a press). Where the browser does not support it the items are simply
+  hidden, as before.
+
+  A query that looked for a folded item to be absent from the document now finds it:
+  ask whether it is visible instead.
+
+- 0754514: **Variant props are described where an editor shows them.** `variant`, `size`, `tone` and `appearance` came from a mapped `VariantProps<…>` type, which carries no documentation, so hovering `<Button size>` said nothing. Each is now restated on its component's props with a JSDoc comment: `Alert`, `Badge`, `Button`, `DialogContent`, `Input`, `SelectTrigger`, `Spinner`, `StatChange`, `Textarea`, `TimelineItem` and `Toggle`. The types are the same.
+
+  `Table`'s description moved from its props to the component, where it belongs: the docs site was showing a sub-part's sentence as the summary of the page.
+
+- 0754514: A state the kit styles is now a state the element really carries.
+
+  - **Accordion:** the chevron turns when its panel opens. It styled `data-panel-open` on the icon, while Base UI sets that attribute on the trigger around it, so it never moved.
+  - **Combobox:** the chip the arrow keys land on is highlighted. It styled a `data-highlighted` Base UI never sets on a chip; it now styles the focus the chip actually receives.
+  - **Select:** the chevron turns while the list is open.
+  - **Invalid fields show it on the control itself.** `NumberField`, `Checkbox`, `Radio` and `Switch` draw their boundary in `--ui-danger` inside an invalid `Field`, as `Input` and `Select` already did. `Input` also reacts to `aria-invalid` on its own, outside a `Field`.
+  - **Textarea inside a `Field` is wired like an `Input`.** It is rendered through Base UI's field control, so the field names it, describes it and sets `aria-invalid`. A native `<textarea>` got none of the three, whatever the docs said. It carries `"use client"` now; its props and its `ref` are unchanged.
+
+  `Guides/States` guards all of it: it reads the sources against Base UI's own list of data attributes per part, and opens and invalidates real controls to read what the browser draws.
+
+- 0754514: The `tailwindcss` peer is `^4.3.0` instead of `^4.0.0`, which is what the components have needed for a while: `scrollbar-thin` and `scrollbar-thumb-*` arrived in 4.3.0, `inset-e-*` in 4.2.0 and `wrap-break-word` in 4.1.0. On an older 4.x those classes emitted nothing and said nothing — a dialog's scrollbar went back to the system's and a dismiss button lost its place. Nothing changes for an application on 4.3 or newer, nor for one that imports the precompiled `styles.css`.
+
 ## 0.10.0
 
 ### Minor Changes
