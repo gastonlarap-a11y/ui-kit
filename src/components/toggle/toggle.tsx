@@ -6,12 +6,12 @@ import { tv, type VariantProps } from "tailwind-variants";
 
 export const toggleVariants = tv({
   base: [
-    "inline-flex shrink-0 items-center justify-center rounded-(--ui-radius-md) font-medium text-fg",
+    "inline-flex shrink-0 items-center justify-center rounded-(--ui-radius-md) font-(--ui-font-weight-medium) text-fg",
     "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none",
     "hover:bg-muted",
-    "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
+    "focus-visible:outline-(length:--ui-focus-ring-width) focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
     "data-pressed:bg-accent data-pressed:text-accent-fg",
-    "data-disabled:pointer-events-none data-disabled:opacity-50",
+    "data-disabled:pointer-events-none data-disabled:opacity-(--ui-disabled-opacity)",
   ],
   variants: {
     /** Square, and the same 32/36/44px as every other control at that size. */
@@ -29,7 +29,13 @@ export const toggleVariants = tv({
 export interface ToggleProps
   extends
     ComponentProps<typeof BaseToggle>,
-    VariantProps<typeof toggleVariants> {}
+    VariantProps<typeof toggleVariants> {
+  /**
+   * A square of the control height, one `--ui-control-height-*` property per step: the
+   * same steps as `Button`, so a toggle sits in a toolbar row without a height override.
+   */
+  size?: VariantProps<typeof toggleVariants>["size"];
+}
 
 /**
  * A button that stays pressed. Base UI exposes the state as `aria-pressed`, which is what

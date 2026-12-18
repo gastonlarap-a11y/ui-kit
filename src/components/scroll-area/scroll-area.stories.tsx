@@ -50,14 +50,13 @@ export const BothDirections: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * The component draws the bar; the platform still does the scrolling. If the viewport
  * ever stopped being a real scroll container, keyboard and wheel scrolling would break
  * silently.
  */
 export const ViewportIsARealScrollContainer: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const viewport = canvasElement.querySelector(
@@ -78,17 +77,6 @@ const BRANDS = ["blue", "green", "purple"] as const;
  * combinations rather than the `blue`/`light` default alone.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          'import { ScrollArea } from "@galarap/ui";',
-          "",
-          '<ScrollArea className="h-64">…</ScrollArea>',
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <div className="flex flex-col gap-3">
       {(["light", "dark"] as const).map((scheme) => (

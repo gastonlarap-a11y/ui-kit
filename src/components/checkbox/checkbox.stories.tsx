@@ -57,7 +57,6 @@ export const Disabled: Story = {
 };
 
 export const TogglesOnClickAndSpace: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const checkbox = within(canvasElement).getByRole("checkbox", {
@@ -75,7 +74,7 @@ export const TogglesOnClickAndSpace: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * The visible box is 20px, sized for the 14px text beside it. WCAG 2.2 SC 2.5.8 asks for
  * a 24px pointer target, so a pseudo-element extends the hit area without moving anything.
@@ -85,7 +84,6 @@ export const TogglesOnClickAndSpace: Story = {
  * two pixels outside the visible box and check the control is what is under it.
  */
 export const PointerTargetReachesTwentyFourPixels: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const checkbox = within(canvasElement).getByRole("checkbox", {
@@ -120,19 +118,6 @@ export const PointerTargetReachesTwentyFourPixels: Story = {
  * that changes with the brand.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          '    <Checkbox name="terms" />',
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <ThemeMatrixGrid>
       {(brand, scheme) => (

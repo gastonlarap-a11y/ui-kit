@@ -5,6 +5,7 @@ import {
   classNameArgType,
   variantArgType,
 } from "../../../.storybook/arg-types.js";
+import { Field, FieldDescription, FieldLabel } from "../field/field.js";
 import { Textarea } from "./textarea.js";
 
 const meta = {
@@ -57,9 +58,8 @@ export const Autosize: Story = {
   ),
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const AutosizeGrowsWithContent: Story = {
-  tags: ["!autodocs"],
   args: { autosize: true },
   render: Autosize.render,
   play: async ({ canvasElement }) => {
@@ -85,17 +85,6 @@ const BRANDS = ["blue", "green", "purple"] as const;
  * combinations rather than the `blue`/`light` default alone.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          'import { Textarea } from "@galarap/ui";',
-          "",
-          '<Textarea autosize placeholder="Grows as you type" />',
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <div className="flex flex-col gap-3">
       {(["light", "dark"] as const).map((scheme) => (
@@ -136,8 +125,40 @@ export const ThemeMatrix: Story = {
   },
 };
 
+/**
+ * Behaviour check, not a usage example.
+ *
+ * A `Field` names the textarea, describes it and marks it invalid, as it does an `Input`.
+ * A native `<textarea>` dropped into a `Field` got none of the three.
+ */
+export const AFieldNamesDescribesAndInvalidatesIt: Story = {
+  render: (args) => (
+    <Field className="max-w-sm" name="summary" invalid>
+      <FieldLabel>Release summary</FieldLabel>
+      <Textarea
+        {...args}
+        ref={(node) => {
+          if (node) node.dataset.refReached = node.tagName;
+        }}
+      />
+      <FieldDescription>Shown on the changelog page.</FieldDescription>
+    </Field>
+  ),
+  play: async ({ canvasElement }) => {
+    const textarea = within(canvasElement).getByLabelText("Release summary");
+    await expect(textarea.tagName).toBe("TEXTAREA");
+    await expect(textarea).toHaveAccessibleDescription(
+      "Shown on the changelog page.",
+    );
+    await expect(textarea).toHaveAttribute("aria-invalid", "true");
+    // The consumer's ref still reaches the element itself.
+    await expect(textarea.dataset.refReached).toBe("TEXTAREA");
+    await userEvent.type(textarea, "First line{Enter}second");
+    await expect(textarea).toHaveValue("First line\nsecond");
+  },
+};
+
 export const AcceptsMultilineText: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const textarea = within(canvasElement).getByLabelText("Release summary");

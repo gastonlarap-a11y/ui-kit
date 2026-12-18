@@ -11,13 +11,18 @@ import {
 } from "react";
 
 import { cn } from "../../lib/cn.js";
-import { SidebarIcon } from "../../lib/icons.js";
+import { ChevronDownIcon, SidebarIcon } from "../../lib/icons.js";
 import {
   useAppShell,
   type AppShellInstance,
   type UseAppShellOptions,
 } from "../../lib/use-app-shell.js";
 import { Button } from "../button/button.js";
+import {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+} from "../collapsible/collapsible.js";
 import { Drawer, DrawerContent, DrawerTitle } from "../drawer/drawer.js";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../tooltip/tooltip.js";
 
@@ -137,7 +142,7 @@ export function AppShellSidebar({
           data-collapsed={shell.collapsed || undefined}
           aria-label={label}
           className={cn(
-            "group/sidebar sticky top-0 hidden h-dvh w-(--ui-sidebar-width) shrink-0 flex-col gap-2 overflow-x-hidden border-e border-border bg-surface p-2 md:flex",
+            "group/sidebar sticky top-0 hidden h-dvh w-(--ui-sidebar-width) shrink-0 flex-col gap-2 overflow-x-hidden border-e-(length:--ui-border-width) border-border bg-surface p-2 md:flex",
             "transition-[width] duration-(--ui-duration-base) ease-(--ui-ease-out) data-collapsed:w-(--ui-sidebar-width-collapsed)",
             className,
           )}
@@ -229,17 +234,86 @@ export function AppShellNav({
 export interface AppShellNavGroupProps extends HTMLAttributes<HTMLDivElement> {
   /** The group's heading. On the rail it stays for screen readers only. */
   label: string;
+  /**
+   * Makes the heading a button that folds the group away. For a navigation long enough
+   * to scroll: a reader keeps open the two sections they work in. Folded, the items stay
+   * in the document, so the browser's find-in-page still reads them and opens the group
+   * on a match. The rail ignores it, because a rail has no headings to press.
+   */
+  collapsible?: boolean;
+  /** Whether a collapsible group starts open. Defaults to `true`. */
+  defaultOpen?: boolean;
+  /** The controlled state of a collapsible group. */
+  open?: boolean;
+  /**
+   * Called when the heading of a collapsible group is pressed, and when the browser's
+   * find-in-page opens a folded group.
+   */
+  onOpenChange?: (open: boolean) => void;
   ref?: Ref<HTMLDivElement>;
 }
 
-/** A labelled list of items. */
+/**
+ * A labelled list of items.
+ *
+ * With `collapsible` its heading folds it. Keep the group that holds the current page
+ * open — control `open` from your router — or the reader loses where they are.
+ *
+ * @example
+ * <AppShellNavGroup label="Workspace" collapsible defaultOpen={false}>
+ *   <AppShellNavItem href="/members">Members</AppShellNavItem>
+ * </AppShellNavGroup>
+ */
 export function AppShellNavGroup({
   label,
+  collapsible = false,
+  defaultOpen = true,
+  open,
+  onOpenChange,
   className,
   children,
   ...props
 }: AppShellNavGroupProps) {
   const labelId = useId();
+  const rail = useContext(RailContext);
+
+  if (collapsible && !rail) {
+    return (
+      <Collapsible
+        data-slot="app-shell-nav-group"
+        open={open}
+        defaultOpen={defaultOpen}
+        onOpenChange={onOpenChange}
+        className={cn("gap-1", className)}
+        {...props}
+      >
+        <CollapsibleTrigger
+          id={labelId}
+          data-slot="app-shell-nav-group-label"
+          className="group/nav-group-label h-(--ui-control-height-sm) w-full justify-between px-2.5 hover:bg-muted hover:text-fg focus-visible:-outline-offset-(--ui-focus-ring-width)"
+        >
+          <span className="truncate">{label}</span>
+          <ChevronDownIcon
+            aria-hidden
+            className="size-(--ui-icon-size) shrink-0 text-fg-muted transition-transform duration-(--ui-duration-fast) ease-(--ui-ease-out) group-data-panel-open/nav-group-label:rotate-180"
+          />
+        </CollapsibleTrigger>
+        {/* Folded, the links stay in the document for the browser's find-in-page, which
+            opens the group on a match. Where `hidden="until-found"` is not supported
+            they are simply hidden. */}
+        <CollapsiblePanel hiddenUntilFound>
+          {/* The rule down the side says these belong to the heading above them. */}
+          <ul
+            aria-labelledby={labelId}
+            className="ms-4 flex flex-col gap-0.5 border-s-(length:--ui-border-width) border-border ps-1.5"
+          >
+            {children}
+          </ul>
+        </CollapsiblePanel>
+      </Collapsible>
+    );
+  }
+
   return (
     <div
       data-slot="app-shell-nav-group"
@@ -249,7 +323,7 @@ export function AppShellNavGroup({
       <p
         id={labelId}
         data-slot="app-shell-nav-group-label"
-        className="truncate px-2.5 text-(length:--ui-text-xs)/(--ui-text-xs--line-height) font-medium text-fg-muted group-data-collapsed/sidebar:sr-only"
+        className="truncate px-2.5 text-(length:--ui-text-xs)/(--ui-text-xs--line-height) font-(--ui-font-weight-medium) text-fg-muted group-data-collapsed/sidebar:sr-only"
       >
         {label}
       </p>
@@ -295,8 +369,8 @@ export function AppShellNavItem({
       className: cn(
         "flex h-(--ui-control-height-md) items-center gap-2.5 rounded-(--ui-radius-md) px-2.5 text-(length:--ui-text-sm)/(--ui-text-sm--line-height) text-fg-muted",
         "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) hover:bg-muted hover:text-fg",
-        "outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid",
-        "data-active:bg-muted data-active:font-medium data-active:text-fg",
+        "outline-none focus-visible:outline-(length:--ui-focus-ring-width) focus-visible:-outline-offset-(--ui-focus-ring-width) focus-visible:outline-ring focus-visible:outline-solid",
+        "data-active:bg-muted data-active:font-(--ui-font-weight-medium) data-active:text-fg",
         className,
       ),
       children: (
@@ -357,7 +431,7 @@ export function AppShellSidebarTrigger({
       className={className}
       onClick={shell.toggle}
     >
-      <SidebarIcon className="size-4 rtl:-scale-x-100" />
+      <SidebarIcon className="size-(--ui-icon-size) rtl:-scale-x-100" />
     </Button>
   );
 }
@@ -388,7 +462,7 @@ export function AppShellHeader({
     <header
       data-slot="app-shell-header"
       className={cn(
-        "sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-canvas/85 px-4 backdrop-blur",
+        "sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 border-b-(length:--ui-border-width) border-border bg-canvas/(--ui-bar-opacity) px-4 backdrop-filter-(--ui-bar-backdrop)",
         className,
       )}
       {...props}

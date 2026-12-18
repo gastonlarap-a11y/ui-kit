@@ -74,13 +74,12 @@ export const Default: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * Clicking a trigger opens its panel and marks it expanded; the current page is
  * announced as such; Escape closes the panel and leaves focus on the trigger.
  */
 export const OpensAPanelAndMarksTheCurrentPage: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -105,24 +104,14 @@ export const OpensAPanelAndMarksTheCurrentPage: Story = {
       expect(trigger).toHaveAttribute("aria-expanded", "false"),
     );
     await expect(trigger).toHaveFocus();
+    // The panel animates out before it leaves. The audit that follows is of the bar at
+    // rest, not of a popup halfway closed, whose focus guards are still in the document.
+    await waitFor(() => expect(analytics).not.toBeInTheDocument());
   },
 };
 
 /** The bar only; the panel is portalled and follows the document theme. */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          "    <NavigationMenu>…</NavigationMenu>",
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <ThemeMatrixGrid>
       {(brand, scheme) => (

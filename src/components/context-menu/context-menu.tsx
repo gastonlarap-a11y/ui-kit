@@ -124,7 +124,7 @@ export function ContextMenuCheckboxItem({
     >
       {children}
       <BaseContextMenu.CheckboxItemIndicator className="text-accent">
-        <CheckIcon className="size-4" />
+        <CheckIcon className="size-(--ui-icon-size)" />
       </BaseContextMenu.CheckboxItemIndicator>
     </BaseContextMenu.CheckboxItem>
   );

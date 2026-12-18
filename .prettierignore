@@ -1,4 +1,7 @@
 dist
 storybook-static
+site-dist
 coverage
 package-lock.json
+# Fragments shown in the guides as written.
+site/snippets

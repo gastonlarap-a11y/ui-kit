@@ -60,7 +60,6 @@ export const Single: Story = {
 };
 
 export const TogglesAndExposesExpandedState: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -83,19 +82,6 @@ export const TogglesAndExposesExpandedState: Story = {
  * gets close to the 4.5:1 floor. The item borders carry the brand tint.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          "    <Accordion>…</Accordion>",
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <ThemeMatrixGrid>
       {/*

@@ -58,9 +58,8 @@ export const Default: Story = {
   ),
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const SuggestionsNarrowAsYouType: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole("combobox");
@@ -75,13 +74,12 @@ export const SuggestionsNarrowAsYouType: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * This is the whole difference from `Combobox`: what the user typed is a valid answer
  * even though no suggestion matched it.
  */
 export const FreeTextSurvivesClosingThePopup: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole("combobox");
@@ -107,9 +105,8 @@ export const FreeTextSurvivesClosingThePopup: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const PickingASuggestionFillsTheInput: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole("combobox");
@@ -132,22 +129,6 @@ const BRANDS = ["blue", "green", "purple"] as const;
  * combinations rather than the `blue`/`light` default alone.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          'import { Autocomplete, AutocompleteInput, AutocompleteContent, AutocompleteItem } from "@galarap/ui";',
-          "",
-          "<Autocomplete items={tags}>",
-          '  <AutocompleteInput placeholder="e.g. feature" />',
-          "  <AutocompleteContent>",
-          "    {(tag) => <AutocompleteItem value={tag}>{tag.value}</AutocompleteItem>}",
-          "  </AutocompleteContent>",
-          "</Autocomplete>",
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <div className="flex flex-col gap-3">
       {(["light", "dark"] as const).map((scheme) => (

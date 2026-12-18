@@ -48,7 +48,6 @@ export const NoDelay: Story = {
 };
 
 export const OpensOnKeyboardFocus: Story = {
-  tags: ["!autodocs"],
   render: (args) => (
     <TooltipProvider delay={0}>
       <Tooltip {...args}>
@@ -80,7 +79,6 @@ export const OpensOnKeyboardFocus: Story = {
  * `positionerProps`. Here the trigger lives in a full-window layer at `z-[60]`.
  */
 export const AboveAHigherLayer: Story = {
-  tags: ["!autodocs"],
   render: (args) => (
     <div className="fixed inset-0 z-[60] grid place-items-center bg-surface">
       <TooltipProvider delay={0}>
@@ -122,19 +120,6 @@ export const AboveAHigherLayer: Story = {
  * `confirm.stories.tsx`; what this story covers is the half that *is* scopeable.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          "    <Tooltip>…</Tooltip>",
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <ThemeMatrixGrid>
       {(brand, scheme) => (

@@ -83,13 +83,12 @@ export const Compact: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * `compact` with the edges on fits a 256px card — the full layout needs about 400px for
  * the same eleven controls — and the status follows the arrows.
  */
 export const CompactFitsANarrowContainer: Story = {
-  tags: ["!autodocs"],
   args: Compact.args,
   render: Compact.render,
   play: async ({ canvasElement }) => {
@@ -116,9 +115,8 @@ export const CompactFitsANarrowContainer: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const NextAdvances: Story = {
-  tags: ["!autodocs"],
   render: (args) => <Interactive {...args} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -140,13 +138,12 @@ export const NextAdvances: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * The edge controls stay focusable while inert, which is the reason they carry
  * `aria-disabled` instead of `disabled`.
  */
 export const EdgesAreInertNotRemoved: Story = {
-  tags: ["!autodocs"],
   render: (args) => <Interactive {...args} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -167,9 +164,8 @@ export const EdgesAreInertNotRemoved: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const WidthStaysConstant: Story = {
-  tags: ["!autodocs"],
   args: { pageCount: 42 },
   render: (args) => <Interactive {...args} />,
   play: async ({ canvasElement }) => {
@@ -193,17 +189,6 @@ const BRANDS = ["blue", "green", "purple"] as const;
  * combinations rather than the `blue`/`light` default alone.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          'import { Pagination } from "@galarap/ui";',
-          "",
-          "<Pagination page={page} pageCount={10} onPageChange={setPage} />",
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <div className="flex flex-col gap-3">
       {(["light", "dark"] as const).map((scheme) => (

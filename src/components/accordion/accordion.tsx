@@ -40,7 +40,10 @@ export function AccordionItem({
   return (
     <BaseAccordion.Item
       data-slot="accordion-item"
-      className={cn("border-b border-border", className)}
+      className={cn(
+        "border-b-(length:--ui-border-width) border-border",
+        className,
+      )}
       {...props}
     />
   );
@@ -56,15 +59,18 @@ export function AccordionTrigger({
       <BaseAccordion.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "flex flex-1 cursor-default items-center justify-between gap-4 py-4 text-start text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-medium text-fg",
+          "group/accordion-trigger flex flex-1 cursor-default items-center justify-between gap-4 py-4 text-start text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-(--ui-font-weight-medium) text-fg",
           "outline-none hover:underline",
-          "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
+          "focus-visible:outline-(length:--ui-focus-ring-width) focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
           className,
         )}
         {...props}
       >
         {children}
-        <ChevronDownIcon className="size-4 shrink-0 text-fg-muted transition-transform duration-(--ui-duration-base) ease-(--ui-ease-out) data-panel-open:rotate-180" />
+        {/* Base UI marks the open panel on the trigger, not on anything inside it, so the
+            chevron asks its group. Written on the icon itself, `data-panel-open:` never
+            matched and the chevron never turned. */}
+        <ChevronDownIcon className="size-(--ui-icon-size) shrink-0 text-fg-muted transition-transform duration-(--ui-duration-base) ease-(--ui-ease-out) group-data-panel-open/accordion-trigger:rotate-180" />
       </BaseAccordion.Trigger>
     </BaseAccordion.Header>
   );

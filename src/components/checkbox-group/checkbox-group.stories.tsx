@@ -75,9 +75,8 @@ export const SelectAll: Story = {
   render: () => <WithParent />,
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const ParentGoesIndeterminate: Story = {
-  tags: ["!autodocs"],
   render: () => <WithParent />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -106,19 +105,6 @@ const BRANDS = ["blue", "green", "purple"] as const;
  * combinations rather than the `blue`/`light` default alone.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          'import { CheckboxGroup, Checkbox } from "@galarap/ui";',
-          "",
-          '<CheckboxGroup defaultValue={["read"]}>',
-          '  <label><Checkbox value="read" /> Read</label>',
-          "</CheckboxGroup>",
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <div className="flex flex-col gap-3">
       {(["light", "dark"] as const).map((scheme) => (

@@ -44,13 +44,12 @@ export const NearlyFull: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * The role is the reason to pick `Meter` over `Progress`: a screen reader announces a
  * measurement, not a task that is going to finish.
  */
 export const ExposesTheMeterRole: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const meter = within(canvasElement).getByRole("meter", {
@@ -70,17 +69,6 @@ const BRANDS = ["blue", "green", "purple"] as const;
  * combinations rather than the `blue`/`light` default alone.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          'import { Meter } from "@galarap/ui";',
-          "",
-          '<Meter label="Storage used" showValue value={24} />',
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <div className="flex flex-col gap-3">
       {(["light", "dark"] as const).map((scheme) => (

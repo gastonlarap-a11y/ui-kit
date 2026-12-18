@@ -37,24 +37,55 @@ export function PopoverClose(props: ComponentProps<typeof BasePopover.Close>) {
   return <BasePopover.Close data-slot="popover-close" {...props} />;
 }
 
-export type PopoverContentProps = ComponentProps<typeof BasePopover.Popup>;
+type PositionerProps = ComponentProps<typeof BasePopover.Positioner>;
 
+export interface PopoverContentProps extends ComponentProps<
+  typeof BasePopover.Popup
+> {
+  /** Which side of the trigger the panel opens on. Defaults to `"bottom"`. */
+  side?: PositionerProps["side"];
+  /**
+   * Alignment against the trigger on that side. Defaults to `"center"`; `"end"` suits a
+   * trigger at the end of a header, where a centred panel would not fit.
+   */
+  align?: PositionerProps["align"];
+  /** Gap between the trigger and the panel, in pixels. Defaults to `6`. */
+  sideOffset?: PositionerProps["sideOffset"];
+  /**
+   * Any other prop of the positioner — `collisionPadding`, `alignOffset`, a different
+   * `anchor`. `className` is merged with the kit's `z-50`, so a product whose own layers
+   * sit higher can lift the panel above them.
+   */
+  positionerProps?: Omit<
+    PositionerProps,
+    "className" | "children" | "side" | "align" | "sideOffset"
+  > & { className?: string };
+}
+
+/** Bundles the portal and positioner so consumers only write the panel's content. */
 export function PopoverContent({
   className,
   children,
+  side,
+  align,
+  sideOffset = 6,
+  positionerProps: { className: positionerClassName, ...positionerProps } = {},
   ...props
 }: PopoverContentProps) {
   return (
     <BasePopover.Portal>
       <BasePopover.Positioner
         data-slot="popover-positioner"
-        sideOffset={6}
-        className="z-50"
+        side={side}
+        align={align}
+        sideOffset={sideOffset}
+        {...positionerProps}
+        className={cn("z-50", positionerClassName)}
       >
         <BasePopover.Popup
           data-slot="popover-content"
           className={cn(
-            "flex w-72 flex-col gap-2 rounded-(--ui-radius-lg) border border-border bg-surface-overlay p-4 text-fg shadow-(--ui-shadow-lg)",
+            "flex w-72 flex-col gap-2 rounded-(--ui-radius-lg) border-(length:--ui-border-width) border-border bg-surface-overlay p-(--ui-popover-padding) text-fg shadow-(--ui-shadow-lg) backdrop-filter-(--ui-overlay-backdrop)",
             "transition-[opacity,transform] duration-(--ui-duration-fast) ease-(--ui-ease-out)",
             "data-ending-style:scale-95 data-ending-style:opacity-0",
             "data-starting-style:scale-95 data-starting-style:opacity-0",
@@ -77,7 +108,7 @@ export function PopoverTitle({
     <BasePopover.Title
       data-slot="popover-title"
       className={cn(
-        "text-(length:--ui-text-sm) leading-none font-semibold",
+        "text-(length:--ui-text-sm) leading-none font-(--ui-font-weight-semibold)",
         className,
       )}
       {...props}

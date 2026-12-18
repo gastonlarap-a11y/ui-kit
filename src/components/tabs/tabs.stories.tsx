@@ -8,6 +8,7 @@ import {
   readPerBrand,
   ThemeMatrixGrid,
 } from "../../../.storybook/theme-matrix.js";
+import { Button } from "../button/button.js";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "./tabs.js";
 
 const meta = {
@@ -54,7 +55,6 @@ export const WithDisabledTab: Story = {
 };
 
 export const ArrowKeysSwitchPanels: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -85,7 +85,7 @@ export const ArrowKeysSwitchPanels: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * Selection has to be visible, not just announced. This shipped broken: the tab was
  * styled on `data-selected`, which Base UI does not set on `Tabs.Tab` (it sets
@@ -94,7 +94,6 @@ export const ArrowKeysSwitchPanels: Story = {
  * WCAG 1.4.1 — colour or not, the state cannot be conveyed by assistive tech alone.
  */
 export const SelectedTabIsVisiblyDistinct: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -115,28 +114,94 @@ export const SelectedTabIsVisiblyDistinct: Story = {
   },
 };
 
+/** A segmented control: two or three short views, in a box as tall as a control. */
+export const Segmented: Story = {
+  render: (args) => (
+    <Tabs {...args} defaultValue="list" className="max-w-md">
+      <div className="flex items-center gap-2">
+        <TabsList variant="segmented" aria-label="View">
+          <TabsTab value="list">List</TabsTab>
+          <TabsTab value="board">Board</TabsTab>
+          <TabsTab value="calendar">Calendar</TabsTab>
+        </TabsList>
+        <Button variant="outline">Filter</Button>
+      </div>
+      <TabsPanel value="list">Every task, one per row.</TabsPanel>
+      <TabsPanel value="board">The same tasks, by status.</TabsPanel>
+      <TabsPanel value="calendar">The same tasks, by due date.</TabsPanel>
+    </Tabs>
+  ),
+};
+
+/**
+ * Behaviour check, not a usage example.
+ *
+ * In a segmented list the selection is a fill that moves with it, the underline is
+ * gone, and the box is exactly as tall as the control beside it.
+ */
+export const SegmentedSelectionIsAFill: Story = {
+  render: Segmented.render,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const list = canvas.getByRole("tablist", { name: "View" });
+    const tab = (name: string) => canvas.getByRole("tab", { name });
+    const fill = (name: string) => getComputedStyle(tab(name)).backgroundColor;
+    const none = "rgba(0, 0, 0, 0)";
+
+    await expect(list).toHaveAttribute("data-variant", "segmented");
+    await expect(list.offsetHeight).toBe(
+      canvas.getByRole("button", { name: "Filter" }).offsetHeight,
+    );
+    // A pointer still gets a target of 24px or more inside the box.
+    await expect(tab("List").offsetHeight).toBeGreaterThanOrEqual(24);
+
+    await expect(fill("List")).not.toBe(none);
+    await expect(fill("Board")).toBe(none);
+    await expect(getComputedStyle(tab("List")).borderBottomWidth).toBe("0px");
+    await expect(getComputedStyle(tab("List")).color).not.toBe(
+      getComputedStyle(tab("Board")).color,
+    );
+
+    await userEvent.click(tab("Board"));
+    await waitFor(() => expect(fill("Board")).not.toBe(none));
+    await waitFor(() => expect(fill("List")).toBe(none));
+    await expect(canvas.getByRole("tabpanel")).toHaveTextContent("by status");
+
+    // The keyboard is the same as in any tab list.
+    await userEvent.keyboard("{ArrowRight}{Enter}");
+    await expect(tab("Calendar")).toHaveAttribute("aria-selected", "true");
+  },
+};
+
+/**
+ * Behaviour check, not a usage example. The default list is what it always was: the
+ * variant is opt-in, and a tab in an underlined list takes none of the segmented look.
+ */
+export const UnderlineIsStillTheDefault: Story = {
+  render: Default.render,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole("tablist")).toHaveAttribute(
+      "data-variant",
+      "underline",
+    );
+    const selected = canvas.getByRole("tab", { name: "Overview" });
+    await expect(getComputedStyle(selected).backgroundColor).toBe(
+      "rgba(0, 0, 0, 0)",
+    );
+    await expect(getComputedStyle(selected).borderBottomWidth).toBe("2px");
+  },
+};
+
 /**
  * Selection here is carried by a 2px underline in `--ui-accent` plus a shift from
  * `--ui-fg-muted` to `--ui-fg`. Both signals are brand- or scheme-dependent, and the
  * underline is the one that has to stay visible against the list's own border.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          '    <Tabs defaultValue="overview">…</Tabs>',
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <ThemeMatrixGrid>
-      {(brand) => (
+      {(brand, scheme) => (
         <Tabs {...args} defaultValue="on" className="w-44">
           <TabsList>
             <TabsTab value="on">{brand}</TabsTab>
@@ -144,6 +209,10 @@ export const ThemeMatrix: Story = {
           </TabsList>
           <TabsPanel value="on">Selected panel.</TabsPanel>
           <TabsPanel value="off">Hidden panel.</TabsPanel>
+          <TabsList variant="segmented" aria-label={`${scheme} ${brand} view`}>
+            <TabsTab value="on">On</TabsTab>
+            <TabsTab value="off">Off</TabsTab>
+          </TabsList>
         </Tabs>
       )}
     </ThemeMatrixGrid>
@@ -170,6 +239,16 @@ export const ThemeMatrix: Story = {
           .color,
       );
     }
+
+    // In the segmented list the fill is the brand-carrying part.
+    await expectBrandsDiffer(
+      readPerBrand(
+        canvasElement,
+        "light",
+        (cell) => within(cell).getByRole("tab", { name: "On" }),
+        "backgroundColor",
+      ),
+    );
 
     await expectSchemesDiffer(canvasElement);
   },

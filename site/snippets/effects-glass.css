@@ -1,0 +1,19 @@
+:root {
+  /* What floats: dialogs, popovers, menus, toasts. */
+  --ui-overlay-backdrop: blur(20px) saturate(1.6);
+  --ui-surface-overlay: light-dark(
+    oklch(1 0 0 / 0.72),
+    oklch(0.26 0.01 258 / 0.72)
+  );
+  /* The veil behind a modal. */
+  --ui-scrim-backdrop: blur(2px);
+}
+
+/* Solid again for whoever asked their system for less transparency. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --ui-overlay-backdrop: none;
+    --ui-scrim-backdrop: none;
+    --ui-surface-overlay: light-dark(oklch(1 0 0), oklch(0.26 0.01 258));
+  }
+}

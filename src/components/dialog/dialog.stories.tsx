@@ -76,7 +76,6 @@ export const Default: Story = {
  * whole document rather than the story canvas.
  */
 export const OpensAndTrapsFocus: Story = {
-  tags: ["!autodocs"],
   render: () => <Example />,
   play: async ({ canvasElement }) => {
     const trigger = within(canvasElement).getByRole("button", {
@@ -103,7 +102,6 @@ export const OpensAndTrapsFocus: Story = {
 };
 
 export const ClosesOnEscapeAndRestoresFocus: Story = {
-  tags: ["!autodocs"],
   render: () => <Example />,
   play: async ({ canvasElement }) => {
     const trigger = within(canvasElement).getByRole("button", {
@@ -154,13 +152,12 @@ export const WithHeaderAndCloseButton: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * The X is named, closes the dialog, and hands focus back to the trigger exactly as
  * Escape does. The header leaves room for it only because it is there.
  */
 export const CloseButtonClosesAndRestoresFocus: Story = {
-  tags: ["!autodocs"],
   render: WithHeaderAndCloseButton.render,
   play: async ({ canvasElement }) => {
     const trigger = within(canvasElement).getByRole("button", {
@@ -189,7 +186,7 @@ export const CloseButtonClosesAndRestoresFocus: Story = {
 const DIALOG_WIDTHS = { sm: "384px", md: "448px", lg: "512px", xl: "672px" };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * Each `size` reads its own `--ui-dialog-width-*` step, and leaving `size` off is `md`,
  * the 28rem the dialog had before the prop existed. The computed `max-width` is read
@@ -197,7 +194,6 @@ const DIALOG_WIDTHS = { sm: "384px", md: "448px", lg: "512px", xl: "672px" };
  * width measurement depend on the window instead of the token.
  */
 export const SizesFollowTheTokens: Story = {
-  tags: ["!autodocs"],
   render: () => (
     <div className="flex flex-wrap gap-2">
       {(["sm", "md", "lg", "xl", undefined] as const).map((size) => (
@@ -243,7 +239,6 @@ export const SizesFollowTheTokens: Story = {
  * backdrop is dimmed less.
  */
 export const PlacedByItsViewport: Story = {
-  tags: ["!autodocs"],
   render: () => (
     <Dialog>
       <DialogTrigger
@@ -298,7 +293,6 @@ export const PlacedByItsViewport: Story = {
  * document, so it stacks among its neighbours.
  */
 export const RendersIntoAContainer: Story = {
-  tags: ["!autodocs"],
   render: function Render() {
     const [host, setHost] = useState<HTMLElement | null>(null);
     return (
@@ -338,19 +332,6 @@ export const RendersIntoAContainer: Story = {
  * `PortalledDialogFollowsTheDocumentTheme` in `confirm.stories.tsx`.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          "    <Dialog>…</Dialog>",
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <ThemeMatrixGrid>
       {(brand, scheme) => (

@@ -7,6 +7,13 @@ import {
   SCHEMES,
   ThemeMatrixGrid,
 } from "../../.storybook/theme-matrix.js";
+import {
+  BOUNDARY_PAIRS,
+  CHART_PAIRS,
+  contrastRatio,
+  TEXT_PAIRS,
+  type Pair,
+} from "../../site/lib/contrast.js";
 import { cn } from "../lib/cn.js";
 
 /**
@@ -29,145 +36,6 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-interface Pair {
-  /** Stable id, also what the assertion reports when it fails. */
-  name: string;
-  /** Class painting the sample: a text colour, or a fill for a non-text boundary. */
-  sample: string;
-  /** Class painting what the sample sits on. */
-  against: string;
-  /** Which computed property carries the sample's colour. */
-  read: "color" | "backgroundColor";
-  /** WCAG floor: 4.5:1 for body text (1.4.3), 3:1 for a UI boundary (1.4.11). */
-  min: number;
-}
-
-/**
- * Text pairs. Every one of these is a real combination the components render — the ink
- * of a label on a card, of a description on the page, of a button's own foreground on
- * its fill.
- */
-const TEXT_PAIRS: Pair[] = [
-  {
-    name: "fg on surface",
-    sample: "text-fg",
-    against: "bg-surface",
-    read: "color",
-    min: 4.5,
-  },
-  {
-    name: "fg on canvas",
-    sample: "text-fg",
-    against: "bg-canvas",
-    read: "color",
-    min: 4.5,
-  },
-  {
-    name: "fg-muted on canvas",
-    sample: "text-fg-muted",
-    against: "bg-canvas",
-    read: "color",
-    min: 4.5,
-  },
-  {
-    name: "fg-muted on surface",
-    sample: "text-fg-muted",
-    against: "bg-surface",
-    read: "color",
-    min: 4.5,
-  },
-  {
-    name: "muted-fg on muted",
-    sample: "text-muted-fg",
-    against: "bg-muted",
-    read: "color",
-    min: 4.5,
-  },
-  {
-    name: "accent-fg on accent",
-    sample: "text-accent-fg",
-    against: "bg-accent",
-    read: "color",
-    min: 4.5,
-  },
-  {
-    name: "danger-fg on danger",
-    sample: "text-danger-fg",
-    against: "bg-danger",
-    read: "color",
-    min: 4.5,
-  },
-  /* `danger` as ink rather than fill: the `danger-ghost` button, on whatever it sits on. */
-  {
-    name: "danger on surface",
-    sample: "text-danger",
-    against: "bg-surface",
-    read: "color",
-    min: 4.5,
-  },
-  {
-    name: "danger on canvas",
-    sample: "text-danger",
-    against: "bg-canvas",
-    read: "color",
-    min: 4.5,
-  },
-  {
-    name: "success-fg on success",
-    sample: "text-success-fg",
-    against: "bg-success",
-    read: "color",
-    min: 4.5,
-  },
-  {
-    name: "warning-fg on warning",
-    sample: "text-warning-fg",
-    against: "bg-warning",
-    read: "color",
-    min: 4.5,
-  },
-];
-
-/**
- * Non-text pairs: the shapes that identify a control rather than label it. SC 1.4.11 asks
- * 3:1 of these.
- *
- * `--ui-border` is not among them. It draws what groups, separates and frames — a
- * `Separator`, a table rule, a card outline — and none of those identify a control or its
- * state, which is what 1.4.11 is scoped to. The edge that does identify one is
- * `--ui-border-strong`, and it is asserted here.
- */
-const BOUNDARY_PAIRS: Pair[] = [
-  {
-    name: "border-strong on surface",
-    sample: "bg-border-strong",
-    against: "bg-surface",
-    read: "backgroundColor",
-    min: 3,
-  },
-  {
-    name: "border-strong on canvas",
-    sample: "bg-border-strong",
-    against: "bg-canvas",
-    read: "backgroundColor",
-    min: 3,
-  },
-  {
-    name: "accent on surface",
-    sample: "bg-accent",
-    against: "bg-surface",
-    read: "backgroundColor",
-    min: 3,
-  },
-  {
-    name: "ring on canvas",
-    sample: "bg-ring",
-    against: "bg-canvas",
-    read: "backgroundColor",
-    min: 3,
-  },
-];
-
 /**
  * Elevation, which is not a contrast question.
  *
@@ -186,7 +54,7 @@ const ELEVATION_PAIRS = [
   { name: "surface over canvas", above: "bg-surface", below: "bg-canvas" },
 ] as const;
 
-const PAIRS = [...TEXT_PAIRS, ...BOUNDARY_PAIRS];
+const PAIRS = [...TEXT_PAIRS, ...BOUNDARY_PAIRS, ...CHART_PAIRS];
 
 /**
  * Measures the swatch the way `MeetsItsContrastContract` does, after paint, so the number
@@ -289,23 +157,13 @@ function PairGroup({ title, pairs }: { title: string; pairs: Pair[] }) {
 }
 
 export const Palette: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          "/* app/globals.css */",
-          '@import "tailwindcss";',
-          '@import "@galarap/ui/tokens.css";',
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <ThemeMatrixGrid labelled>
       {() => (
         <div className="flex flex-col gap-4">
           <PairGroup title="Text · needs 4.5:1" pairs={TEXT_PAIRS} />
           <PairGroup title="Boundaries · need 3:1" pairs={BOUNDARY_PAIRS} />
+          <PairGroup title="Chart series · need 3:1" pairs={CHART_PAIRS} />
         </div>
       )}
     </ThemeMatrixGrid>
@@ -313,12 +171,11 @@ export const Palette: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * Every pair, in all six combinations, measured against its WCAG floor.
  */
 export const MeetsItsContrastContract: Story = {
-  tags: ["!autodocs"],
   render: Palette.render,
   play: async ({ canvasElement }) => {
     const failures: string[] = [];
@@ -354,7 +211,7 @@ export const MeetsItsContrastContract: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * The elevation ladder must stay a ladder. A popup that resolves to the same colour as
  * the card behind it is invisible as a layer, and in dark mode that is exactly what
@@ -363,7 +220,6 @@ export const MeetsItsContrastContract: Story = {
  * imperceptible against a dark background.
  */
 export const ElevationStepsApart: Story = {
-  tags: ["!autodocs"],
   render: () => (
     <ThemeMatrixGrid>
       {() => (
@@ -417,54 +273,207 @@ export const ElevationStepsApart: Story = {
   },
 };
 
+const background = (element: HTMLElement) =>
+  getComputedStyle(element).backgroundColor;
+
 /**
- * Converts any CSS colour the browser can paint into sRGB, by painting it.
+ * Behaviour check, not a usage example.
  *
- * Parsing `oklch(…)` by hand would go stale the moment a token starts using
- * `color-mix()` or a relative colour, and `getComputedStyle` hands back whichever
- * notation was authored. A one-pixel canvas is whatever the user's screen would get,
- * which is the thing WCAG is actually about.
+ * A colour is declared once, as `light-dark()`, on `:root` or on a `[data-theme]`. What
+ * makes that enough is that the function is not resolved where it is declared: it
+ * resolves on the element that paints with it, by that element's `color-scheme`. If an
+ * engine resolved it early, a `.dark` inside a light page would stay light — the failure
+ * the six brand × scheme blocks existed to prevent — and a `.light` inside a dark one,
+ * which the kit could not do before, would stay dark.
+ *
+ * Three levels deep, with a different brand on the innermost, so a scheme that only
+ * reached the first level, or dropped the brand on the way, fails.
  */
-function toSrgb(color: string): [number, number, number] {
-  const canvas = document.createElement("canvas");
-  canvas.width = 1;
-  canvas.height = 1;
+export const ASubtreeHasItsOwnScheme: Story = {
+  render: () => {
+    const box = "flex flex-col gap-2 rounded-lg bg-canvas p-3 text-fg";
+    return (
+      <div className="flex flex-col gap-3 text-(length:--ui-text-sm)/(--ui-text-sm--line-height)">
+        <div className={`light ${box}`} data-testid="reference-light">
+          Light
+        </div>
+        <div className={`dark ${box}`} data-testid="reference-dark">
+          Dark
+          <span
+            data-testid="reference-dark-accent"
+            className="bg-accent p-1 text-accent-fg"
+          >
+            Accent
+          </span>
+          <span
+            data-theme="green"
+            data-testid="reference-dark-green"
+            className="bg-accent p-1 text-accent-fg"
+          >
+            Green accent
+          </span>
+        </div>
+        <div className={`dark ${box}`} data-testid="outer">
+          Dark
+          <div className={`light ${box}`} data-testid="light-in-dark">
+            Light inside dark
+            <div
+              data-theme="green"
+              className={`dark ${box}`}
+              data-testid="dark-in-light-in-dark"
+            >
+              Dark inside light inside dark
+              <span
+                data-testid="inner-accent"
+                className="bg-accent p-1 text-accent-fg"
+              >
+                Green accent
+              </span>
+              {/* `--ui-ring` is `var(--ui-accent)`: an alias travels with its scheme too. */}
+              <span
+                data-testid="inner-ring"
+                className="bg-ring p-1 text-accent-fg"
+              >
+                Ring
+              </span>
+              <span
+                data-testid="inner-shadow"
+                className="rounded-sm bg-surface p-1 shadow-(--ui-shadow-md)"
+              >
+                Shadow
+              </span>
+            </div>
+            <span
+              data-testid="light-shadow"
+              className="rounded-sm bg-surface p-1 shadow-(--ui-shadow-md)"
+            >
+              Shadow
+            </span>
+          </div>
+        </div>
+      </div>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const light = background(canvas.getByTestId("reference-light"));
+    const dark = background(canvas.getByTestId("reference-dark"));
+    await expect(light).not.toBe(dark);
 
-  const context = canvas.getContext("2d", { willReadFrequently: true });
-  if (!context) throw new Error("no 2d context to resolve colours with");
+    await expect(background(canvas.getByTestId("outer"))).toBe(dark);
+    await expect(background(canvas.getByTestId("light-in-dark"))).toBe(light);
 
-  // An unparseable colour leaves fillStyle untouched rather than throwing, which would
-  // silently measure the sentinel instead of the token.
-  const sentinel = "#010203";
-  context.fillStyle = sentinel;
-  context.fillStyle = color;
-  if (context.fillStyle === sentinel && color !== sentinel) {
-    throw new Error(`the browser could not parse the colour ${color}`);
-  }
+    // The innermost is green: its canvas carries green's hue, so it is neither reference.
+    const inner = background(canvas.getByTestId("dark-in-light-in-dark"));
+    await expect(inner).not.toBe(light);
+    await expect(inner).not.toBe(dark);
 
-  context.fillRect(0, 0, 1, 1);
-  const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
-  if (r === undefined || g === undefined || b === undefined) {
-    throw new Error(`no pixel data for the colour ${color}`);
-  }
-  return [r / 255, g / 255, b / 255];
-}
+    const greenInDark = background(canvas.getByTestId("reference-dark-green"));
+    await expect(greenInDark).not.toBe(
+      background(canvas.getByTestId("reference-dark-accent")),
+    );
+    await expect(background(canvas.getByTestId("inner-accent"))).toBe(
+      greenInDark,
+    );
+    await expect(background(canvas.getByTestId("inner-ring"))).toBe(
+      greenInDark,
+    );
 
-/** WCAG 2.2 relative luminance, on sRGB components in 0..1. */
-function relativeLuminance([r, g, b]: [number, number, number]): number {
-  const channel = (value: number) =>
-    value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
-  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
-}
+    // Same geometry, the colour of its own scheme.
+    await expect(
+      getComputedStyle(canvas.getByTestId("inner-shadow")).boxShadow,
+    ).not.toBe(getComputedStyle(canvas.getByTestId("light-shadow")).boxShadow);
+  },
+};
 
-/** WCAG 2.2 contrast ratio between two CSS colours, lighter over darker. */
-function contrastRatio(a: string, b: string): number {
-  const [lighter, darker] = [
-    relativeLuminance(toSrgb(a)),
-    relativeLuminance(toSrgb(b)),
-  ].sort((x, y) => y - x);
-  if (lighter === undefined || darker === undefined) {
-    throw new Error("could not measure both sides of the pair");
-  }
-  return (lighter + 0.05) / (darker + 0.05);
-}
+/**
+ * Behaviour check, not a usage example.
+ *
+ * `color-scheme: light dark` on a host's root is how it asks the kit to follow the
+ * system, with no script and no class. The box below declares it; what it must paint is
+ * whichever scheme the reader's system prefers, read here from the same media query.
+ *
+ * The suite's browsers prefer light, so this run holds the light half. The dark half
+ * was measured once by running this story with Playwright's `colorScheme: "dark"`
+ * (Chromium 161, Firefox 162, WebKit 27.2): the box went dark, and a box that declares
+ * no `color-scheme` at all stayed light — which is what keeps an application that never
+ * asked from changing.
+ */
+export const FollowsTheSystemWhenTheHostAsks: Story = {
+  render: () => {
+    const box = "rounded-lg bg-canvas p-3 text-fg";
+    return (
+      <div className="flex flex-col gap-3 text-(length:--ui-text-sm)/(--ui-text-sm--line-height)">
+        <div className={`light ${box}`} data-testid="reference-light">
+          Light
+        </div>
+        <div className={`dark ${box}`} data-testid="reference-dark">
+          Dark
+        </div>
+        <div
+          className={box}
+          style={{ colorScheme: "light dark" }}
+          data-testid="system"
+        >
+          Whatever the system prefers
+        </div>
+      </div>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
+    await expect(background(canvas.getByTestId("system"))).toBe(
+      background(
+        canvas.getByTestId(prefersDark ? "reference-dark" : "reference-light"),
+      ),
+    );
+  },
+};
+
+/**
+ * A class on `<html>` outranks the scheme the host declared, wherever the host wrote it.
+ *
+ * `:root { color-scheme: light dark }` is how most applications ask to follow the system,
+ * and it weighs exactly what `.dark` weighs: written after the kit's import it won on
+ * order, and the reader's own choice — the class a theme toggle sets — did nothing. Found
+ * in a consumer that had that line. The kit's rule for the document itself is
+ * `:root.dark`, which no bare `:root` can tie with.
+ */
+export const AClassOnTheDocumentOutranksTheHostsScheme: Story = {
+  render: () => (
+    <div className="dark rounded-lg bg-canvas p-3 text-fg" data-testid="dark">
+      Dark
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const root = document.documentElement;
+    const before = root.className;
+    // The host's own line, after everything the kit wrote.
+    const host = document.createElement("style");
+    host.textContent = ":root { color-scheme: light dark; }";
+    document.head.append(host);
+    // Painted on the document itself, outside any themed wrapper of the story.
+    const probe = document.createElement("div");
+    probe.className = "bg-canvas";
+    document.body.append(probe);
+
+    try {
+      root.classList.remove("dark", "light");
+      await expect(getComputedStyle(root).colorScheme).toBe("light dark");
+
+      root.classList.add("dark");
+      await expect(getComputedStyle(root).colorScheme).toBe("dark");
+      await expect(background(probe)).toBe(
+        background(within(canvasElement).getByTestId("dark")),
+      );
+
+      root.classList.replace("dark", "light");
+      await expect(getComputedStyle(root).colorScheme).toBe("light");
+    } finally {
+      probe.remove();
+      host.remove();
+      root.className = before;
+    }
+  },
+};

@@ -1,52 +1,48 @@
 ---
 paths:
   - "src/**/*.stories.tsx"
-  - "src/**/*.mdx"
   - ".storybook/**/*.{ts,tsx}"
 ---
 
-# Stories = tests + docs
+# Stories = tests
 
-There is no separate test suite. `npm run test` runs these files in a real Chromium through
-`@storybook/addon-vitest`, and `a11y: { test: "error" }` turns every axe violation into a
-failing test. A story is therefore three things at once: a usage example, an interaction
-test and an accessibility audit.
+There is no separate test suite. `npm run test` runs these files in a real Chromium, a
+real Firefox and a real WebKit through `@storybook/addon-vitest`, and
+`a11y: { test: "error" }` turns every axe violation into a failing test. A story is an
+interaction test and an accessibility audit, three times over.
 
-- **`title` is `Atoms/<Name>`, `Molecules/<Name>` or `Organisms/<Name>`** for a component.
-  `Organisms/` is for a ready-made section of a page — a shell, a command menu, a page
-  header. `Templates/<Name>` is for a whole page in `.storybook/templates/`, which ships
-  nowhere. `Guides` is for the pages that document the system rather than a component —
-  the MDX pages and `Guides/Tokens`, which measures the palette. `storySorts` in
-  `.storybook/main.ts` lists all five.
-- **A JSDoc above `meta` becomes `parameters.docs.description`** — Storybook merges it
-  into the `parameters` object, and it can only merge into a literal. With
-  `parameters: helper()` it writes a second `parameters` key that silently replaces yours:
-  every template lost its `layout: "fullscreen"` that way. Keep `parameters` a literal.
+It is not documentation. Storybook is the bench the tests run on and is not published;
+what a reader sees is the site in `site/`, whose examples are files of their own
+(`site/examples/<component>/`). A story does not need to read well as a snippet, and an
+example does not live in a story.
+
+- **`title` is `Atoms/<Name>`, `Molecules/<Name>` or `Organisms/<Name>`** for a component;
+  the docs site reads a component's name and category from it. `Organisms/` is for a
+  ready-made section of a page — a shell, a command menu, a page header.
+  `Templates/<Name>` tests a whole page in `site/templates/`, `Site/<Name>` the docs site
+  itself, and `Guides/<Name>` what no single component can measure. `storySorts` in
+  `.storybook/main.ts` lists all six.
+- **Keep `parameters` a literal.** Storybook merges a JSDoc above `meta` into it, and it can
+  only merge into an object it can see: with `parameters: helper()` it writes a second
+  `parameters` key that silently replaces yours. Every template lost its
+  `layout: "fullscreen"` that way.
 - **Tests run at 1200 × 900**, which `@storybook/addon-vitest` sets before every story.
   A story that needs a phone says so with `globals: { viewport: { value: "mobile1" } }`
   (320 px) or `"mobile2"` (414 px).
 - **`satisfies Meta<typeof X>`**, never a bare annotation — it is what keeps `StoryObj`
   arg-typed. **CSF 3, not CSF Factories** — see the note at the end for why, and do not
   reopen it without new evidence.
-- **Prop descriptions come from `variantArgType` / `classNameArgType`** in
-  `.storybook/arg-types.js`. Storybook's docgen lists a variant's values but has no
-  description for it (it comes from the mapped `VariantProps<…>`, which carries no JSDoc),
-  and `className` is filtered out with the inherited HTML attributes, so both are described
-  by hand or they are undocumented.
+- **`variantArgType` / `classNameArgType`** from `.storybook/arg-types.js` give the Controls
+  panel a select for a variant and a text box for `className`. They describe nothing to a
+  reader any more: the reference on the docs site is read from the types.
 - **Write a `play` function** asserting the behaviour that matters. Skip it only for purely
   presentational components (today: badge, card).
-- **Behaviour-only stories are tagged `tags: ["!autodocs"]`** so they stay out of the docs
-  page. Anything without that tag is read as a usage example by a person deciding whether to
-  install the package.
-- **No spies in the shared `meta.args`.** A `fn()` there is serialised into every snippet as
-  `onClick={function eY(){}}` and makes all of them uncopyable; stories that assert on a
-  handler declare their own.
-- **A `render` that documents nothing needs `parameters.docs.source.code`** with the snippet
-  a consumer would actually write.
+- **No spies in the shared `meta.args`.** A story that asserts on a handler declares its own
+  `fn()`, so one story's calls never count in another's.
 - **Assert on class tokens, not substrings.** `hover:bg-accent-hover` contains `bg-accent`,
   so a substring check passes for the wrong reason.
 - **Every component ships a `ThemeMatrix` story**, built on `ThemeMatrixGrid` from
-  `.storybook/theme-matrix.js` — never a hand-rolled grid, so all 53 audit the same six
+  `.storybook/theme-matrix.js` — never a hand-rolled grid, so all 66 audit the same six
   combinations. The helper gives you `cell-<scheme>-<brand>` and `row-<scheme>` test ids,
   `readPerBrand` to sample one computed colour across the three palettes, and
   `expectSchemesDiffer` / `expectBrandsDiffer`. Address a cell by name rather than counting
@@ -61,6 +57,34 @@ test and an accessibility audit.
   `role="region"`, so its trigger text has to be unique across the whole matrix or axe
   reports `landmark-unique`. Components with a single fixed-name viewport (`ToastProvider`)
   are mounted once around the whole grid instead.
+- **A page of the docs site is tested as a story** (`src/site/`): `SitePage` from
+  `.storybook/site-story.js` renders the real app at an address over a router with no URL,
+  and `pageIsReady` waits for its examples before axe runs. A page shows several examples
+  at once, so two that each bring a landmark need two names, and one that brings a
+  `<main>` or a `ToastProvider` runs in a frame (`frame` in `site/examples/manifest.ts`).
+- **A story ends at rest.** axe audits whatever is on the page when `play` returns. A
+  popup that was just closed is still animating out, and for that moment it is not what
+  a reader meets: its focus guards are in the document and its list belongs to no
+  combobox. Wait for it to leave (`await waitFor(() => expect(popup).not.toBeInTheDocument())`)
+  before the story finishes. In WebKit the exit takes long enough to fail every time; in
+  Chromium it failed one run in eight.
+- **A wait has five seconds and a story thirty**, set once: `asyncUtilTimeout` in
+  `.storybook/preview.tsx` and `testTimeout` in `vitest.config.ts`. A CI runner has 4
+  cores and runs the suite eight times slower than a workstation: there a popup was still
+  leaving a second after Escape, and a page of the site took 15.5 s. Do not pass a
+  `timeout` to one `waitFor` to get a story through; if the shared budget is short, that
+  is what to measure and change.
+- **`toBeVisible()` waits when what it looks at has just opened.** A dialog fades in, so
+  an element inside it can be found before it can be seen:
+  `await waitFor(() => expect(item).toBeVisible())`, not `expect(await findBy…).toBeVisible()`.
+- **An engine's own behaviour is scoped where it is configured, with the reason.** Base UI
+  gives its focus guards `role="button"` in WebKit only, for VoiceOver; `aria-command-name`
+  skips those guards in `.storybook/preview.tsx` and checks everything else it did. A
+  story does not branch on the engine.
+- **Load lazily with `React.lazy`, not `use(promise)`, in anything a story clicks through
+  to.** In the test environment a `use` that suspends after a click never resumes — the
+  page stays on its fallback — while the same code works in a browser. `site/lib/modules.tsx`
+  keeps one lazy component per file for that reason.
 
 ## CSF Factories stays out — measured, 2026-08-18
 

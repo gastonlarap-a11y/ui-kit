@@ -64,7 +64,6 @@ export const Grouped: Story = {
 };
 
 export const OpensAndNavigatesWithArrowKeys: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const trigger = within(canvasElement).getByRole("button", {
@@ -98,7 +97,6 @@ export const OpensAndNavigatesWithArrowKeys: Story = {
  * lands on.
  */
 export const OpensAtAPointWithoutATrigger: Story = {
-  tags: ["!autodocs"],
   render: function Render() {
     const [at, setAt] = useState<{ x: number; y: number } | null>(null);
     const [clicked, setClicked] = useState(false);
@@ -179,19 +177,6 @@ export const OpensAtAPointWithoutATrigger: Story = {
  * at once is not possible either: a menu is modal, so the second would close the first.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          "    <DropdownMenu>…</DropdownMenu>",
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <ThemeMatrixGrid>
       {(brand, scheme) => (

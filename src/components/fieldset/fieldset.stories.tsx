@@ -36,9 +36,8 @@ export const Disabled: Story = {
   render: Default.render,
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const LegendNamesTheGroup: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -51,9 +50,8 @@ export const LegendNamesTheGroup: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const DisabledCascadesToControls: Story = {
-  tags: ["!autodocs"],
   args: { disabled: true },
   render: Default.render,
   play: async ({ canvasElement }) => {
@@ -70,19 +68,6 @@ const BRANDS = ["blue", "green", "purple"] as const;
  * combinations rather than the `blue`/`light` default alone.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          'import { Fieldset, FieldsetLegend } from "@galarap/ui";',
-          "",
-          "<Fieldset>",
-          "  <FieldsetLegend>Billing address</FieldsetLegend>",
-          "</Fieldset>",
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <div className="flex flex-col gap-3">
       {(["light", "dark"] as const).map((scheme) => (

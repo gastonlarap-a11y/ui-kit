@@ -67,13 +67,12 @@ export const Grouped: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * A right click opens the menu at the pointer rather than below the area, the arrow keys
  * move through it, and choosing an item runs it and closes the menu.
  */
 export const OpensAtThePointerAndRunsAnItem: Story = {
-  tags: ["!autodocs"],
   args: { onOpenChange: fn() },
   render: (args) => {
     const onRename = fn().mockName("rename");
@@ -141,7 +140,6 @@ export const OpensAtThePointerAndRunsAnItem: Story = {
  * stay reachable without a right click.
  */
 export const OpensAtAPoint: Story = {
-  tags: ["!autodocs"],
   render: function Render() {
     const [at, setAt] = useState<{ x: number; y: number } | null>(null);
     return (
@@ -209,19 +207,6 @@ export const OpensAtAPoint: Story = {
  * brand-dependent to assert here; the six cells are for axe.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          "    <ContextMenu>…</ContextMenu>",
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <ThemeMatrixGrid>
       {(brand, scheme) => (

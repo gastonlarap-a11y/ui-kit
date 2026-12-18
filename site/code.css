@@ -1,0 +1,7 @@
+/* Shiki writes both schemes into the markup as custom properties (`defaultColor: false`
+   in `site/build/plugins.ts`); these rules pick the one the document is in. The block's
+   background is the kit's own surface, not the theme's. */
+.shiki,
+.shiki span {
+  color: light-dark(var(--shiki-light), var(--shiki-dark));
+}

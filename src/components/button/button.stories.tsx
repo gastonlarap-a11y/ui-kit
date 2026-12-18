@@ -96,8 +96,61 @@ export const Variants: Story = {
       <Button {...args} variant="warning">
         Warning
       </Button>
+      <Button {...args} variant="link">
+        Link
+      </Button>
     </div>
   ),
+};
+
+/**
+ * Behaviour check, not a usage example.
+ *
+ * A `link` button is a button that reads as a link: underlined at rest, so it is not
+ * told from the text around it by colour alone, as tall as the controls beside it, and
+ * flush with the words when a sentence holds it.
+ */
+export const LinkReadsAsALinkAndStaysAButton: Story = {
+  args: { onClick: fn() },
+  render: (args) => (
+    <div className="flex flex-col items-start gap-3 text-(length:--ui-text-sm)/(--ui-text-sm--line-height) text-fg">
+      <div className="flex items-center gap-2">
+        <Button variant="outline">Cancel</Button>
+        <Button {...args} variant="link">
+          Send the code again
+        </Button>
+      </div>
+      <p data-testid="sentence">
+        No account yet?{" "}
+        <Button variant="link" className="h-auto px-0">
+          Create one
+        </Button>
+      </p>
+    </div>
+  ),
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const link = canvas.getByRole("button", { name: "Send the code again" });
+    const style = getComputedStyle(link);
+    await expect(style.textDecorationLine).toBe("underline");
+    await expect(style.backgroundColor).toBe("rgba(0, 0, 0, 0)");
+    // In a row it is as tall as the control beside it.
+    await expect(link.offsetHeight).toBe(
+      canvas.getByRole("button", { name: "Cancel" }).offsetHeight,
+    );
+    await userEvent.click(link);
+    await expect(args.onClick).toHaveBeenCalledOnce();
+    link.focus();
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+
+    // In a sentence it adds no height to the line and no gap around the words.
+    const inline = canvas.getByRole("button", { name: "Create one" });
+    await expect(getComputedStyle(inline).paddingInlineStart).toBe("0px");
+    await expect(inline.offsetHeight).toBeLessThanOrEqual(
+      canvas.getByTestId("sentence").offsetHeight,
+    );
+  },
 };
 
 export const Sizes: Story = {
@@ -121,17 +174,6 @@ export const Sizes: Story = {
  * with text buttons in a row; the `aria-label` is what names it.
  */
 export const IconOnly: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<Button size="icon-sm" variant="ghost" aria-label="Delete row">',
-          "  <TrashIcon aria-hidden />",
-          "</Button>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <div className="flex flex-wrap items-center gap-3">
       {(["sm", "md", "lg"] as const).map((step) => (
@@ -153,9 +195,8 @@ export const IconOnly: Story = {
   ),
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const IconSizesAreSquaresOfTheirStep: Story = {
-  tags: ["!autodocs"],
   render: IconOnly.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -182,9 +223,8 @@ export const IconSizesAreSquaresOfTheirStep: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const IconButtonLoadingSwapsTheGlyph: Story = {
-  tags: ["!autodocs"],
   render: (args) => (
     <Button
       {...args}
@@ -217,9 +257,8 @@ export const Loading: Story = {
   args: { loading: true },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const LoadingIsInertAndAnnounced: Story = {
-  tags: ["!autodocs"],
   args: { loading: true, onClick: fn() },
   play: async ({ canvasElement, args }) => {
     const button = within(canvasElement).getByRole("button");
@@ -236,9 +275,8 @@ export const LoadingIsInertAndAnnounced: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const ExplicitlyEnabledStillLoadsAsInert: Story = {
-  tags: ["!autodocs"],
   args: { loading: true, disabled: false },
   play: async ({ canvasElement }) => {
     // `disabled={false}` must not re-enable a loading button.
@@ -256,9 +294,8 @@ export const Disabled: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const ClickIsForwarded: Story = {
-  tags: ["!autodocs"],
   args: { onClick: fn() },
   play: async ({ canvasElement, args }) => {
     const button = within(canvasElement).getByRole("button");
@@ -276,23 +313,6 @@ const BRANDS = ["blue", "green", "purple"] as const;
  * — the blue default alone would hide problems in the other two palettes.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      // The real render is a nested map over brands and schemes, which documents
-      // nothing. Show what a consumer would actually write instead.
-      source: {
-        code: [
-          'import { Button } from "@galarap/ui";',
-          "",
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          "    <Button>Scoped to this subtree only</Button>",
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <div className="flex flex-col gap-3">
       {(["light", "dark"] as const).map((scheme) => (
@@ -339,6 +359,14 @@ export const ThemeMatrix: Story = {
                 >
                   Proceed
                 </Button>
+                <Button
+                  {...args}
+                  variant="link"
+                  size="sm"
+                  aria-label={`Learn more ${scheme} ${brand}`}
+                >
+                  Learn more
+                </Button>
               </div>
             ))}
           </div>
@@ -377,6 +405,16 @@ export const ThemeMatrix: Story = {
       );
     }
 
+    // A `link` wears the accent as ink: a colour per brand, and another per scheme.
+    const linkInk = (scheme: string, brand: string) =>
+      getComputedStyle(
+        canvas.getByRole("button", { name: `Learn more ${scheme} ${brand}` }),
+      ).color;
+    await expect(
+      new Set(BRANDS.map((brand) => linkInk("light", brand))).size,
+    ).toBe(BRANDS.length);
+    await expect(linkInk("light", "blue")).not.toBe(linkInk("dark", "blue"));
+
     // The neutrals must flip too, not just the accents. Checking only the accent
     // hid a real bug: the accents are declared on [data-theme], which re-resolves
     // inside a nested `.dark`, while the neutrals were declared on :root alone and
@@ -402,9 +440,8 @@ export const ThemeMatrix: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const ConsumerClassNameWins: Story = {
-  tags: ["!autodocs"],
   args: { className: "bg-danger" },
   play: async ({ canvasElement }) => {
     const button = within(canvasElement).getByRole("button");

@@ -4,7 +4,16 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist/**", "storybook-static/**", "coverage/**"] },
+  {
+    ignores: [
+      "dist/**",
+      "storybook-static/**",
+      "site-dist/**",
+      "coverage/**",
+      /* Fragments shown in the guides: a line of JSX or CSS, not a module. */
+      "site/snippets/**",
+    ],
+  },
   js.configs.recommended,
   tseslint.configs.recommendedTypeChecked,
   /* v7 still exposes the eslintrc-shaped configs at the root; the flat ones live under `.flat`. */
@@ -23,7 +32,12 @@ export default tseslint.config(
   },
   {
     /* Build scripts run in Node, not in the browser. */
-    files: ["scripts/**/*.mjs", "*.config.{ts,mjs}"],
+    files: [
+      "scripts/**/*.mjs",
+      "*.config.{ts,mjs}",
+      "site/build/**/*.ts",
+      "site/vite.config.ts",
+    ],
     languageOptions: {
       globals: globals.nodeBuiltin,
     },

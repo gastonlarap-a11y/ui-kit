@@ -1,14 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 
+import { FolderGlyph, PlusGlyph, SearchGlyph } from "../../../site/glyphs.js";
 import {
-  FolderGlyph,
-  PlusGlyph,
-  SearchGlyph,
-} from "../../../.storybook/glyphs.js";
-import {
+  expectBrandsDiffer,
   expectSchemesDiffer,
   matrixCell,
+  readPerBrand,
   ThemeMatrixGrid,
 } from "../../../.storybook/theme-matrix.js";
 import { Button } from "../button/button.js";
@@ -73,13 +71,12 @@ export const NoResults: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * The title is a real heading at the level asked for, the glyph is hidden from assistive
  * tech, and the actions are reachable.
  */
 export const HeadingAndHiddenGlyph: Story = {
-  tags: ["!autodocs"],
   render: NoResults.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -97,25 +94,80 @@ export const HeadingAndHiddenGlyph: Story = {
   },
 };
 
-export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          "    <EmptyState>…</EmptyState>",
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
+const TONES = ["neutral", "accent", "success", "warning", "danger"] as const;
+
+/** A tone on the disc, for a screen that reports how something went. */
+export const Tones: Story = {
+  render: () => (
+    <div className="flex flex-wrap gap-4">
+      {TONES.map((tone) => (
+        <EmptyState key={tone} className="w-40 px-2 py-4">
+          <EmptyStateIcon tone={tone} data-testid={`icon-${tone}`}>
+            <FolderGlyph />
+          </EmptyStateIcon>
+          <EmptyStateTitle level={3}>{tone}</EmptyStateTitle>
+        </EmptyState>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const disc = (tone: string) =>
+      getComputedStyle(canvas.getByTestId(`icon-${tone}`));
+    // Five tones, five discs; and every toned one keeps the page's ink for its glyph.
+    await expect(
+      new Set(TONES.map((tone) => disc(tone).backgroundColor)).size,
+    ).toBe(TONES.length);
+    const ink = getComputedStyle(
+      canvas.getByRole("heading", { name: "danger" }),
+    ).color;
+    for (const tone of TONES.slice(1)) {
+      await expect(disc(tone).color).toBe(ink);
+    }
   },
+};
+
+/**
+ * Behaviour check, not a usage example. A status screen is the whole page: its title
+ * is the `h1`, and the default is still an `h2` with a neutral disc.
+ */
+export const AStatusScreenCarriesTheH1: Story = {
+  render: () => (
+    <EmptyState>
+      <EmptyStateIcon tone="danger">
+        <SearchGlyph />
+      </EmptyStateIcon>
+      <EmptyStateTitle level={1}>Could not reach the server</EmptyStateTitle>
+      <EmptyStateDescription>
+        Check the address in the settings and try again.
+      </EmptyStateDescription>
+      <EmptyStateActions>
+        <Button>Try again</Button>
+      </EmptyStateActions>
+    </EmptyState>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      canvas.getByRole("heading", {
+        level: 1,
+        name: "Could not reach the server",
+      }),
+    ).toBeVisible();
+    const icon = canvasElement.querySelector('[data-slot="empty-state-icon"]');
+    await expect(icon).toHaveAttribute("aria-hidden", "true");
+  },
+};
+
+export const ThemeMatrix: Story = {
   render: () => (
     <ThemeMatrixGrid>
       {(brand, scheme) => (
         <EmptyState className="py-4">
           <EmptyStateIcon>
+            <FolderGlyph />
+          </EmptyStateIcon>
+          <EmptyStateIcon tone="accent" data-testid="toned">
             <FolderGlyph />
           </EmptyStateIcon>
           <EmptyStateTitle level={3}>{`${scheme} ${brand}`}</EmptyStateTitle>
@@ -137,6 +189,15 @@ export const ThemeMatrix: Story = {
     );
     await expect(part("light", "empty-state-title").color).not.toBe(
       part("dark", "empty-state-title").color,
+    );
+    // A toned disc is a tint of the brand's accent: one per brand.
+    await expectBrandsDiffer(
+      readPerBrand(
+        canvasElement,
+        "light",
+        (cell) => within(cell).getByTestId("toned"),
+        "backgroundColor",
+      ),
     );
     await expectSchemesDiffer(canvasElement);
   },

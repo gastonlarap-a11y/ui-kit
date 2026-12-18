@@ -4,5 +4,8 @@
 @import "../src/styles/tokens.css";
 
 @source "../src";
-/* The docs-only helpers and templates live here, outside `src/` so they never ship. */
+/* The story helpers live here and the docs site in `site/`, both outside `src/` so
+   they never ship. The site's own pages are stories too. */
 @source "./";
+@source "../site";
+@import "../site/code.css";

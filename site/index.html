@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@galarap/ui</title>
+    <meta
+      name="description"
+      content="Accessible React components on Base UI and Tailwind CSS v4."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M7.5 8v5a4.5 4.5 0 0 0 9 0V8' fill='none' stroke='white' stroke-width='2.25' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <script>
+      /* Before the first paint, so the page never flashes the wrong scheme. The same
+         key and the same rules as `lib/settings.ts`, which takes over once React runs. */
+      (function () {
+        var chosen = {};
+        try {
+          chosen = JSON.parse(localStorage.getItem("galarap-ui-docs")) || {};
+        } catch (error) {
+          /* No storage, or nothing of ours in it: the defaults apply. */
+        }
+        var root = document.documentElement;
+        if (chosen.scheme === "dark") root.classList.add("dark");
+        else if (chosen.scheme !== "light") root.classList.add("system");
+        if (chosen.brand) root.setAttribute("data-theme", chosen.brand);
+        if (chosen.direction) root.setAttribute("dir", chosen.direction);
+      })();
+    </script>
+  </head>
+  <body class="bg-canvas text-fg">
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

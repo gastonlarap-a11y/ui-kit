@@ -25,11 +25,14 @@ export function Switch({ className, ...props }: SwitchProps) {
     <BaseSwitch.Root
       data-slot="switch"
       className={cn(
-        "relative inline-flex h-6 w-10 shrink-0 items-center rounded-full border border-border-strong bg-muted p-0.5",
+        "relative inline-flex h-(--ui-switch-height) w-(--ui-switch-width) shrink-0 items-center rounded-full border-(length:--ui-border-width) border-border-strong bg-muted p-0.5",
         "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none",
-        "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
+        "focus-visible:outline-(length:--ui-focus-ring-width) focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
         "data-checked:border-accent data-checked:bg-accent",
-        "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        "data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity)",
+        /* Only while unchecked: a checked box is drawn in the accent, and what an invalid
+           field of this kind almost always means is "this has to be ticked". */
+        "data-invalid:focus-visible:outline-danger data-invalid:data-unchecked:border-danger",
         className,
       )}
       {...props}
@@ -37,12 +40,14 @@ export function Switch({ className, ...props }: SwitchProps) {
       <BaseSwitch.Thumb
         data-slot="switch-thumb"
         className={cn(
-          "size-4.5 rounded-full bg-surface shadow-(--ui-shadow-sm)",
+          "aspect-square h-full rounded-full bg-surface shadow-(--ui-shadow-sm)",
           "transition-transform duration-(--ui-duration-fast) ease-(--ui-ease-out)",
           /* `translate-x` is a physical transform — CSS has no logical equivalent — so
              the thumb's travel is flipped by hand rather than by renaming a utility.
-             The distance is `w-10` − `p-0.5`×2 − `size-4.5`, rounded to the nearest step. */
-          "data-checked:translate-x-4 rtl:data-checked:-translate-x-4",
+             The thumb fills the track's height, so it is a circle as wide as the track is
+             tall minus the same padding and border it travels between: the distance is
+             the track's width less its height, whatever either is restated to. */
+          "data-checked:translate-x-[calc(var(--ui-switch-width)-var(--ui-switch-height))] rtl:data-checked:-translate-x-[calc(var(--ui-switch-width)-var(--ui-switch-height))]",
         )}
       />
     </BaseSwitch.Root>

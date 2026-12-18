@@ -42,7 +42,7 @@ export function Progress({
           {label ? (
             <BaseProgress.Label
               data-slot="progress-label"
-              className="font-medium text-fg"
+              className="font-(--ui-font-weight-medium) text-fg"
             >
               {label}
             </BaseProgress.Label>

@@ -5,7 +5,7 @@ import { cn } from "../../lib/cn.js";
 import { XIcon } from "../../lib/icons.js";
 
 export const alertVariants = tv({
-  base: "flex flex-col gap-1 rounded-(--ui-radius-lg) border p-4 text-(length:--ui-text-sm)/(--ui-text-sm--line-height)",
+  base: "flex flex-col gap-1 rounded-(--ui-radius-lg) border-(length:--ui-border-width) p-(--ui-popover-padding) text-(length:--ui-text-sm)/(--ui-text-sm--line-height)",
   variants: {
     variant: {
       info: "border-border bg-muted text-fg",
@@ -21,6 +21,11 @@ export const alertVariants = tv({
 
 export interface AlertProps
   extends HTMLAttributes<HTMLDivElement>, VariantProps<typeof alertVariants> {
+  /**
+   * Severity. `warning` and `danger` also switch the element to `role="alert"`, which
+   * interrupts a screen reader; `info` and `success` stay polite.
+   */
+  variant?: VariantProps<typeof alertVariants>["variant"];
   /**
    * Shows a close button and calls this when it is pressed.
    *
@@ -87,10 +92,10 @@ export function Alert({
           className={cn(
             "absolute inset-e-3 top-3 rounded-(--ui-radius-sm) p-1 text-fg-muted",
             "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none hover:text-fg",
-            "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
+            "focus-visible:outline-(length:--ui-focus-ring-width) focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
           )}
         >
-          <XIcon className="size-4" />
+          <XIcon className="size-(--ui-icon-size)" />
         </button>
       ) : null}
     </div>
@@ -104,7 +109,7 @@ export function AlertTitle({
   return (
     <p
       data-slot="alert-title"
-      className={cn("font-medium", className)}
+      className={cn("font-(--ui-font-weight-medium)", className)}
       {...props}
     />
   );

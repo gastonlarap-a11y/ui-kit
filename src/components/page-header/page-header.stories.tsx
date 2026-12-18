@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ComponentProps } from "react";
 import { expect, within } from "storybook/test";
 
-import { PlusGlyph } from "../../../.storybook/glyphs.js";
+import { PlusGlyph } from "../../../site/glyphs.js";
 import {
   expectSchemesDiffer,
   matrixCell,
@@ -69,38 +69,16 @@ function Example({
 }
 
 export const Default: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          "<PageHeader>",
-          "  <PageHeaderContent>",
-          "    <Breadcrumb>…</Breadcrumb>",
-          "    <PageHeaderTitle>Invoices</PageHeaderTitle>",
-          "    <PageHeaderDescription>",
-          "      Everything you billed this year, with its payment status.",
-          "    </PageHeaderDescription>",
-          "  </PageHeaderContent>",
-          "  <PageHeaderActions>",
-          '    <Button variant="outline">Export</Button>',
-          "    <Button>New invoice</Button>",
-          "  </PageHeaderActions>",
-          "</PageHeader>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => <Example {...args} />,
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * One `h1`. In a wide container the actions share the title's row; in a narrow one —
  * the same header, nothing else changed — they drop below it instead of squeezing it.
  */
 export const ActionsDropBelowWhenNarrow: Story = {
-  tags: ["!autodocs"],
   render: (args) => (
     <div className="flex flex-col gap-8">
       <div data-testid="wide" className="w-[48rem]">
@@ -138,19 +116,6 @@ export const ActionsDropBelowWhenNarrow: Story = {
 };
 
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          "    <PageHeader>…</PageHeader>",
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <ThemeMatrixGrid>
       {(brand, scheme) => (

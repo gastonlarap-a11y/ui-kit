@@ -4,6 +4,22 @@ export {
   type AppShellInstance,
   type UseAppShellOptions,
 } from "./lib/use-app-shell.js";
+export type { ChartColor, ChartSeries } from "./lib/chart-scale.js";
+export {
+  useCalendar,
+  type CalendarDay,
+  type CalendarInstance,
+  type CalendarRange,
+  type CalendarWeekday,
+  type UseCalendarOptions,
+  type UseCalendarRangeOptions,
+  type UseCalendarSingleOptions,
+} from "./lib/use-calendar.js";
+export {
+  useCarousel,
+  type CarouselInstance,
+  type UseCarouselOptions,
+} from "./lib/use-carousel.js";
 export {
   filterCommandGroups,
   useCommandMenu,
@@ -19,6 +35,11 @@ export {
   type ConfirmOptions,
   type ConfirmState,
 } from "./lib/use-confirm.js";
+export {
+  useDatePicker,
+  type DatePickerInstance,
+  type UseDatePickerOptions,
+} from "./lib/use-date-picker.js";
 export {
   useDataTable,
   type DataTableColumn,
@@ -100,6 +121,7 @@ export {
   badgeVariants,
   type BadgeProps,
 } from "./components/badge/index.js";
+export { BarChart, type BarChartProps } from "./components/bar-chart/index.js";
 export {
   Breadcrumb,
   BreadcrumbEllipsis,
@@ -126,11 +148,22 @@ export {
   CardTitle,
   type CardTitleProps,
 } from "./components/card/index.js";
+export {
+  Carousel,
+  CarouselDots,
+  CarouselNext,
+  CarouselPrevious,
+  CarouselSlide,
+  CarouselViewport,
+  type CarouselDotsProps,
+  type CarouselProps,
+} from "./components/carousel/index.js";
 export { Checkbox, type CheckboxProps } from "./components/checkbox/index.js";
 export {
   CheckboxGroup,
   type CheckboxGroupProps,
 } from "./components/checkbox-group/index.js";
+export { Code } from "./components/code/index.js";
 export {
   Collapsible,
   CollapsiblePanel,
@@ -178,6 +211,13 @@ export {
   type DataTableProps,
 } from "./components/data-table/index.js";
 export {
+  DescriptionList,
+  DescriptionListDetails,
+  DescriptionListItem,
+  DescriptionListTerm,
+  type DescriptionListProps,
+} from "./components/description-list/index.js";
+export {
   Dialog,
   DialogClose,
   DialogCloseButton,
@@ -192,6 +232,11 @@ export {
   type DialogContentProps,
   type DialogProps,
 } from "./components/dialog/index.js";
+export {
+  DonutChart,
+  type DonutChartProps,
+  type DonutChartSegment,
+} from "./components/donut-chart/index.js";
 export {
   Drawer,
   DrawerClose,
@@ -221,6 +266,8 @@ export {
   EmptyStateDescription,
   EmptyStateIcon,
   EmptyStateTitle,
+  emptyStateIconVariants,
+  type EmptyStateIconProps,
   type EmptyStateTitleProps,
 } from "./components/empty-state/index.js";
 export {
@@ -235,6 +282,12 @@ export {
   FieldsetLegend,
   type FieldsetProps,
 } from "./components/fieldset/index.js";
+export {
+  FileUpload,
+  type FileRejection,
+  type FileRejectionReason,
+  type FileUploadProps,
+} from "./components/file-upload/index.js";
 export { Form, type FormProps } from "./components/form/index.js";
 export {
   Input,
@@ -242,6 +295,10 @@ export {
   type InputProps,
 } from "./components/input/index.js";
 export { Kbd, KbdGroup } from "./components/kbd/index.js";
+export {
+  LineChart,
+  type LineChartProps,
+} from "./components/line-chart/index.js";
 export {
   Menubar,
   MenubarTrigger,
@@ -293,7 +350,9 @@ export {
 export { Progress, type ProgressProps } from "./components/progress/index.js";
 export {
   Radio,
+  RadioCard,
   RadioGroup,
+  type RadioCardProps,
   type RadioGroupProps,
   type RadioProps,
 } from "./components/radio/index.js";
@@ -325,10 +384,31 @@ export {
   type SliderProps,
 } from "./components/slider/index.js";
 export {
+  Sparkline,
+  type SparklineProps,
+} from "./components/sparkline/index.js";
+export {
   Spinner,
   spinnerVariants,
   type SpinnerProps,
 } from "./components/spinner/index.js";
+export {
+  Stat,
+  StatChange,
+  StatDescription,
+  StatLabel,
+  StatValue,
+  statChangeVariants,
+  type StatChangeProps,
+} from "./components/stat/index.js";
+export {
+  Stepper,
+  StepperDescription,
+  StepperItem,
+  StepperTitle,
+  type StepperItemProps,
+  type StepperProps,
+} from "./components/stepper/index.js";
 export { Switch, type SwitchProps } from "./components/switch/index.js";
 export {
   Table,
@@ -346,6 +426,7 @@ export {
   TabsList,
   TabsPanel,
   TabsTab,
+  type TabsListProps,
   type TabsProps,
 } from "./components/tabs/index.js";
 export {
@@ -353,6 +434,15 @@ export {
   textareaVariants,
   type TextareaProps,
 } from "./components/textarea/index.js";
+export {
+  Timeline,
+  TimelineDescription,
+  TimelineItem,
+  TimelineTime,
+  TimelineTitle,
+  timelineMarkerVariants,
+  type TimelineItemProps,
+} from "./components/timeline/index.js";
 export {
   createToastManager,
   ToastAction,
@@ -393,3 +483,8 @@ export {
   type TooltipContentProps,
   type TooltipProps,
 } from "./components/tooltip/index.js";
+export { Calendar, type CalendarProps } from "./components/calendar/index.js";
+export {
+  DatePicker,
+  type DatePickerProps,
+} from "./components/date-picker/index.js";

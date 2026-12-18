@@ -47,7 +47,7 @@ export function Meter({ className, label, showValue, ...props }: MeterProps) {
           {label ? (
             <BaseMeter.Label
               data-slot="meter-label"
-              className="font-medium text-fg"
+              className="font-(--ui-font-weight-medium) text-fg"
             >
               {label}
             </BaseMeter.Label>

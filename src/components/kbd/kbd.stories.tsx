@@ -33,12 +33,11 @@ export const Shortcut: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * A real `<kbd>`, in the host's typeface rather than the browser's monospace default.
  */
 export const IsAKbdInTheHostTypeface: Story = {
-  tags: ["!autodocs"],
   render: () => (
     <p data-testid="host" style={{ fontFamily: "Georgia, serif" }}>
       Press <Kbd>Esc</Kbd>
@@ -54,19 +53,6 @@ export const IsAKbdInTheHostTypeface: Story = {
 };
 
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          "    <Kbd>Esc</Kbd>",
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <ThemeMatrixGrid>
       {(brand, scheme) => <Kbd>{`${scheme} ${brand}`}</Kbd>}

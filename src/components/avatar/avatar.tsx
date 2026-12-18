@@ -93,7 +93,7 @@ export function AvatarGroup({
       className={cn(
         /* The ring is what separates one avatar from the one it overlaps; without it
            the stack reads as a single blob at small sizes. */
-        "flex items-center [&_[data-slot=avatar]]:ring-2 [&_[data-slot=avatar]]:ring-surface",
+        "flex items-center [&_[data-slot=avatar]]:ring-(length:--ui-border-width-thick) [&_[data-slot=avatar]]:ring-surface",
         /* Tailwind v4 compiles `space-x-*` to `margin-inline-*`, so the overlap already
            follows the reading direction. Do not add `rtl:space-x-reverse`: it moves the
            negative margin to the start edge and pushes the first avatar out of the group. */
@@ -106,7 +106,7 @@ export function AvatarGroup({
       {overflow > 0 ? (
         <span
           data-slot="avatar-group-overflow"
-          className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-medium text-muted-fg tabular-nums ring-2 ring-surface"
+          className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-(--ui-font-weight-medium) text-muted-fg tabular-nums ring-(length:--ui-border-width-thick) ring-surface"
         >
           +{overflow}
         </span>
@@ -124,7 +124,7 @@ export function AvatarFallback({
     <BaseAvatar.Fallback
       data-slot="avatar-fallback"
       className={cn(
-        "flex size-full items-center justify-center text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-medium text-muted-fg",
+        "flex size-full items-center justify-center text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-(--ui-font-weight-medium) text-muted-fg",
         className,
       )}
       {...props}

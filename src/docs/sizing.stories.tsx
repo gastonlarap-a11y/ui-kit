@@ -122,18 +122,6 @@ function Row({
 }
 
 export const Scale: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<Input size="sm" />',
-          '<SelectTrigger size="sm" />',
-          '<Toggle size="sm" />',
-          '<Button size="sm">Save</Button>',
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <Card>
       <CardContent className="@container flex flex-col gap-6">
@@ -146,12 +134,11 @@ export const Scale: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * Every control of a given size is the same height, and that height is the documented one.
  */
 export const ControlsOfOneSizeAlign: Story = {
-  tags: ["!autodocs"],
   render: Scale.render,
   play: async ({ canvasElement }) => {
     const mismatches: string[] = [];
@@ -189,7 +176,7 @@ export const ControlsOfOneSizeAlign: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * `Toolbar` is the one place in the kit where the scale is honoured without a `size` prop.
  * Its items read the `sm` step (`h-(--ui-control-height-sm)`) and take no `size`,
@@ -203,7 +190,6 @@ export const ControlsOfOneSizeAlign: Story = {
  * only thing that actually has to hold: they sit next to each other, so they must line up.
  */
 export const ToolbarItemsAreFixedAtSmall: Story = {
-  tags: ["!autodocs"],
   render: () => (
     <Toolbar aria-label="Text formatting">
       <ToolbarButton>Bold</ToolbarButton>
@@ -251,7 +237,7 @@ const COMPACT: Record<(typeof SIZES)[number], number> = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * The heights are `--ui-control-height-sm|md|lg`, not classes, so a host can restate them
  * once for its own density. This proves the restatement reaches every control that has to
@@ -259,7 +245,6 @@ const COMPACT: Record<(typeof SIZES)[number], number> = {
  * control that went back to a hard-coded `h-9` would be the one left standing tall.
  */
 export const RestatedScaleMovesEveryControl: Story = {
-  tags: ["!autodocs"],
   render: () => (
     <div
       className="flex flex-col gap-4"

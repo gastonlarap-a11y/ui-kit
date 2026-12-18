@@ -48,7 +48,7 @@ export function DialogClose(props: ComponentProps<typeof BaseDialog.Close>) {
 
 export const dialogContentVariants = tv({
   base: [
-    "relative flex w-full flex-col gap-4 rounded-(--ui-radius-lg) border border-border bg-surface-overlay p-6 text-fg shadow-(--ui-shadow-lg)",
+    "relative flex w-full flex-col gap-(--ui-surface-gap) rounded-(--ui-radius-lg) border-(length:--ui-border-width) border-border bg-surface-overlay p-(--ui-surface-padding) text-fg shadow-(--ui-shadow-lg) backdrop-filter-(--ui-overlay-backdrop)",
     "transition-[opacity,transform] duration-(--ui-duration-base) ease-(--ui-ease-out)",
     "data-ending-style:scale-95 data-ending-style:opacity-0",
     "data-starting-style:scale-95 data-starting-style:opacity-0",
@@ -97,6 +97,11 @@ export interface DialogContentProps
     ComponentProps<typeof BaseDialog.Popup>,
     VariantProps<typeof dialogContentVariants> {
   /**
+   * The widest the dialog gets, one `--ui-dialog-width-*` property per step. On a
+   * narrower screen every step takes the width there is.
+   */
+  size?: VariantProps<typeof dialogContentVariants>["size"];
+  /**
    * Props for the full-screen backdrop behind the dialog: a different scrim, or a data
    * attribute the host reads.
    */
@@ -135,7 +140,7 @@ export function DialogContent({
         data-slot="dialog-backdrop"
         {...backdropProps}
         className={cn(
-          "fixed inset-0 bg-scrim",
+          "fixed inset-0 bg-scrim backdrop-filter-(--ui-scrim-backdrop)",
           "transition-opacity duration-(--ui-duration-base) ease-(--ui-ease-out)",
           "data-ending-style:opacity-0 data-starting-style:opacity-0",
           backdropClassName,
@@ -151,10 +156,12 @@ export function DialogContent({
       >
         <BaseDialog.Popup
           data-slot="dialog-content"
-          className={dialogContentVariants({
-            size,
-            className: typeof className === "string" ? className : undefined,
-          })}
+          // Through `cn`, not through the variants' own merge: `cn` is the one that
+          // knows a `backdrop-blur-*` passed here replaces the kit's backdrop filter.
+          className={cn(
+            dialogContentVariants({ size }),
+            typeof className === "string" ? className : undefined,
+          )}
           {...props}
         >
           {children}
@@ -220,12 +227,12 @@ export function DialogCloseButton({
       className={cn(
         "absolute end-4 top-4 inline-flex size-8 items-center justify-center rounded-(--ui-radius-md) text-fg-muted",
         "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) hover:bg-muted hover:text-fg",
-        "outline-none focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
+        "outline-none focus-visible:outline-(length:--ui-focus-ring-width) focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
         typeof className === "string" ? className : undefined,
       )}
       {...props}
     >
-      <XIcon aria-hidden className="size-4" />
+      <XIcon aria-hidden className="size-(--ui-icon-size)" />
     </BaseDialog.Close>
   );
 }
@@ -238,7 +245,7 @@ export function DialogTitle({
     <BaseDialog.Title
       data-slot="dialog-title"
       className={cn(
-        "text-(length:--ui-text-lg) leading-none font-semibold tracking-(--ui-text-lg--letter-spacing)",
+        "text-(length:--ui-text-lg) leading-none font-(--ui-font-weight-semibold) tracking-(--ui-text-lg--letter-spacing)",
         className,
       )}
       {...props}

@@ -80,7 +80,7 @@ export function AutocompleteInput({
         aria-label={clearLabel}
         className={cn(iconButtonClasses)}
       >
-        <XIcon className="size-4" />
+        <XIcon className="size-(--ui-icon-size)" />
       </BaseAutocomplete.Clear>
     </BaseAutocomplete.InputGroup>
   );

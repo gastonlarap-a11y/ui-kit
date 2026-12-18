@@ -83,9 +83,8 @@ export const ServerErrors: Story = {
   render: () => <ServerValidated />,
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const ServerErrorLandsOnItsField: Story = {
-  tags: ["!autodocs"],
   render: () => <ServerValidated />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -104,9 +103,8 @@ export const ServerErrorLandsOnItsField: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const ServerErrorClearsOnResubmit: Story = {
-  tags: ["!autodocs"],
   render: () => <ServerValidated />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -131,9 +129,8 @@ export const ServerErrorClearsOnResubmit: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const NativeValidationStillRuns: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -157,23 +154,6 @@ const BRANDS = ["blue", "green", "purple"] as const;
  * part worth auditing — danger on surface is the tightest pair in the palette.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          'import { Form, Field, FieldLabel, FieldError, Input } from "@galarap/ui";',
-          "",
-          "<Form errors={errors} onFormSubmit={save}>",
-          '  <Field name="email">',
-          "    <FieldLabel>Work email</FieldLabel>",
-          '    <Input type="email" />',
-          "    <FieldError />",
-          "  </Field>",
-          "</Form>",
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <div className="flex flex-col gap-3">
       {(["light", "dark"] as const).map((scheme) => (

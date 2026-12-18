@@ -145,7 +145,7 @@ export function ToastRoot({
     <BaseToast.Root
       data-slot="toast"
       className={cn(
-        "relative flex flex-col gap-1 rounded-(--ui-radius-lg) border border-border bg-surface-overlay p-4 text-fg shadow-(--ui-shadow-lg)",
+        "relative flex flex-col gap-1 rounded-(--ui-radius-lg) border-(length:--ui-border-width) border-border bg-surface-overlay p-(--ui-popover-padding) text-fg shadow-(--ui-shadow-lg) backdrop-filter-(--ui-overlay-backdrop)",
         "transition-[opacity,transform] duration-(--ui-duration-base) ease-(--ui-ease-out)",
         "data-ending-style:opacity-0 data-starting-style:opacity-0",
         /* Slides in from the edge the viewport is pinned to. `translate-x` is a physical
@@ -184,7 +184,7 @@ export function ToastTitle({
     <BaseToast.Title
       data-slot="toast-title"
       className={cn(
-        "text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-semibold",
+        "text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-(--ui-font-weight-semibold)",
         className,
       )}
       {...props}
@@ -218,8 +218,8 @@ export function ToastAction({
     <BaseToast.Action
       data-slot="toast-action"
       className={cn(
-        "self-start rounded-(--ui-radius-sm) text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-medium text-accent hover:underline",
-        "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
+        "self-start rounded-(--ui-radius-sm) text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-(--ui-font-weight-medium) text-accent hover:underline",
+        "focus-visible:outline-(length:--ui-focus-ring-width) focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
         className,
       )}
       {...props}
@@ -243,7 +243,7 @@ export function ToastClose({
       aria-label="Close"
       className={cn(
         "absolute inset-e-2 top-2 rounded-(--ui-radius-sm) px-1.5 text-(length:--ui-text-lg) leading-none tracking-(--ui-text-lg--letter-spacing) text-fg-muted",
-        "hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
+        "hover:text-fg focus-visible:outline-(length:--ui-focus-ring-width) focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
         className,
       )}
       {...props}

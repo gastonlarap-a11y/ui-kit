@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@import "@galarap/ui/tokens.css";
+@source "../node_modules/@galarap/ui/dist";
+
+/* After the import, so it wins on order. */
+:root {
+  /* Colour: point the kit at your own palette. */
+  --ui-canvas: var(--app-background);
+  --ui-surface: var(--app-surface);
+  --ui-surface-overlay: var(--app-surface-raised);
+  --ui-fg: var(--app-text);
+  --ui-fg-muted: var(--app-text-muted);
+  --ui-border: var(--app-border);
+  --ui-accent: var(--app-accent);
+  --ui-accent-fg: var(--app-on-accent);
+
+  /* Scale: a denser application restates it, and every control follows. */
+  --ui-control-height-sm: 28px;
+  --ui-control-height-md: 32px;
+  --ui-radius-md: 6px;
+  --ui-text-sm: 13px;
+  --ui-text-sm--line-height: 20px;
+}

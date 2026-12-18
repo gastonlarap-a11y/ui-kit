@@ -24,7 +24,7 @@ export function Card({ className, ...props }: DivProps) {
     <div
       data-slot="card"
       className={cn(
-        "flex flex-col gap-4 rounded-(--ui-radius-lg) border border-border bg-surface p-6 text-fg shadow-(--ui-shadow-sm)",
+        "flex flex-col gap-(--ui-surface-gap) rounded-(--ui-radius-lg) border-(length:--ui-border-width) border-border bg-surface p-(--ui-surface-padding) text-fg shadow-(--ui-shadow-sm)",
         className,
       )}
       {...props}
@@ -59,7 +59,7 @@ export function CardTitle({ level = 3, className, ...props }: CardTitleProps) {
     <Heading
       data-slot="card-title"
       className={cn(
-        "text-(length:--ui-text-base) leading-none font-semibold",
+        "text-(length:--ui-text-base) leading-none font-(--ui-font-weight-semibold)",
         className,
       )}
       {...props}

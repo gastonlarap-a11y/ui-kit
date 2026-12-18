@@ -73,7 +73,6 @@ export const Default: Story = {
 };
 
 export const ExposesRowsAndColumns: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -89,14 +88,13 @@ export const ExposesRowsAndColumns: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * A table wider than its container scrolls inside its own box, and so does everything
  * in it — including a visually hidden header, which is `position: absolute` and used to
  * escape the box and widen the whole page.
  */
 export const HiddenTextStaysInsideTheScrollBox: Story = {
-  tags: ["!autodocs"],
   render: () => (
     <div className="w-40">
       <Table className="min-w-[160rem]">
@@ -199,19 +197,6 @@ export const WideTableScrollsFromTheKeyboard: Story = {
  * being readable as rows at all, which no amount of correct markup compensates for.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          "    <Table>…</Table>",
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <ThemeMatrixGrid>
       {(brand, scheme) => (

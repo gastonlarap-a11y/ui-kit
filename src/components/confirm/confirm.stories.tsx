@@ -51,9 +51,8 @@ export const Default: Story = {
   ),
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const ConfirmingResolvesTrue: Story = {
-  tags: ["!autodocs"],
   render: () => (
     <ConfirmProvider>
       <DeleteButton />
@@ -77,9 +76,8 @@ export const ConfirmingResolvesTrue: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const CancellingResolvesFalse: Story = {
-  tags: ["!autodocs"],
   render: () => (
     <ConfirmProvider>
       <DeleteButton />
@@ -102,13 +100,12 @@ export const CancellingResolvesFalse: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * Escape must settle the promise too. If it only closed the dialog, the caller would
  * await forever.
  */
 export const EscapeResolvesFalse: Story = {
-  tags: ["!autodocs"],
   render: () => (
     <ConfirmProvider>
       <DeleteButton />
@@ -130,12 +127,11 @@ export const EscapeResolvesFalse: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * Asking a second question while one is open must not strand the first promise.
  */
 export const ASecondQuestionDeclinesTheFirst: Story = {
-  tags: ["!autodocs"],
   render: () => (
     <ConfirmProvider>
       <TwoQuestions />
@@ -166,20 +162,6 @@ const BRANDS = ["blue", "green", "purple"] as const;
  * as separate scoped subtrees around a single open dialog each.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          'import { ConfirmProvider, useConfirm } from "@galarap/ui";',
-          "",
-          "<ConfirmProvider>{children}</ConfirmProvider>",
-          "",
-          "const confirm = useConfirm();",
-          'await confirm({ title: "Delete this project?" });',
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <div className="flex flex-col gap-3">
       {(["light", "dark"] as const).map((scheme) => (
@@ -221,7 +203,7 @@ export const ThemeMatrix: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * Documents a real limitation rather than a feature: the dialog is portalled to the
  * body, so it resolves the theme of `<html>`, **not** the `[data-theme]` / `.dark`
@@ -233,7 +215,6 @@ export const ThemeMatrix: Story = {
  * `AGENTS.md` can go.
  */
 export const PortalledDialogFollowsTheDocumentTheme: Story = {
-  tags: ["!autodocs"],
   render: () => (
     <div className="dark">
       <div data-theme="green" className="rounded-lg bg-canvas p-4">

@@ -113,7 +113,6 @@ export const Grouped: Story = {
  * whole document rather than the story canvas.
  */
 export const OpensAndSelects: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const trigger = within(canvasElement).getByRole("combobox");
@@ -218,19 +217,6 @@ export const OpensBesideTheTrigger: Story = {
  * value is `--ui-fg`, and telling them apart is how you know a select is still empty.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          "    <Select>…</Select>",
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <ThemeMatrixGrid>
       {(brand, scheme) => (

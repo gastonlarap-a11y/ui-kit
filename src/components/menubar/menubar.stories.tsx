@@ -57,13 +57,12 @@ export const Default: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * The bar is one tab stop: the arrow keys move between its menus, and the trigger that
  * has focus opens its own menu.
  */
 export const ArrowKeysMoveBetweenMenus: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -90,19 +89,6 @@ export const ArrowKeysMoveBetweenMenus: Story = {
 
 /** Bars only; the menus are portalled and follow the document theme. */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          "    <Menubar>…</Menubar>",
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <ThemeMatrixGrid>
       {(brand, scheme) => (
