@@ -77,13 +77,12 @@ function nearest(stops: readonly number[], scrolled: number): number {
   return found;
 }
 
-/** Without `scrollend`, a scroll is over when no scroll event came for this long. */
+/**
+ * A scroll is over when no scroll event came for this long. Not when `scrollend` says
+ * so: Firefox 162 delivers the one of a move that has just rested after the next move
+ * began, and it would release that one's destination half way there.
+ */
 const SETTLE_MS = 150;
-
-/** A function, so the check does not narrow `window` away where the type says it is there. */
-function hasScrollEnd(): boolean {
-  return "onscrollend" in window;
-}
 
 /**
  * The behaviour of `Carousel`, with no markup: which stop the scrolling element rests
@@ -134,7 +133,6 @@ export function useCarousel({
   useEffect(() => {
     if (!viewport) return;
     const element = viewport;
-    const settles = hasScrollEnd();
 
     function follow() {
       const stops = stopsOf(element);
@@ -150,10 +148,8 @@ export function useCarousel({
       follow();
     }
     function onScroll() {
-      if (!settles) {
-        window.clearTimeout(settle.current);
-        settle.current = window.setTimeout(rest, SETTLE_MS);
-      }
+      window.clearTimeout(settle.current);
+      settle.current = window.setTimeout(rest, SETTLE_MS);
       follow();
     }
     // A hand on the track takes over from a move that was under way.
@@ -173,7 +169,6 @@ export function useCarousel({
     follow();
 
     element.addEventListener("scroll", onScroll, { passive: true });
-    element.addEventListener("scrollend", rest);
     element.addEventListener("wheel", takeOver, { passive: true });
     element.addEventListener("touchstart", takeOver, { passive: true });
     element.addEventListener("pointerdown", takeOver);
@@ -186,7 +181,6 @@ export function useCarousel({
     return () => {
       window.clearTimeout(settle.current);
       element.removeEventListener("scroll", onScroll);
-      element.removeEventListener("scrollend", rest);
       element.removeEventListener("wheel", takeOver);
       element.removeEventListener("touchstart", takeOver);
       element.removeEventListener("pointerdown", takeOver);
@@ -205,12 +199,11 @@ export function useCarousel({
       // Already there: no scroll will follow to say the move is over.
       if (Math.abs(stop - Math.abs(viewport.scrollLeft)) > 1) {
         heading.current = target;
-        if (!hasScrollEnd()) {
-          window.clearTimeout(settle.current);
-          settle.current = window.setTimeout(() => {
-            heading.current = null;
-          }, SETTLE_MS);
-        }
+        // Released here if no scroll follows at all; every scroll event puts it off.
+        window.clearTimeout(settle.current);
+        settle.current = window.setTimeout(() => {
+          heading.current = null;
+        }, SETTLE_MS);
       }
       show(target, stops.length);
       viewport.scrollTo({ left: isRtl(viewport) ? -stop : stop });

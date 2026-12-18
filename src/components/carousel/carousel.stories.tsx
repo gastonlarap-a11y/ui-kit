@@ -96,6 +96,16 @@ const restsAt = (viewport: HTMLElement, distance: number) =>
     { timeout: 4000 },
   );
 
+/**
+ * Where the viewport is, to the pixel the hook itself counts as "at a stop"
+ * (`use-carousel.ts`). Not to the fraction: Firefox 162 rests a smooth scroll at 599.67
+ * of 600, one run in four.
+ */
+const isAt = (viewport: HTMLElement, distance: number) =>
+  expect(
+    Math.abs(Math.abs(viewport.scrollLeft) - distance),
+  ).toBeLessThanOrEqual(1);
+
 export const Default: Story = {
   args: { onIndexChange: fn() },
   play: async ({ canvasElement, args }) => {
@@ -200,6 +210,32 @@ export const KeyboardMovesIt: Story = {
 };
 
 /**
+ * Behaviour check, not a usage example.
+ *
+ * A `scrollend` can arrive late: Firefox 162 delivers the one of a move that has just
+ * rested after the next key was already pressed. It says nothing about the move under
+ * way, so the stops that one passes are still not reported — the dots would run back
+ * to where the viewport is and forward again.
+ */
+export const ALateScrollEndIsNotTheEndOfThisMove: Story = {
+  args: { onIndexChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const { viewport, dots, current } = parts(canvasElement);
+    await waitFor(() => expect(dots()).toHaveLength(4));
+
+    await userEvent.tab();
+    await userEvent.keyboard("{End}");
+    viewport.dispatchEvent(new Event("scrollend"));
+    await expect(current()).toBe(3);
+    await restsAt(viewport, viewport.clientWidth * 3);
+    await expect(current()).toBe(3);
+    await expect(
+      (args.onIndexChange as ReturnType<typeof fn>).mock.calls,
+    ).toEqual([[3]]);
+  },
+};
+
+/**
  * A swipe, a wheel or a trackpad scrolls the viewport itself, with no button involved:
  * the dots, the buttons and the announcement follow the scroll.
  */
@@ -223,7 +259,7 @@ export const StartsWhereItIsTold: Story = {
     const { viewport, status, dots, current } = parts(canvasElement);
     await waitFor(() => expect(dots()).toHaveLength(4));
     await expect(current()).toBe(2);
-    await expect(viewport.scrollLeft).toBe(viewport.clientWidth * 2);
+    await isAt(viewport, viewport.clientWidth * 2);
     await expect(args.onIndexChange).not.toHaveBeenCalled();
     await expect(status).toBeEmptyDOMElement();
   },
@@ -251,9 +287,7 @@ export const SeveralInView: Story = {
       await expect(current()).toBe(stop);
     }
     await expect(next).toHaveAttribute("aria-disabled", "true");
-    await expect(viewport.scrollLeft).toBe(
-      viewport.scrollWidth - viewport.clientWidth,
-    );
+    await isAt(viewport, viewport.scrollWidth - viewport.clientWidth);
   },
 };
 
