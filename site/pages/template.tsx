@@ -1,5 +1,6 @@
 import {
   buttonVariants,
+  Code,
   PageHeader,
   PageHeaderActions,
   PageHeaderContent,
@@ -121,7 +122,7 @@ export function TemplatePage({ template }: { template: ContentEntry }) {
       </PageHeader>
 
       <Prose>
-        <p>{t.intro(<code>@galarap/ui</code>)}</p>
+        <p>{t.intro(<Code>@galarap/ui</Code>)}</p>
       </Prose>
 
       <Tabs defaultValue="preview">

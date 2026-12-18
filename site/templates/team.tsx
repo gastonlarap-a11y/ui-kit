@@ -11,8 +11,10 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  Code,
   ConfirmProvider,
   DataTable,
+  type DataTableColumn,
   Dialog,
   DialogClose,
   DialogCloseButton,
@@ -55,7 +57,6 @@ import {
   ToastProvider,
   useConfirm,
   useToast,
-  type DataTableColumn,
 } from "@galarap/ui";
 import { useEffect, useMemo, useState } from "react";
 
@@ -576,7 +577,7 @@ function InviteDialog({
               <FieldLabel>Email</FieldLabel>
               <Input type="email" required placeholder="name@company.com" />
               <FieldDescription>
-                Try <code>{FAILING_EMAIL}</code> to see a request fail.
+                Try <Code>{FAILING_EMAIL}</Code> to see a request fail.
               </FieldDescription>
               <FieldError match="valueMissing">Enter an email.</FieldError>
               <FieldError match="typeMismatch">

@@ -9,6 +9,7 @@ import {
   CardHeader,
   CardTitle,
   Checkbox,
+  Code,
   Field,
   FieldDescription,
   FieldError,
@@ -101,7 +102,7 @@ function DetailsStep({
           Create your account
         </CardTitle>
         <CardDescription>
-          Free for 14 days, no card needed. Try <code>{TAKEN_EMAIL}</code> to
+          Free for 14 days, no card needed. Try <Code>{TAKEN_EMAIL}</Code> to
           see an address that is already registered.
         </CardDescription>
       </CardHeader>
@@ -147,7 +148,12 @@ function DetailsStep({
             }
           >
             <FieldLabel>Password</FieldLabel>
-            <Input type="password" autoComplete="new-password" required />
+            <Input
+              type="password"
+              revealable
+              autoComplete="new-password"
+              required
+            />
             <FieldDescription>At least 8 characters.</FieldDescription>
             <FieldError match="valueMissing">Choose a password.</FieldError>
             <FieldError match="customError" />

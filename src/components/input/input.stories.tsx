@@ -178,6 +178,81 @@ export const ClearButtonStaysWithTheField: Story = {
   },
 };
 
+/** A password that can be looked at before it is sent. */
+export const RevealablePassword: Story = {
+  render: () => (
+    <label className="flex max-w-sm flex-col gap-1.5">
+      <span className="text-sm font-medium text-fg">Password</span>
+      <Input type="password" revealable autoComplete="current-password" />
+    </label>
+  ),
+};
+
+/**
+ * Behaviour check, not a usage example.
+ *
+ * The button shows what was typed and hides it again. It is one toggle with one name:
+ * `aria-pressed` says which way it is, and what was typed survives the switch. A field
+ * that is not a password gets no such button, whatever it is asked.
+ */
+export const RevealShowsAndHidesWhatWasTyped: Story = {
+  render: () => (
+    <div className="flex max-w-sm flex-col gap-3">
+      <label className="flex flex-col gap-1.5">
+        <span className="text-sm font-medium text-fg">Password</span>
+        <Input type="password" revealable />
+      </label>
+      <Input type="password" aria-label="Plain password" />
+      <Input type="email" revealable aria-label="Email" />
+      <Input
+        type="password"
+        revealable
+        revealLabel="Mostrar contraseña"
+        disabled
+        aria-label="Disabled password"
+      />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const field = canvas.getByLabelText("Password");
+    const reveal = canvas.getByRole("button", { name: "Show password" });
+
+    await userEvent.type(field, "correct horse");
+    await expect(field).toHaveAttribute("type", "password");
+    await expect(reveal).toHaveAttribute("aria-pressed", "false");
+
+    await userEvent.click(reveal);
+    await expect(field).toHaveAttribute("type", "text");
+    await expect(reveal).toHaveAttribute("aria-pressed", "true");
+    await expect(reveal).toHaveAccessibleName("Show password");
+    await expect(field).toHaveValue("correct horse");
+
+    // From the keyboard too: it is the next tab stop after the field.
+    field.focus();
+    await userEvent.tab();
+    await expect(reveal).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    await expect(field).toHaveAttribute("type", "password");
+    await expect(field).toHaveValue("correct horse");
+
+    // The button sits inside the field's own box, at its end.
+    const box = field
+      .closest('[data-slot="input-wrapper"]')
+      ?.getBoundingClientRect();
+    if (!box) throw new Error("the input rendered no group");
+    await expect(reveal.getBoundingClientRect().right).toBeLessThanOrEqual(
+      box.right,
+    );
+
+    // Opt-in, and only for a password; the label is the consumer's to translate.
+    await expect(canvas.getAllByRole("button")).toHaveLength(2);
+    await expect(
+      canvas.getByRole("button", { name: "Mostrar contraseña" }),
+    ).toBeDisabled();
+  },
+};
+
 /** Behaviour check, not a usage example. */
 export const ClearEmptiesAndThenHidesItself: Story = {
   render: () => <Clearable />,

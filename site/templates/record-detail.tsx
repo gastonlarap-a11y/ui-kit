@@ -16,6 +16,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  Code,
   ConfirmProvider,
   DescriptionList,
   DescriptionListDetails,
@@ -584,7 +585,7 @@ function CustomerId({ id }: { id: string }) {
 
   return (
     <span className="flex flex-wrap items-center gap-2">
-      <code className="font-mono text-(length:--ui-text-xs)">{id}</code>
+      <Code>{id}</Code>
       <Button
         variant="ghost"
         size="sm"

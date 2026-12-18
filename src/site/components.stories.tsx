@@ -40,6 +40,7 @@ export const Card = page("card");
 export const Carousel = page("carousel");
 export const Checkbox = page("checkbox");
 export const CheckboxGroup = page("checkbox-group");
+export const Code = page("code");
 export const Collapsible = page("collapsible");
 export const Combobox = page("combobox");
 export const CommandMenu = page("command-menu");

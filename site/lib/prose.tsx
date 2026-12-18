@@ -1,4 +1,4 @@
-import { cn } from "@galarap/ui";
+import { cn, Code } from "@galarap/ui";
 import type { HTMLAttributes, ReactNode } from "react";
 
 import { Link } from "./router.js";
@@ -11,20 +11,8 @@ import { Link } from "./router.js";
 
 const INLINE = /(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g;
 
-export function Code({ className, ...props }: HTMLAttributes<HTMLElement>) {
-  return (
-    <code
-      // An island of its own direction: `"@galarap/ui"` keeps its quotes where they are
-      // inside a right-to-left sentence.
-      dir="ltr"
-      className={cn(
-        "rounded-(--ui-radius-sm) bg-muted px-1.5 py-0.5 font-mono text-[0.875em] text-muted-fg",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+/** A word of code in a sentence: the kit's own, which the site's copy became. */
+export { Code };
 
 const linkClasses =
   "font-medium text-fg underline decoration-border-strong underline-offset-4 hover:decoration-fg rounded-(--ui-radius-sm) outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid";

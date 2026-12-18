@@ -38,6 +38,16 @@ export const buttonVariants = tv({
         "bg-success text-success-fg shadow-(--ui-control-shadow) hover:opacity-(--ui-hover-opacity)",
       warning:
         "bg-warning text-warning-fg shadow-(--ui-control-shadow) hover:opacity-(--ui-hover-opacity)",
+      /**
+       * An action that reads as a link: "Forgot your password?", "Show", "Undo". Still a
+       * `<button>` — it does something; what goes somewhere is an `<a>`. Underlined at
+       * rest, as the kit's other inline link is, because colour alone does not tell it
+       * from the words around it (SC 1.4.1); the accent as ink is measured on surface
+       * and on canvas in `Guides/Tokens`. It keeps the height of its `size`, so it lines
+       * up in a row of controls and stays a 24px target; inside a sentence, pass
+       * `className="h-auto px-0"`.
+       */
+      link: "text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent",
     },
     /**
      * Height first: `sm`/`md`/`lg` are 32/36/44px, the same three steps `Input`,
@@ -71,8 +81,9 @@ export interface ButtonProps
   /**
    * Visual weight. `solid` for the one primary action on the screen, `outline` and
    * `ghost` for secondary ones, `danger` for destructive actions, `danger-ghost` for a
-   * destructive action that is not the point of the screen, and `success` / `warning`
-   * for an action whose outcome has a colour of its own.
+   * destructive action that is not the point of the screen, `success` / `warning` for
+   * an action whose outcome has a colour of its own, and `link` for one that reads as
+   * a link in a row or inside a sentence.
    */
   variant?: VariantProps<typeof buttonVariants>["variant"];
   /**
@@ -109,6 +120,7 @@ export interface ButtonProps
  * <Button variant="danger-ghost" size="icon-sm" aria-label="Delete row">
  *   <TrashIcon aria-hidden />
  * </Button>
+ * <Button variant="link" onClick={resend}>Send the code again</Button>
  * <a className={buttonVariants({ variant: "outline" })} href="/docs">Docs</a>
  */
 export function Button({

@@ -13,7 +13,7 @@ import {
   PageHeaderContent,
   PageHeaderDescription,
   PageHeaderTitle,
-  Radio,
+  RadioCard,
   RadioGroup,
   Select,
   SelectContent,
@@ -133,13 +133,9 @@ function Settings() {
               className="grid gap-3 sm:grid-cols-3"
             >
               {(["light", "dark", "system"] as const).map((theme) => (
-                <label
-                  key={theme}
-                  className="flex items-center gap-3 rounded-(--ui-radius-md) border border-border p-3 text-(length:--ui-text-sm) capitalize has-data-checked:border-accent"
-                >
-                  <Radio value={theme} />
+                <RadioCard key={theme} value={theme} className="capitalize">
                   {theme}
-                </label>
+                </RadioCard>
               ))}
             </RadioGroup>
           </Section>

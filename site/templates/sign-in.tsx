@@ -8,6 +8,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  Code,
   Field,
   FieldError,
   FieldLabel,
@@ -110,7 +111,7 @@ function CredentialsStep({
           Sign in to Acme
         </CardTitle>
         <CardDescription>
-          Use any email and the password <code>{DEMO_PASSWORD}</code>.
+          Use any email and the password <Code>{DEMO_PASSWORD}</Code>.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -149,7 +150,12 @@ function CredentialsStep({
                 Forgot password?
               </a>
             </div>
-            <Input type="password" autoComplete="current-password" required />
+            <Input
+              type="password"
+              revealable
+              autoComplete="current-password"
+              required
+            />
             <FieldError match="valueMissing">Enter your password.</FieldError>
           </Field>
           <Button type="submit" loading={pending} className="w-full">

@@ -163,6 +163,7 @@ export {
   CheckboxGroup,
   type CheckboxGroupProps,
 } from "./components/checkbox-group/index.js";
+export { Code } from "./components/code/index.js";
 export {
   Collapsible,
   CollapsiblePanel,
@@ -265,6 +266,8 @@ export {
   EmptyStateDescription,
   EmptyStateIcon,
   EmptyStateTitle,
+  emptyStateIconVariants,
+  type EmptyStateIconProps,
   type EmptyStateTitleProps,
 } from "./components/empty-state/index.js";
 export {
@@ -347,7 +350,9 @@ export {
 export { Progress, type ProgressProps } from "./components/progress/index.js";
 export {
   Radio,
+  RadioCard,
   RadioGroup,
+  type RadioCardProps,
   type RadioGroupProps,
   type RadioProps,
 } from "./components/radio/index.js";
@@ -421,6 +426,7 @@ export {
   TabsList,
   TabsPanel,
   TabsTab,
+  type TabsListProps,
   type TabsProps,
 } from "./components/tabs/index.js";
 export {

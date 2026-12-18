@@ -26,8 +26,8 @@ export const Default: Story = {};
  * the page outside the default theme.
  *
  * The page starts busy while the link is checked. A password that breaks a rule cannot
- * be saved and each rule says whether it is met; "Show" reveals both fields; two that
- * differ are refused; two that match are saved.
+ * be saved and each rule says whether it is met; each field can be shown and hidden
+ * again; two that differ are refused; two that match are saved.
  */
 export const ChoosesANewPassword: Story = {
   globals: { theme: "green", scheme: "dark" },
@@ -71,11 +71,18 @@ export const ChoosesANewPassword: Story = {
     await expect(save).toBeEnabled();
 
     await expect(password).toHaveAttribute("type", "password");
-    await userEvent.click(canvas.getByRole("button", { name: "Show" }));
+    const show = canvas.getByRole("button", { name: "Show the new password" });
+    await userEvent.click(show);
     await expect(password).toHaveAttribute("type", "text");
-    await expect(confirmation).toHaveAttribute("type", "text");
-    await userEvent.click(canvas.getByRole("button", { name: "Hide" }));
+    await expect(show).toHaveAttribute("aria-pressed", "true");
+    // Each field has its own: showing one leaves the other as it was.
+    await expect(confirmation).toHaveAttribute("type", "password");
+    await userEvent.click(show);
     await expect(password).toHaveAttribute("type", "password");
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Show the repeated password" }),
+    );
+    await expect(confirmation).toHaveAttribute("type", "text");
 
     await userEvent.type(confirmation, "abcdefgh1");
     await userEvent.click(save);

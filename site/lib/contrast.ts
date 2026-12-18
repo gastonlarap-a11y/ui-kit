@@ -96,6 +96,21 @@ export const TEXT_PAIRS: Pair[] = [
     read: "color",
     min: 4.5,
   },
+  /* The accent as ink: the `link` button and the inline link of `PreviewCard`. */
+  {
+    name: "accent text on surface",
+    sample: "text-accent",
+    against: "bg-surface",
+    read: "color",
+    min: 4.5,
+  },
+  {
+    name: "accent text on canvas",
+    sample: "text-accent",
+    against: "bg-canvas",
+    read: "color",
+    min: 4.5,
+  },
   /* `success` as ink: `StatChange` with a positive tone, on a card or on the page. */
   {
     name: "success on surface",

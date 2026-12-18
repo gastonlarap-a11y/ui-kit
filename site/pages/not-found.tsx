@@ -1,5 +1,6 @@
 import {
   buttonVariants,
+  Code,
   EmptyState,
   EmptyStateActions,
   EmptyStateDescription,
@@ -15,7 +16,7 @@ export function NotFoundPage({ path }: { path: string }) {
     <EmptyState className="py-24">
       <EmptyStateTitle level={2}>{t.title}</EmptyStateTitle>
       <EmptyStateDescription>
-        {t.body(<code dir="ltr">{path}</code>)}
+        {t.body(<Code>{path}</Code>)}
       </EmptyStateDescription>
       <EmptyStateActions>
         <Link to="/" className={buttonVariants()}>

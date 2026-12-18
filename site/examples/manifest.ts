@@ -160,6 +160,12 @@ export const EXAMPLES: Record<string, readonly ExampleEntry[]> = {
         "A glyph-only button. The square matches the height of the same step, so it lines up with text buttons in a row; the `aria-label` is what names it.",
     },
     {
+      file: "link",
+      title: "Link",
+      description:
+        "An action that reads as a link. In a row it keeps the height of its size; inside a sentence, `h-auto px-0` sets it flush with the words. What goes to another page is an `<a>`, not this.",
+    },
+    {
       file: "loading",
       title: "Loading",
     },
@@ -238,6 +244,18 @@ export const EXAMPLES: Record<string, readonly ExampleEntry[]> = {
     {
       file: "select-all",
       title: "Select all",
+    },
+  ],
+  code: [
+    {
+      file: "default",
+      title: "Default",
+    },
+    {
+      file: "in-a-sentence",
+      title: "In a sentence",
+      description:
+        "It takes the size of the words around it. For one word or one line: a block of code is your own `<pre>`.",
     },
   ],
   collapsible: [
@@ -381,6 +399,12 @@ export const EXAMPLES: Record<string, readonly ExampleEntry[]> = {
       title: "No results",
       description: "Nothing matched: name the query, and offer the way back.",
     },
+    {
+      file: "status-screen",
+      title: "Status screen",
+      description:
+        "A screen that reports how something went: `tone` tints the disc, and the title says it in words. When the state is the whole page, its title takes `level={1}`.",
+    },
   ],
   field: [
     {
@@ -442,6 +466,12 @@ export const EXAMPLES: Record<string, readonly ExampleEntry[]> = {
     {
       file: "with-clear-button",
       title: "With clear button",
+    },
+    {
+      file: "password",
+      title: "Password",
+      description:
+        "`revealable` adds a button that shows what was typed and hides it again. It is a toggle with one name, and `revealLabel` is where you translate it.",
     },
   ],
   kbd: [
@@ -602,6 +632,12 @@ export const EXAMPLES: Record<string, readonly ExampleEntry[]> = {
     {
       file: "with-disabled-option",
       title: "With disabled option",
+    },
+    {
+      file: "cards",
+      title: "Cards",
+      description:
+        "`RadioCard` is the option as a card: the whole card is the target, and what it holds names the radio. The group's `className` lays the cards out.",
     },
   ],
   "scroll-area": [
@@ -773,6 +809,12 @@ export const EXAMPLES: Record<string, readonly ExampleEntry[]> = {
     {
       file: "with-disabled-tab",
       title: "With disabled tab",
+    },
+    {
+      file: "segmented",
+      title: "Segmented",
+      description:
+        '`variant="segmented"` on the list draws a box as tall as an `md` control, with the selected tab filled: for two or three short views that sit in a row of controls.',
     },
   ],
   textarea: [

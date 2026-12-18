@@ -199,6 +199,7 @@ export const TEXT_ES: Readonly<Record<string, string>> = {
   "Icon only": "Solo icono",
   "In cards": "En tarjetas",
   "In text": "Dentro de un texto",
+  Link: "Enlace",
   Indeterminate: "Indeterminado",
   Loading: "Cargando",
   "Many pages": "Muchas páginas",
@@ -227,6 +228,23 @@ export const TEXT_ES: Readonly<Record<string, string>> = {
   "With clear button": "Con botón para limpiar",
   "With default value": "Con valor inicial",
   "With disabled option": "Con una opción deshabilitada",
+  Segmented: "Segmentado",
+  '`variant="segmented"` on the list draws a box as tall as an `md` control, with the selected tab filled: for two or three short views that sit in a row of controls.':
+    '`variant="segmented"` en la lista dibuja una caja tan alta como un control `md`, con la pestaña elegida rellena: para dos o tres vistas cortas que van en una fila de controles.',
+  "Status screen": "Pantalla de estado",
+  "A screen that reports how something went: `tone` tints the disc, and the title says it in words. When the state is the whole page, its title takes `level={1}`.":
+    "Una pantalla que informa cómo salió algo: `tone` tiñe el disco, y el título lo dice con palabras. Cuando el estado es la página entera, su título recibe `level={1}`.",
+  Cards: "Tarjetas",
+  "`RadioCard` is the option as a card: the whole card is the target, and what it holds names the radio. The group's `className` lays the cards out.":
+    "`RadioCard` es la opción como tarjeta: toda la tarjeta es el objetivo, y lo que contiene le da nombre al radio. El `className` del grupo acomoda las tarjetas.",
+  Password: "Contraseña",
+  "`revealable` adds a button that shows what was typed and hides it again. It is a toggle with one name, and `revealLabel` is where you translate it.":
+    "`revealable` agrega un botón que muestra lo escrito y lo vuelve a ocultar. Es un conmutador con un solo nombre, y `revealLabel` es donde lo traduces.",
+  "In a sentence": "Dentro de una frase",
+  "It takes the size of the words around it. For one word or one line: a block of code is your own `<pre>`.":
+    "Toma el tamaño de las palabras que lo rodean. Para una palabra o una línea: un bloque de código es tu propio `<pre>`.",
+  "A word of code inside a sentence, as a `<code>`: a file name, a command, a value to type.":
+    "Una palabra de código dentro de una frase, como un `<code>`: un nombre de archivo, un comando, un valor para escribir.",
   "With disabled tab": "Con una pestaña deshabilitada",
   "With edges": "Con primera y última",
   "With form": "Con un formulario",
@@ -252,6 +270,8 @@ export const TEXT_ES: Readonly<Record<string, string>> = {
     "Una ruta profunda resume sus niveles intermedios en puntos suspensivos.",
   "`render` swaps in your router's link. Here a plain `<a>` with a `data-router` attribute stands in for `NextLink`; the breadcrumb's slot and styling land on it.":
     "`render` pone en su lugar el enlace de tu router. Aquí un `<a>` simple con un atributo `data-router` hace de `NextLink`; el slot y los estilos del breadcrumb caen sobre él.",
+  "An action that reads as a link. In a row it keeps the height of its size; inside a sentence, `h-auto px-0` sets it flush with the words. What goes to another page is an `<a>`, not this.":
+    "Una acción que se lee como un enlace. En una fila conserva la altura de su tamaño; dentro de una frase, `h-auto px-0` la deja a ras de las palabras. Lo que lleva a otra página es un `<a>`, no esto.",
   "A glyph-only button. The square matches the height of the same step, so it lines up with text buttons in a row; the `aria-label` is what names it.":
     "Un botón que solo lleva un glifo. El cuadrado tiene la altura del mismo tamaño, así que se alinea con los botones de texto en una fila; el `aria-label` es lo que le da nombre.",
   "`CardTitle` is an `h3` by default, which suits a card inside a section with its own `h2`. A card that is itself a section of the page takes `level={2}`, so the outline never skips a level — axe's `heading-order` checks exactly that.":

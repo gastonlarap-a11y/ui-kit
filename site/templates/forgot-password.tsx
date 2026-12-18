@@ -9,6 +9,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  Code,
   Field,
   FieldError,
   FieldLabel,
@@ -76,7 +77,7 @@ export function ForgotPasswordPage({
                 </CardTitle>
                 <CardDescription>
                   Enter the email you signed up with and we will send you a
-                  link. Try <code>{FAILING_EMAIL}</code> to see a request fail.
+                  link. Try <Code>{FAILING_EMAIL}</Code> to see a request fail.
                 </CardDescription>
               </CardHeader>
               <CardContent>

@@ -146,7 +146,6 @@ export function ResetPasswordPage({
 
 function PasswordForm({ onSaved }: { onSaved: () => void }) {
   const [password, setPassword] = useState("");
-  const [shown, setShown] = useState(false);
   const [pending, setPending] = useState(false);
   const [mismatch, setMismatch] = useState(false);
   const unmet = RULES.filter((rule) => !rule.test(password));
@@ -188,20 +187,11 @@ function PasswordForm({ onSaved }: { onSaved: () => void }) {
             </Alert>
           ) : null}
           <Field name="password">
-            <div className="flex items-baseline justify-between">
-              <FieldLabel>New password</FieldLabel>
-              <Button
-                variant="ghost"
-                size="sm"
-                aria-pressed={shown}
-                className="-my-1 h-auto px-1 py-0.5 text-fg-muted"
-                onClick={() => setShown(!shown)}
-              >
-                {shown ? "Hide" : "Show"}
-              </Button>
-            </div>
+            <FieldLabel>New password</FieldLabel>
             <Input
-              type={shown ? "text" : "password"}
+              type="password"
+              revealable
+              revealLabel="Show the new password"
               autoComplete="new-password"
               required
               value={password}
@@ -234,7 +224,9 @@ function PasswordForm({ onSaved }: { onSaved: () => void }) {
           <Field name="confirmation">
             <FieldLabel>Repeat the password</FieldLabel>
             <Input
-              type={shown ? "text" : "password"}
+              type="password"
+              revealable
+              revealLabel="Show the repeated password"
               autoComplete="new-password"
               required
             />

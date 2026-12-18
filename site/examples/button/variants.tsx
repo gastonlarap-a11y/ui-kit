@@ -10,6 +10,7 @@ export function ButtonVariantsExample() {
       <Button variant="danger-ghost">Danger ghost</Button>
       <Button variant="success">Success</Button>
       <Button variant="warning">Warning</Button>
+      <Button variant="link">Link</Button>
     </div>
   );
 }

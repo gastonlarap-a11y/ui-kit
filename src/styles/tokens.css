@@ -157,6 +157,11 @@
   --ui-font-weight-medium: 500;
   --ui-font-weight-semibold: 600;
 
+  /* The monospace `Code` is set in. Not a face of the kit's: the `--font-mono` of the
+     host's own Tailwind, and the platform's when there is none. The kit declares no
+     other family — everything else inherits the host's. */
+  --ui-font-mono: var(--font-mono, ui-monospace, monospace);
+
   /* States: how far a disabled control fades, how far a filled button dims under the
      pointer, and how far a button gives when pressed. `0px` turns the last one off. */
   --ui-disabled-opacity: 0.5;

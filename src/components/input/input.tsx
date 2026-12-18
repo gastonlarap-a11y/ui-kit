@@ -1,11 +1,11 @@
 "use client";
 
 import { Input as BaseInput } from "@base-ui/react/input";
-import type { ComponentProps } from "react";
+import { useState, type ComponentProps } from "react";
 import { tv, type VariantProps } from "tailwind-variants";
 
 import { cn } from "../../lib/cn.js";
-import { XIcon } from "../../lib/icons.js";
+import { EyeIcon, EyeOffIcon, XIcon } from "../../lib/icons.js";
 
 /**
  * The visual box, which is the group rather than the field.
@@ -62,6 +62,13 @@ function fieldClasses(size: InputSize): string {
 
 type InputSize = NonNullable<VariantProps<typeof inputVariants>["size"]>;
 
+/** The buttons at the end of the field: clear, and show or hide a password. */
+const trailingButtonClasses = cn(
+  "flex size-6 shrink-0 items-center justify-center rounded-(--ui-radius-sm) text-fg-muted",
+  "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none hover:text-fg",
+  "focus-visible:outline-(length:--ui-focus-ring-width) focus-visible:outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid",
+);
+
 /**
  * `size` is omitted from the native attributes on purpose: `<input size>` is a width in
  * characters, a different thing from the kit's control scale, and leaving both would make
@@ -88,6 +95,14 @@ interface InputOwnProps
   className?: string;
   /** Accessible name of the clear button. Defaults to `"Clear"`. */
   clearLabel?: string;
+  /**
+   * On a `type="password"` field, adds a button at its end that shows what was typed
+   * and hides it again. It is a toggle: its name stays the same and `aria-pressed`
+   * says which way it is. Ignored on any other `type`.
+   */
+  revealable?: boolean;
+  /** Accessible name of that button. Defaults to `"Show password"`. */
+  revealLabel?: string;
 }
 
 /**
@@ -127,16 +142,25 @@ export type InputProps =
  * @example
  * // Clearable, which requires driving the value yourself.
  * <Input value={query} onValueChange={setQuery} onClear={() => setQuery("")} />
+ *
+ * @example
+ * // A password that can be looked at before it is sent.
+ * <Input type="password" revealable autoComplete="current-password" />
  */
 export function Input({
   className,
   size = "md",
   onClear,
   clearLabel = "Clear",
+  revealable = false,
+  revealLabel = "Show password",
+  type,
   ...props
 }: InputProps) {
   /* `value` is guaranteed by the type union whenever `onClear` is present. */
   const showClear = onClear !== undefined && props.value !== "";
+  const [revealed, setRevealed] = useState(false);
+  const canReveal = revealable && type === "password";
 
   return (
     <div
@@ -149,6 +173,7 @@ export function Input({
            forwarded here — the consumer's `className` styles the group — but resolving
            it keeps the prop's own shape intact for anyone reading the types. */
         className={fieldClasses(size)}
+        type={canReveal && revealed ? "text" : type}
         {...props}
       />
       {/* Hidden rather than disabled when empty: a clear button that is present but
@@ -162,13 +187,28 @@ export function Input({
           data-slot="input-clear"
           aria-label={clearLabel}
           onClick={onClear}
-          className={cn(
-            "flex size-6 shrink-0 items-center justify-center rounded-(--ui-radius-sm) text-fg-muted",
-            "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none hover:text-fg",
-            "focus-visible:outline-(length:--ui-focus-ring-width) focus-visible:outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid",
-          )}
+          className={trailingButtonClasses}
         >
           <XIcon className="size-(--ui-icon-size)" />
+        </button>
+      ) : null}
+      {/* A toggle with one name: "Show password", pressed or not. Renaming it on
+          every press is what makes a screen reader announce the wrong state. */}
+      {canReveal ? (
+        <button
+          type="button"
+          data-slot="input-reveal"
+          aria-label={revealLabel}
+          aria-pressed={revealed}
+          disabled={props.disabled}
+          onClick={() => setRevealed((shown) => !shown)}
+          className={trailingButtonClasses}
+        >
+          {revealed ? (
+            <EyeOffIcon className="size-(--ui-icon-size)" />
+          ) : (
+            <EyeIcon className="size-(--ui-icon-size)" />
+          )}
         </button>
       ) : null}
     </div>
