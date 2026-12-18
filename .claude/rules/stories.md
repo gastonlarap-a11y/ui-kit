@@ -68,6 +68,12 @@ example does not live in a story.
   combobox. Wait for it to leave (`await waitFor(() => expect(popup).not.toBeInTheDocument())`)
   before the story finishes. In WebKit the exit takes long enough to fail every time; in
   Chromium it failed one run in eight.
+- **A wait has five seconds and a story thirty**, set once: `asyncUtilTimeout` in
+  `.storybook/preview.tsx` and `testTimeout` in `vitest.config.ts`. A CI runner has 4
+  cores and runs the suite eight times slower than a workstation: there a popup was still
+  leaving a second after Escape, and a page of the site took 15.5 s. Do not pass a
+  `timeout` to one `waitFor` to get a story through; if the shared budget is short, that
+  is what to measure and change.
 - **`toBeVisible()` waits when what it looks at has just opened.** A dialog fades in, so
   an element inside it can be found before it can be seen:
   `await waitFor(() => expect(item).toBeVisible())`, not `expect(await findBy…).toBeVisible()`.

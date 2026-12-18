@@ -18,6 +18,10 @@ export default mergeConfig(
          time (3 of 14 full runs, measured on 18 cores). Half the cores leaves a core
          to each page; 8 of 8 runs passed, in the same minute. */
       maxWorkers: "50%",
+      /* A story's budget, twice the browser mode's default of 15 s. The stories that
+         walk a whole category of the docs site at 320 px take 4 s on a workstation and
+         took 11 to 15.5 s on the CI runner, where Firefox crossed the default twice. */
+      testTimeout: 30_000,
       projects: [
         {
           extends: true,

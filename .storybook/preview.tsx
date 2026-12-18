@@ -1,7 +1,17 @@
 import type { Decorator, Preview } from "@storybook/react-vite";
 import { useEffect, type ReactNode } from "react";
 
+import { configure } from "storybook/test";
+
 import "./storybook.css";
+
+/* How long `waitFor` and `findBy…` keep trying before they fail: five seconds, not the
+   library's one. A wait that passes is no slower, and one that fails says so four seconds
+   later. The first run of the three engines on a CI runner (4 cores, the suite eight
+   times slower than on a workstation) found a `Drawer` and the `CommandMenu` still in
+   `data-ending-style` a second after Escape, in WebKit: the frame that ends their exit
+   had not been painted yet. On a workstation they are gone in 16 ms. */
+configure({ asyncUtilTimeout: 5000 });
 
 /**
  * Theme attributes go on `<html>`, not on a wrapper element, because portalled
