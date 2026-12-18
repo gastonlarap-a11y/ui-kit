@@ -70,9 +70,8 @@ export const Vertical: Story = {
   ),
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const SingleChoiceReplacesTheSelection: Story = {
-  tags: ["!autodocs"],
   args: { defaultValue: ["left"] },
   render: Default.render,
   play: async ({ canvasElement }) => {
@@ -89,9 +88,8 @@ export const SingleChoiceReplacesTheSelection: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const GroupIsOneTabStop: Story = {
-  tags: ["!autodocs"],
   args: { defaultValue: ["left"] },
   render: Default.render,
   play: async ({ canvasElement }) => {
@@ -115,19 +113,6 @@ const BRANDS = ["blue", "green", "purple"] as const;
  * combinations rather than the `blue`/`light` default alone.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          'import { ToggleGroup, Toggle } from "@galarap/ui";',
-          "",
-          '<ToggleGroup defaultValue={["left"]} aria-label="Text alignment">',
-          '  <Toggle value="left" aria-label="Align left">…</Toggle>',
-          "</ToggleGroup>",
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <div className="flex flex-col gap-3">
       {(["light", "dark"] as const).map((scheme) => (

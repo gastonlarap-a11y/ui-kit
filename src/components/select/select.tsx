@@ -36,18 +36,18 @@ export function Select(props: SelectProps) {
 
 export const selectTriggerVariants = tv({
   base: [
-    "flex w-full items-center justify-between gap-2 rounded-(--ui-radius-md) border border-border-strong bg-surface text-fg shadow-(--ui-shadow-sm)",
+    "flex w-full items-center justify-between gap-(--ui-control-gap) rounded-(--ui-radius-md) border-(length:--ui-border-width) border-border-strong bg-surface text-fg shadow-(--ui-control-shadow)",
     "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none",
-    "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
-    "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    "focus-visible:outline-(length:--ui-focus-ring-width) focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
+    "data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity)",
     "data-invalid:border-danger",
   ],
   variants: {
     /** The same 32/36/44px as `Input`, so the two line up in a form row. */
     size: {
-      sm: "h-(--ui-control-height-sm) px-3 text-(length:--ui-text-sm)/(--ui-text-sm--line-height)",
-      md: "h-(--ui-control-height-md) px-3 text-(length:--ui-text-sm)/(--ui-text-sm--line-height)",
-      lg: "h-(--ui-control-height-lg) px-4 text-(length:--ui-text-base)/(--ui-text-base--line-height)",
+      sm: "h-(--ui-control-height-sm) px-(--ui-control-padding-sm) text-(length:--ui-text-sm)/(--ui-text-sm--line-height)",
+      md: "h-(--ui-control-height-md) px-(--ui-control-padding-md) text-(length:--ui-text-sm)/(--ui-text-sm--line-height)",
+      lg: "h-(--ui-control-height-lg) px-(--ui-control-padding-lg) text-(length:--ui-text-base)/(--ui-text-base--line-height)",
     },
   },
   defaultVariants: {
@@ -59,6 +59,11 @@ export interface SelectTriggerProps
   extends
     ComponentProps<typeof BaseSelect.Trigger>,
     VariantProps<typeof selectTriggerVariants> {
+  /**
+   * Control height, one `--ui-control-height-*` property per step: the steps `Button`
+   * and `Input` use, so a select lines up beside them.
+   */
+  size?: VariantProps<typeof selectTriggerVariants>["size"];
   /** Shown while nothing is selected. */
   placeholder?: string;
 }
@@ -91,9 +96,9 @@ export function SelectTrigger({
       />
       <BaseSelect.Icon
         data-slot="select-icon"
-        className="shrink-0 text-fg-muted"
+        className="shrink-0 text-fg-muted transition-transform duration-(--ui-duration-fast) ease-(--ui-ease-out) data-popup-open:rotate-180"
       >
-        <ChevronDownIcon className="size-4" />
+        <ChevronDownIcon className="size-(--ui-icon-size)" />
       </BaseSelect.Icon>
     </BaseSelect.Trigger>
   );
@@ -172,7 +177,7 @@ export function SelectItem({ className, children, ...props }: SelectItemProps) {
         data-slot="select-item-indicator"
         className="text-accent"
       >
-        <CheckIcon className="size-4" />
+        <CheckIcon className="size-(--ui-icon-size)" />
       </BaseSelect.ItemIndicator>
     </BaseSelect.Item>
   );
@@ -190,7 +195,7 @@ export function SelectGroupLabel({
     <BaseSelect.GroupLabel
       data-slot="select-group-label"
       className={cn(
-        "px-2 py-1.5 text-(length:--ui-text-xs)/(--ui-text-xs--line-height) font-medium text-fg-muted",
+        "px-(--ui-item-padding-x) py-(--ui-item-padding-y) text-(length:--ui-text-xs)/(--ui-text-xs--line-height) font-(--ui-font-weight-medium) text-fg-muted",
         className,
       )}
       {...props}

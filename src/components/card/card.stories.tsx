@@ -86,19 +86,6 @@ export const HeadingLevel: Story = {
  * below, because a change that flattens one would leave the other passing.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          "    <Card>…</Card>",
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <ThemeMatrixGrid>
       {(brand) => (

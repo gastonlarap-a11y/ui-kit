@@ -54,7 +54,6 @@ export const WithDisabledOption: Story = {
 };
 
 export const ArrowKeysMoveBetweenOptions: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -78,19 +77,6 @@ export const ArrowKeysMoveBetweenOptions: Story = {
  * short of comparing the two computed colours catches it.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          '    <RadioGroup name="plan" defaultValue="pro">…</RadioGroup>',
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <ThemeMatrixGrid>
       {(brand, scheme) => (

@@ -39,7 +39,6 @@ export const Indeterminate: Story = {
 };
 
 export const ExposesValueToAssistiveTech: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const bar = within(canvasElement).getByRole("progressbar", {
@@ -58,19 +57,6 @@ export const ExposesValueToAssistiveTech: Story = {
  * there is no text on the bar to fall back on.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          '    <Progress label="Uploading" value={62} showValue />',
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <ThemeMatrixGrid>
       {(brand) => (

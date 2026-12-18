@@ -90,7 +90,6 @@ export const FromAPromise: Story = {
 };
 
 export const AnnouncesAndDismisses: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     await userEvent.click(
@@ -202,7 +201,6 @@ let raisedBeforeMount = false;
  * manager relays only to providers already listening, and dropped it.
  */
 export const RaisedBeforeTheProviderMounts: Story = {
-  tags: ["!autodocs"],
   render: (args) => {
     if (!raisedBeforeMount) {
       raisedBeforeMount = true;
@@ -233,19 +231,6 @@ export const RaisedBeforeTheProviderMounts: Story = {
  * indistinguishable landmarks and axe would rightly reject it.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          "    <ToastProvider>{children}</ToastProvider>",
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <ToastProvider {...args}>
       <ThemeMatrixGrid>

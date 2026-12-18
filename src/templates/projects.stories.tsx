@@ -1,8 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 
-import { ProjectsPage } from "../../.storybook/templates/projects.js";
-import source from "../../.storybook/templates/projects.tsx?raw";
+import { ProjectsPage } from "../../site/templates/projects.js";
 import { expectNoHorizontalScroll } from "../../.storybook/template-story.js";
 
 /**
@@ -12,15 +11,8 @@ import { expectNoHorizontalScroll } from "../../.storybook/template-story.js";
 const meta = {
   title: "Templates/CRUD list",
   component: ProjectsPage,
-  /* A literal, not a helper call: Storybook merges the JSDoc above into
-     `parameters.docs`, and it can only merge into an object it can see. */
   parameters: {
     layout: "fullscreen",
-    docs: {
-      /* Its own frame, so the page's `100dvh` is the frame and not the docs page. */
-      story: { inline: false, iframeHeight: 760 },
-      source: { code: source, language: "tsx" },
-    },
   },
 } satisfies Meta<typeof ProjectsPage>;
 
@@ -35,14 +27,13 @@ export const Empty: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page. Runs in the green,
+ * Behaviour check, not a usage example. Runs in the green,
  * dark document so axe audits the page outside the default theme.
  *
  * Creating refuses an empty name, then adds the row; deleting asks first, then removes
  * it.
  */
 export const CreatesAndDeletes: Story = {
-  tags: ["!autodocs"],
   globals: { theme: "green", scheme: "dark" },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -95,12 +86,11 @@ export const CreatesAndDeletes: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * The empty table shows its empty state, with the way out.
  */
 export const EmptyOffersTheFirstStep: Story = {
-  tags: ["!autodocs"],
   args: { initialProjects: [] },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -113,9 +103,8 @@ export const EmptyOffersTheFirstStep: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const FitsAPhone: Story = {
-  tags: ["!autodocs"],
   globals: { viewport: { value: "mobile1" } },
   play: async () => {
     await expectNoHorizontalScroll();

@@ -50,7 +50,7 @@ export function Slider({
           {label ? (
             <BaseSlider.Label
               data-slot="slider-label"
-              className="font-medium text-fg"
+              className="font-(--ui-font-weight-medium) text-fg"
             >
               {label}
             </BaseSlider.Label>
@@ -94,10 +94,10 @@ export function SliderThumb({
     <BaseSlider.Thumb
       data-slot="slider-thumb"
       className={cn(
-        "size-4 rounded-full border-2 border-accent bg-surface shadow-(--ui-shadow-sm)",
+        "size-4 rounded-full border-(length:--ui-border-width-thick) border-accent bg-surface shadow-(--ui-shadow-sm)",
         "transition-[box-shadow] duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none",
-        "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
-        "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        "focus-visible:outline-(length:--ui-focus-ring-width) focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
+        "data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity)",
         className,
       )}
       {...props}

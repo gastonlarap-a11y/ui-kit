@@ -7,15 +7,25 @@ paths:
 
 # Component authoring
 
-Every rule below holds for all 53 components today. Breaking one is a regression, not a
+Every rule below holds for all 65 components today. Breaking one is a regression, not a
 style preference.
 
 - **`"use client"` if and only if the file imports `@base-ui/react` or holds state.**
-  Presentational components (button, badge, card, alert, table, textarea, skeleton,
+  Presentational components (button, badge, card, alert, table, skeleton,
   pagination) stay server-renderable and must not get the banner; anything wrapping Base UI
   must, and so must anything calling `useState`/`useEffect` — a hook in `src/lib/` included.
   Receiving an `onClick` is not holding state: `Button` takes handlers and stays a server
   component, because the caller's own client boundary is what makes them work.
+- **A `data-*:` variant goes on the element that carries the attribute.** Base UI sets a
+  part's state on that part — `data-panel-open` on `Accordion.Trigger`, not on the icon
+  inside it — and a class that never matches fails nothing: `Tabs` and `Accordion` both
+  shipped an indicator that never moved. A child asks its group
+  (`group-data-panel-open/accordion-trigger:`). `Guides/States` checks every variant
+  against Base UI's own list for the part; an attribute Base UI sets without listing goes
+  into `MEASURED` there, with the version it was read on.
+- **A form control shows `invalid` on its own boundary**, in `--ui-danger`, not only on
+  the `FieldLabel`. `InvalidIsVisibleOnEveryControl` in `Guides/States` holds one invalid
+  `Field` per control; a new control joins it.
 - **Every rendered element carries `data-slot="<component>-<part>"`** (the root is just
   `<component>`). It is the documented way consumers target parts from outside, so it is
   public API — do not drop or rename one without a changeset.
@@ -57,20 +67,35 @@ style preference.
   `src/lib/`. If two atoms need to share markup or classes, the shared piece moves to
   `src/lib/` (see `popup-classes.ts`, shared by `Combobox` and `Autocomplete`, or
   `composed-class-name.ts`, shared by every trigger that takes `render`); otherwise
-  the composition happens in the consuming story. This holds for 48 of the 53 components
+  the composition happens in the consuming story. This holds for 59 of the 65 components
   — assume you are writing an atom unless you decided otherwise on purpose.
 - **A composite may compose atoms, and owes them a headless hook.** Its behaviour lives in
   `src/lib/<name>.ts` with no JSX and is exported from the barrel, so a consumer who wants
   different markup keeps the logic. `DataTable` + `useDataTable` is the exemplar, and
-  there are five: `confirm`, `data-table`, `pagination`, `app-shell`, `command-menu`. The
-  Storybook categories (`Atoms`/`Molecules`/`Organisms`) are a separate axis and do not
-  track this: `PageHeader` and `EmptyState` are `Organisms/` that import nothing.
+  there are six: `confirm`, `data-table`, `pagination`, `app-shell`, `command-menu`,
+  `date-picker`. The Storybook categories (`Atoms`/`Molecules`/`Organisms`) are a
+  separate axis and do not track this: `PageHeader` and `EmptyState` are `Organisms/`
+  that import nothing.
 - **Never impose color on a part that can be composed through `render`.** Base UI merges
   the wrapper's class string with the composed component's, `tailwind-merge` only sees the
   wrapper's, and the wrapper wins — a `danger` button inside a `Toolbar` ended up with the
   toolbar's foreground on its red background at 3.26:1. Either style nothing (as
   `DialogTrigger` does) or drop your own classes when `render` is present (as
   `ToolbarButton` does).
+- **No look literal in a component.** `border`, `outline-2`, `ring-2`, `font-medium`,
+  `disabled:opacity-50` and `active:translate-y-px` are written as their property —
+  `border-(length:--ui-border-width)`, `outline-(length:--ui-focus-ring-width)`,
+  `font-(--ui-font-weight-medium)`, `opacity-(--ui-disabled-opacity)` — and `Guides/Look`
+  fails on the literal. The padding of a control, a surface, a list item, a table cell or
+  a badge, the gap inside a control, a glyph's box and an indicator's are properties too
+  (`px-(--ui-control-padding-md)`, `p-(--ui-surface-padding)`, `size-(--ui-icon-size)`);
+  those cannot be told from layout by spelling, so `Guides/Host` measures them. See the
+  tokens rule for which is which.
 - Anything added under `src/` ships in the package: tsup builds every module there. Helpers
-  that exist only for the docs belong in `.storybook/`.
+  that exist only for the stories belong in `.storybook/`, and the documentation in
+  `site/`.
+- An `aria-label` on something that shows text must contain that text (SC 2.5.3, which
+  axe-core checks since 4.14): someone who speaks to their device says what they see.
+  Prefer naming the control from its own content — a word hidden from the eye with
+  `sr-only` still names it — and keep `aria-label` for controls that show no text at all.
 - New or changed export → add it to `src/index.ts` and write a changeset.

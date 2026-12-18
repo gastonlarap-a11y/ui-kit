@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 
-import { SearchGlyph } from "../../../.storybook/glyphs.js";
+import { SearchGlyph } from "../../../site/glyphs.js";
 import {
   expectSchemesDiffer,
   ThemeMatrixGrid,
@@ -89,41 +89,17 @@ function Example(props: Partial<CommandMenuProps>) {
 }
 
 export const Default: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          "const [open, setOpen] = useState(false);",
-          "",
-          '<Button variant="outline" onClick={() => setOpen(true)}>Search…</Button>',
-          "<CommandMenu",
-          "  open={open}",
-          "  onOpenChange={setOpen}",
-          "  groups={[",
-          "    {",
-          '      label: "Navigation",',
-          "      items: [",
-          '        { id: "settings", label: "Settings", keywords: ["preferences"], onSelect: openSettings },',
-          "      ],",
-          "    },",
-          "  ]}",
-          "/>",
-        ].join("\n"),
-      },
-    },
-  },
   render: () => <Example />,
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * ⌘K opens it with focus in the search field; typing filters by label and by keyword;
  * the first match is highlighted, so Enter runs it; running closes the menu; reopening
  * starts from the full list again.
  */
 export const FiltersAndRunsFromTheKeyboard: Story = {
-  tags: ["!autodocs"],
   render: () => <Example />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -167,13 +143,12 @@ export const FiltersAndRunsFromTheKeyboard: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * The arrow keys move the highlight and Enter runs the highlighted command; a click runs
  * one too; a disabled command is announced as disabled; a search with no match says so.
  */
 export const ArrowsClicksAndNoMatch: Story = {
-  tags: ["!autodocs"],
   render: () => <Example />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -221,13 +196,12 @@ export const ArrowsClicksAndNoMatch: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * The open menu, audited by axe in the green dark document — the popup is portalled, so
  * the document's theme is the one it shows in.
  */
 export const OpenInADarkGreenDocument: Story = {
-  tags: ["!autodocs"],
   globals: { theme: "green", scheme: "dark" },
   render: () => <Example defaultOpen />,
   play: async () => {
@@ -242,19 +216,6 @@ export const OpenInADarkGreenDocument: Story = {
  * which `OpenInADarkGreenDocument` audits. Six open menus would fight for one focus trap.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          '    <Button variant="outline">Search…</Button>',
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <ThemeMatrixGrid>
       {(brand, scheme) => (

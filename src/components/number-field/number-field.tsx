@@ -32,28 +32,29 @@ export function NumberField({ className, ...props }: NumberFieldProps) {
       <BaseNumberField.Group
         data-slot="number-field-group"
         className={cn(
-          "flex h-(--ui-control-height-md) w-full items-center overflow-hidden rounded-(--ui-radius-md) border border-border-strong bg-surface shadow-(--ui-shadow-sm)",
-          "focus-within:outline-2 focus-within:outline-offset-(--ui-focus-ring-offset) focus-within:outline-ring focus-within:outline-solid",
-          "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          "flex h-(--ui-control-height-md) w-full items-center overflow-hidden rounded-(--ui-radius-md) border-(length:--ui-border-width) border-border-strong bg-surface shadow-(--ui-control-shadow)",
+          "focus-within:outline-(length:--ui-focus-ring-width) focus-within:outline-offset-(--ui-focus-ring-offset) focus-within:outline-ring focus-within:outline-solid",
+          "data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity)",
+          "data-invalid:border-danger data-invalid:focus-within:outline-danger",
         )}
       >
         <BaseNumberField.Decrement
           data-slot="number-field-decrement"
-          className={stepperClasses("border-e")}
+          className={stepperClasses("border-e-(length:--ui-border-width)")}
         >
-          <MinusIcon className="size-4" />
+          <MinusIcon className="size-(--ui-icon-size)" />
         </BaseNumberField.Decrement>
 
         <BaseNumberField.Input
           data-slot="number-field-input"
-          className="h-full min-w-0 flex-1 bg-transparent px-3 text-center text-(length:--ui-text-sm)/(--ui-text-sm--line-height) text-fg tabular-nums outline-none"
+          className="h-full min-w-0 flex-1 bg-transparent px-(--ui-control-padding-md) text-center text-(length:--ui-text-sm)/(--ui-text-sm--line-height) text-fg tabular-nums outline-none"
         />
 
         <BaseNumberField.Increment
           data-slot="number-field-increment"
-          className={stepperClasses("border-s")}
+          className={stepperClasses("border-s-(length:--ui-border-width)")}
         >
-          <PlusIcon className="size-4" />
+          <PlusIcon className="size-(--ui-icon-size)" />
         </BaseNumberField.Increment>
       </BaseNumberField.Group>
     </BaseNumberField.Root>
@@ -70,7 +71,7 @@ function stepperClasses(side: string): string {
   return cn(
     "flex h-full w-9 shrink-0 items-center justify-center border-border text-fg-muted",
     "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) hover:bg-muted hover:text-fg",
-    "disabled:pointer-events-none disabled:opacity-50",
+    "disabled:pointer-events-none disabled:opacity-(--ui-disabled-opacity)",
     side,
   );
 }

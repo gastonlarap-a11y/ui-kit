@@ -31,7 +31,7 @@ export function Toolbar({ className, ...props }: ToolbarProps) {
     <BaseToolbar.Root
       data-slot="toolbar"
       className={cn(
-        "flex items-center gap-1 rounded-(--ui-radius-lg) border border-border bg-surface p-1",
+        "flex items-center gap-1 rounded-(--ui-radius-lg) border-(length:--ui-border-width) border-border bg-surface p-(--ui-popup-padding)",
         "data-[orientation=vertical]:flex-col",
         className,
       )}
@@ -63,9 +63,9 @@ export function ToolbarLink({
       className={composedClassName(
         props.render,
         [
-          "inline-flex h-(--ui-control-height-sm) shrink-0 items-center rounded-(--ui-radius-md) px-3 text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-medium text-fg underline-offset-4",
+          "inline-flex h-(--ui-control-height-sm) shrink-0 items-center rounded-(--ui-radius-md) px-(--ui-control-padding-sm) text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-(--ui-font-weight-medium) text-fg underline-offset-4",
           "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none hover:underline",
-          "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
+          "focus-visible:outline-(length:--ui-focus-ring-width) focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
         ],
         className,
       )}
@@ -75,10 +75,10 @@ export function ToolbarLink({
 }
 
 const toolbarItemClasses = [
-  "inline-flex h-(--ui-control-height-sm) shrink-0 items-center justify-center gap-2 rounded-(--ui-radius-md) px-3 text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-medium text-fg",
+  "inline-flex h-(--ui-control-height-sm) shrink-0 items-center justify-center gap-(--ui-control-gap) rounded-(--ui-radius-md) px-(--ui-control-padding-sm) text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-(--ui-font-weight-medium) text-fg",
   "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none hover:bg-muted",
-  "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
-  "data-disabled:pointer-events-none data-disabled:opacity-50",
+  "focus-visible:outline-(length:--ui-focus-ring-width) focus-visible:outline-solid focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
+  "data-disabled:pointer-events-none data-disabled:opacity-(--ui-disabled-opacity)",
 ];
 
 /** Groups related controls so a screen reader hears where one set ends. */

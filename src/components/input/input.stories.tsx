@@ -51,7 +51,6 @@ export const Disabled: Story = {
 };
 
 export const AcceptsTypedText: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByLabelText("Work email");
@@ -67,17 +66,6 @@ const BRANDS = ["blue", "green", "purple"] as const;
  * sits on the input surface and reads from the muted foreground.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          'import { Input } from "@galarap/ui";',
-          "",
-          "<Input value={query} onValueChange={setQuery} onClear={() => setQuery('')} />",
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <div className="flex flex-col gap-3">
       {(["light", "dark"] as const).map((scheme) => (
@@ -151,7 +139,7 @@ export const WithClearButton: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * `className` styles the group, so a width narrows the whole control and the clear button
  * stays with it. It did not: the group was pinned to `w-full` while `className` went to
@@ -160,7 +148,6 @@ export const WithClearButton: Story = {
  * correct on its own.
  */
 export const ClearButtonStaysWithTheField: Story = {
-  tags: ["!autodocs"],
   render: () => (
     <div className="w-96">
       <Input
@@ -191,9 +178,8 @@ export const ClearButtonStaysWithTheField: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const ClearEmptiesAndThenHidesItself: Story = {
-  tags: ["!autodocs"],
   render: () => <Clearable />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);

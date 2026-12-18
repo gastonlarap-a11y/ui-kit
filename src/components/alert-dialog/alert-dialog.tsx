@@ -81,7 +81,7 @@ export function AlertDialogContent({
         <BaseAlertDialog.Popup
           data-slot="alert-dialog-content"
           className={cn(
-            "flex w-full max-w-md flex-col gap-4 rounded-(--ui-radius-lg) border border-border bg-surface-overlay p-6 text-fg shadow-(--ui-shadow-lg)",
+            "flex w-full max-w-md flex-col gap-(--ui-surface-gap) rounded-(--ui-radius-lg) border-(length:--ui-border-width) border-border bg-surface-overlay p-(--ui-surface-padding) text-fg shadow-(--ui-shadow-lg)",
             "transition-[opacity,transform] duration-(--ui-duration-base) ease-(--ui-ease-out)",
             "data-ending-style:scale-95 data-ending-style:opacity-0",
             "data-starting-style:scale-95 data-starting-style:opacity-0",
@@ -104,7 +104,7 @@ export function AlertDialogTitle({
     <BaseAlertDialog.Title
       data-slot="alert-dialog-title"
       className={cn(
-        "text-(length:--ui-text-lg) leading-none font-semibold tracking-(--ui-text-lg--letter-spacing)",
+        "text-(length:--ui-text-lg) leading-none font-(--ui-font-weight-semibold) tracking-(--ui-text-lg--letter-spacing)",
         className,
       )}
       {...props}

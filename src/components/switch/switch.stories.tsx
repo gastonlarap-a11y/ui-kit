@@ -47,7 +47,6 @@ export const Disabled: Story = {
 };
 
 export const TogglesAndExposesState: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const toggle = within(canvasElement).getByRole("switch", {
@@ -67,19 +66,6 @@ export const TogglesAndExposesState: Story = {
  * light mode three near-white neutrals have to stay distinguishable from each other.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          '    <Switch name="notifications" />',
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <ThemeMatrixGrid>
       {(brand, scheme) => (

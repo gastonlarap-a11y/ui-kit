@@ -83,13 +83,12 @@ export const Dismissible: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * The Alert reports the intent and nothing else. Removing itself would make a
  * "dismissed" state impossible to remember across a re-render.
  */
 export const DismissReportsButDoesNotRemove: Story = {
-  tags: ["!autodocs"],
   args: { onDismiss: fn() },
   render: Dismissible.render,
   play: async ({ canvasElement, args }) => {
@@ -103,9 +102,8 @@ export const DismissReportsButDoesNotRemove: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const NoDismissButtonWithoutTheHandler: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     await expect(
@@ -121,19 +119,6 @@ const BRANDS = ["blue", "green", "purple"] as const;
  * sits on four different tinted surfaces, and `warning` on light is the tightest pair.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          'import { Alert, AlertTitle } from "@galarap/ui";',
-          "",
-          '<Alert variant="warning" onDismiss={hide}>',
-          "  <AlertTitle>Trial ends in 3 days</AlertTitle>",
-          "</Alert>",
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <div className="flex flex-col gap-3">
       {(["light", "dark"] as const).map((scheme) => (
@@ -191,7 +176,6 @@ export const ThemeMatrix: Story = {
 };
 
 export const SeverityChangesTheRole: Story = {
-  tags: ["!autodocs"],
   render: (args) => (
     <div className="flex flex-col gap-3">
       <Alert {...args} variant="info">

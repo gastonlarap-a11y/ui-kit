@@ -65,7 +65,7 @@ export function PageHeaderTitle({
     <h1
       data-slot="page-header-title"
       className={cn(
-        "text-(length:--ui-text-2xl)/(--ui-text-2xl--line-height) font-semibold tracking-(--ui-text-2xl--letter-spacing) text-balance",
+        "text-(length:--ui-text-2xl)/(--ui-text-2xl--line-height) font-(--ui-font-weight-semibold) tracking-(--ui-text-2xl--letter-spacing) text-balance",
         className,
       )}
       {...props}

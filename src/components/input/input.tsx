@@ -21,18 +21,21 @@ import { XIcon } from "../../lib/icons.js";
  */
 export const inputVariants = tv({
   base: [
-    "flex w-full items-center gap-1 rounded-(--ui-radius-md) border border-border-strong bg-surface text-fg shadow-(--ui-shadow-sm)",
+    "flex w-full items-center gap-1 rounded-(--ui-radius-md) border-(length:--ui-border-width) border-border-strong bg-surface text-fg shadow-(--ui-control-shadow)",
     "transition-[border-color,box-shadow] duration-(--ui-duration-fast) ease-(--ui-ease-out)",
-    "focus-within:outline-2 focus-within:outline-offset-(--ui-focus-ring-offset) focus-within:outline-ring focus-within:outline-solid",
-    "has-disabled:cursor-not-allowed has-disabled:opacity-50",
+    "focus-within:outline-(length:--ui-focus-ring-width) focus-within:outline-offset-(--ui-focus-ring-offset) focus-within:outline-ring focus-within:outline-solid",
+    "has-disabled:cursor-not-allowed has-disabled:opacity-(--ui-disabled-opacity)",
     "has-data-invalid:border-danger has-data-invalid:focus-within:outline-danger",
+    /* Outside a `Field` nothing sets `data-invalid`, and a consumer validating by hand
+       marks the field the way the platform does. */
+    "has-aria-invalid:border-danger has-aria-invalid:focus-within:outline-danger",
   ],
   variants: {
     /** 32/36/44px, matching `Button` so a search field and its action line up. */
     size: {
-      sm: "h-(--ui-control-height-sm) px-3",
-      md: "h-(--ui-control-height-md) px-3",
-      lg: "h-(--ui-control-height-lg) px-4",
+      sm: "h-(--ui-control-height-sm) px-(--ui-control-padding-sm)",
+      md: "h-(--ui-control-height-md) px-(--ui-control-padding-md)",
+      lg: "h-(--ui-control-height-lg) px-(--ui-control-padding-lg)",
     },
   },
   defaultVariants: {
@@ -69,6 +72,11 @@ interface InputOwnProps
   extends
     Omit<ComponentProps<typeof BaseInput>, "size" | "className">,
     VariantProps<typeof inputVariants> {
+  /**
+   * Control height, one `--ui-control-height-*` property per step: the same three steps
+   * `Button`, `SelectTrigger` and `Toggle` use, so controls of one size line up in a row.
+   */
+  size?: VariantProps<typeof inputVariants>["size"];
   /**
    * Styles the group — the bordered box — not the `<input>` inside it, which is
    * transparent and fills whatever the group is. Target the field itself with
@@ -157,10 +165,10 @@ export function Input({
           className={cn(
             "flex size-6 shrink-0 items-center justify-center rounded-(--ui-radius-sm) text-fg-muted",
             "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none hover:text-fg",
-            "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid",
+            "focus-visible:outline-(length:--ui-focus-ring-width) focus-visible:outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid",
           )}
         >
-          <XIcon className="size-4" />
+          <XIcon className="size-(--ui-icon-size)" />
         </button>
       ) : null}
     </div>

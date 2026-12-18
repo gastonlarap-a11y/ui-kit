@@ -101,9 +101,9 @@ export function CommandMenu({
         >
           <div
             data-slot="command-menu-search"
-            className="flex items-center gap-2 border-b border-border px-4"
+            className="flex items-center gap-2 border-b-(length:--ui-border-width) border-border px-4"
           >
-            <SearchIcon className="size-4 shrink-0 text-fg-muted" />
+            <SearchIcon className="size-(--ui-icon-size) shrink-0 text-fg-muted" />
             <BaseAutocomplete.Input
               data-slot="command-menu-input"
               aria-label={inputLabel}

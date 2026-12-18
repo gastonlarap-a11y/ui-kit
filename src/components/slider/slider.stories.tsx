@@ -65,9 +65,8 @@ export const Disabled: Story = {
   render: Default.render,
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const KeyboardSteps: Story = {
-  tags: ["!autodocs"],
   args: { showValue: true },
   render: Default.render,
   play: async ({ canvasElement }) => {
@@ -87,9 +86,8 @@ export const KeyboardSteps: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const RangeThumbsDoNotCross: Story = {
-  tags: ["!autodocs"],
   args: { label: "Price", defaultValue: [20, 22] },
   render: Range.render,
   play: async ({ canvasElement }) => {
@@ -119,17 +117,6 @@ const BRANDS = ["blue", "green", "purple"] as const;
  * combinations rather than the `blue`/`light` default alone.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          'import { Slider } from "@galarap/ui";',
-          "",
-          '<Slider label="Volume" showValue defaultValue={40} />',
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <div className="flex flex-col gap-3">
       {(["light", "dark"] as const).map((scheme) => (

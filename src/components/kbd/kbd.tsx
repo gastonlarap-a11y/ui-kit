@@ -23,7 +23,7 @@ export function Kbd({
     <kbd
       data-slot="kbd"
       className={cn(
-        "inline-flex h-5 min-w-5 items-center justify-center rounded-(--ui-radius-sm) border border-border bg-muted px-1 [font-family:inherit] text-(length:--ui-text-xs)/none font-medium text-fg-muted select-none",
+        "inline-flex h-5 min-w-5 items-center justify-center rounded-(--ui-radius-sm) border-(length:--ui-border-width) border-border bg-muted px-1 [font-family:inherit] text-(length:--ui-text-xs)/none font-(--ui-font-weight-medium) text-fg-muted select-none",
         className,
       )}
       {...props}

@@ -74,19 +74,6 @@ export const Collapsed: Story = {
  * attribute stands in for `NextLink`; the breadcrumb's slot and styling land on it.
  */
 export const WithARouterLink: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          'import NextLink from "next/link";',
-          "",
-          '<BreadcrumbLink render={<NextLink href="/projects" />}>',
-          "  Projects",
-          "</BreadcrumbLink>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <Breadcrumb {...args}>
       <BreadcrumbList>
@@ -105,14 +92,13 @@ export const WithARouterLink: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * One named landmark around an ordered list; the current page is announced as such and
  * is not a link; the separators are invisible to assistive tech, so the list has only
  * the real entries; a composed router link keeps the slot.
  */
 export const LandmarkCurrentPageAndSeparators: Story = {
-  tags: ["!autodocs"],
   render: WithARouterLink.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -132,13 +118,12 @@ export const LandmarkCurrentPageAndSeparators: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * The chevron points from parent to child, so in a right-to-left document it must point
  * the other way.
  */
 export const SeparatorMirrorsInRtl: Story = {
-  tags: ["!autodocs"],
   render: (args) => (
     <div className="flex flex-col gap-4">
       <div dir="ltr" data-testid="ltr">
@@ -163,19 +148,6 @@ export const SeparatorMirrorsInRtl: Story = {
 };
 
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          "    <Breadcrumb>…</Breadcrumb>",
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <ThemeMatrixGrid>
       {(brand, scheme) => (

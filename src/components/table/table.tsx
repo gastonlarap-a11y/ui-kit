@@ -12,6 +12,21 @@ type SectionProps = HTMLAttributes<HTMLTableSectionElement> & {
   ref?: Ref<HTMLTableSectionElement>;
 };
 
+export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
+  ref?: Ref<HTMLTableElement>;
+  /**
+   * Props for the scroll box the table sits in. A table wider than its container
+   * scrolls sideways, and when no cell holds a link or a button a keyboard user can only
+   * reach that scroll in browsers that focus scroll boxes on their own — not every
+   * browser does, and Safari does not. Give a wide table
+   * `containerProps={{ tabIndex: 0, role: "region", "aria-label": "…" }}` so it is one
+   * tab stop with a name in all of them.
+   */
+  containerProps?: HTMLAttributes<HTMLDivElement> & {
+    ref?: Ref<HTMLDivElement>;
+  };
+}
+
 /**
  * Styled wrappers around the native table elements. They add no behaviour — no sorting,
  * no virtualisation — because a real `<table>` already gives screen readers the row and
@@ -36,21 +51,6 @@ type SectionProps = HTMLAttributes<HTMLTableSectionElement> & {
  *   </TableBody>
  * </Table>
  */
-export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
-  ref?: Ref<HTMLTableElement>;
-  /**
-   * Props for the scroll box the table sits in. A table wider than its container
-   * scrolls sideways, and when no cell holds a link or a button a keyboard user can only
-   * reach that scroll in browsers that focus scroll boxes on their own — not every
-   * browser does, and Safari does not. Give a wide table
-   * `containerProps={{ tabIndex: 0, role: "region", "aria-label": "…" }}` so it is one
-   * tab stop with a name in all of them.
-   */
-  containerProps?: HTMLAttributes<HTMLDivElement> & {
-    ref?: Ref<HTMLDivElement>;
-  };
-}
-
 export function Table({ className, containerProps, ...props }: TableProps) {
   return (
     /* `relative` makes the scroll box the containing block of anything absolutely
@@ -60,7 +60,7 @@ export function Table({ className, containerProps, ...props }: TableProps) {
       {...containerProps}
       data-slot="table-container"
       className={cn(
-        "relative w-full scrollbar-thin scrollbar-thumb-border-strong scrollbar-track-transparent overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
+        "relative w-full scrollbar-thin scrollbar-thumb-border-strong scrollbar-track-transparent overflow-x-auto focus-visible:outline-(length:--ui-focus-ring-width) focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
         containerProps?.className,
       )}
     >
@@ -80,7 +80,7 @@ export function TableHeader({ className, ...props }: SectionProps) {
   return (
     <thead
       data-slot="table-header"
-      className={cn("[&_tr]:border-b", className)}
+      className={cn("[&_tr]:border-b-(length:--ui-border-width)", className)}
       {...props}
     />
   );
@@ -100,7 +100,10 @@ export function TableFooter({ className, ...props }: SectionProps) {
   return (
     <tfoot
       data-slot="table-footer"
-      className={cn("border-t border-border font-medium", className)}
+      className={cn(
+        "border-t-(length:--ui-border-width) border-border font-(--ui-font-weight-medium)",
+        className,
+      )}
       {...props}
     />
   );
@@ -114,7 +117,7 @@ export function TableRow({
     <tr
       data-slot="table-row"
       className={cn(
-        "border-b border-border transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) hover:bg-muted",
+        "border-b-(length:--ui-border-width) border-border transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) hover:bg-muted",
         className,
       )}
       {...props}
@@ -132,7 +135,7 @@ export function TableHead({
     <th
       data-slot="table-head"
       className={cn(
-        "px-3 py-2 text-start font-medium text-fg-muted",
+        "px-(--ui-cell-padding-x) py-(--ui-cell-padding-y) text-start font-(--ui-font-weight-medium) text-fg-muted",
         className,
       )}
       {...props}
@@ -149,7 +152,10 @@ export function TableCell({
   return (
     <td
       data-slot="table-cell"
-      className={cn("px-3 py-2 text-fg", className)}
+      className={cn(
+        "px-(--ui-cell-padding-x) py-(--ui-cell-padding-y) text-fg",
+        className,
+      )}
       {...props}
     />
   );

@@ -48,6 +48,11 @@ export interface DataTableProps<TRow> extends UseDataTableOptions<TRow> {
   searchLabel?: string;
   /** Renders the pagination controls. Defaults to `true`. */
   paginated?: boolean;
+  /**
+   * Accessible name of the pagination landmark. Defaults to `"Pagination"`; name it
+   * after the table when a page shows more than one, or the two cannot be told apart.
+   */
+  paginationLabel?: string;
   /** Shows the rows-per-page picker with these choices. */
   pageSizeOptions?: readonly number[];
   /** Adds the selection column and its header checkbox. */
@@ -100,6 +105,7 @@ export function DataTable<TRow>({
   searchPlaceholder = "Search…",
   searchLabel = "Search",
   paginated = true,
+  paginationLabel,
   pageSizeOptions,
   selectable = false,
   loading = false,
@@ -216,6 +222,7 @@ export function DataTable<TRow>({
         <DataTableFooter
           table={table}
           paginated={paginated}
+          paginationLabel={paginationLabel}
           pageSizeOptions={pageSizeOptions}
           selectable={selectable}
         />
@@ -257,9 +264,9 @@ function DataTableHeadCell<TRow>({
           data-slot="data-table-sort"
           onClick={onToggle}
           className={cn(
-            "-mx-1 inline-flex items-center gap-1 rounded-(--ui-radius-sm) px-1 py-0.5 font-medium",
+            "-mx-1 inline-flex items-center gap-1 rounded-(--ui-radius-sm) px-1 py-0.5 font-(--ui-font-weight-medium)",
             "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) hover:text-fg",
-            "outline-none focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
+            "outline-none focus-visible:outline-(length:--ui-focus-ring-width) focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
             column.align === "end" && "flex-row-reverse",
           )}
         >
@@ -304,6 +311,7 @@ function LoadingRows({
 interface DataTableFooterProps<TRow> {
   table: DataTableInstance<TRow>;
   paginated: boolean;
+  paginationLabel: string | undefined;
   pageSizeOptions: readonly number[] | undefined;
   selectable: boolean;
 }
@@ -311,6 +319,7 @@ interface DataTableFooterProps<TRow> {
 function DataTableFooter<TRow>({
   table,
   paginated,
+  paginationLabel,
   pageSizeOptions,
   selectable,
 }: DataTableFooterProps<TRow>) {
@@ -360,6 +369,7 @@ function DataTableFooter<TRow>({
 
       {paginated ? (
         <Pagination
+          label={paginationLabel}
           page={table.page}
           pageCount={table.pageCount}
           onPageChange={table.setPage}

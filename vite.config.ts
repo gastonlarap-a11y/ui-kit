@@ -3,14 +3,21 @@ import react from "@vitejs/plugin-react";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 
+import { highlight, kitApi } from "./site/build/plugins.js";
+
 /**
- * Only used by the development surfaces (Storybook and the Vitest browser runs).
- * The published package is built by tsup, not by Vite.
+ * Only used by the development surfaces: the docs site in `site/`, Storybook and the
+ * Vitest browser runs. The published package is built by tsup, not by Vite.
  */
 export default defineConfig({
-  plugins: [tailwindcss(), react()],
+  plugins: [
+    tailwindcss(),
+    react(),
+    highlight(),
+    kitApi(fileURLToPath(new URL(".", import.meta.url))),
+  ],
   resolve: {
-    /* The templates in `.storybook/templates/` import from `@galarap/ui`, exactly as an
+    /* The docs site in `site/` imports from `@galarap/ui`, exactly as an
        application would, so the code shown for copying is the code that runs. Only the
        bare name is aliased: `@galarap/ui/tokens.css` keeps resolving normally. */
     alias: [

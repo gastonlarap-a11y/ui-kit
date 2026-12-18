@@ -1,76 +1,7 @@
-import { DocsContainer } from "@storybook/addon-docs/blocks";
 import type { Decorator, Preview } from "@storybook/react-vite";
-import {
-  useEffect,
-  useState,
-  type ComponentProps,
-  type ReactNode,
-} from "react";
+import { useEffect, type ReactNode } from "react";
 
-import * as kit from "../src/index.js";
-import { docsDark, docsLight } from "./theme.js";
 import "./storybook.css";
-
-/**
- * Read from the barrel itself, so the import line in the docs can never drift from
- * what the package actually exports.
- */
-const PUBLIC_EXPORTS = new Set(Object.keys(kit));
-
-/**
- * Every snippet is prefixed with the import it needs. Seeing `<Button>` tells you
- * nothing about where `Button` comes from, which is the first thing you need when
- * you have just installed the package.
- */
-function withImportLine(code: string): string {
-  // Storybook runs the transform more than once per snippet, so without this guard the
-  // import line stacks up on itself.
-  if (code.includes('from "@galarap/ui"')) return code;
-
-  const used = new Set<string>();
-  for (const [, name] of code.matchAll(/<([A-Z][A-Za-z0-9]*)/g)) {
-    if (name && PUBLIC_EXPORTS.has(name)) used.add(name);
-  }
-  if (used.size === 0) return code;
-
-  const names = [...used].sort().join(", ");
-  return `import { ${names} } from "@galarap/ui";\n\n${code}`;
-}
-
-/**
- * Swaps the documentation chrome with the toolbar.
- *
- * `parameters.docs.theme` is read once and never reacts to globals
- * (storybookjs/storybook#26242), so following the toggle means replacing the container.
- *
- * The scheme is read from the `dark` class on `<html>` rather than from the addons
- * channel: the channel's `globalsUpdated` payload turned out to lag the toolbar by one
- * change, which rendered the docs in the opposite scheme. The class is written by the
- * decorator below, lives in this same document, and is what the components themselves
- * respond to — one source of truth instead of two that can disagree.
- */
-function ThemedDocsContainer(props: ComponentProps<typeof DocsContainer>) {
-  const [isDark, setIsDark] = useState(
-    () =>
-      typeof document !== "undefined" &&
-      document.documentElement.classList.contains("dark"),
-  );
-
-  useEffect(() => {
-    const root = document.documentElement;
-    const sync = () => setIsDark(root.classList.contains("dark"));
-
-    // Also runs once on mount: the container renders before the decorator's effect has
-    // written the class, so the first paint would otherwise use a stale scheme.
-    sync();
-
-    const observer = new MutationObserver(sync);
-    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
-    return () => observer.disconnect();
-  }, []);
-
-  return <DocsContainer {...props} theme={isDark ? docsDark : docsLight} />;
-}
 
 /**
  * Theme attributes go on `<html>`, not on a wrapper element, because portalled
@@ -181,7 +112,7 @@ const preview: Preview = {
      * caught stops being caught, and `wcag22aa` is what pulls in WCAG 2.2.
      *
      * `target-size` (SC 2.5.8, 24x24 CSS px) has to be enabled by hand: it is the only
-     * WCAG 2.2 rule axe-core 4.13 ships and it is off by default, so selecting the tag
+     * WCAG 2.2 rule axe-core 4.14 ships and it is off by default, so selecting the tag
      * alone would silently check nothing. AAA rules stay out — `color-contrast-enhanced`
      * would demand 7:1 and the kit targets AA.
      */
@@ -201,17 +132,27 @@ const preview: Preview = {
         },
         rules: { "target-size": { enabled: true } },
       },
-    },
-    docs: {
-      /* Show the usage snippet expanded instead of behind a "Show code" button —
-         reading how to use a component should not need a click. */
-      canvas: { sourceState: "shown" },
-      source: { transform: withImportLine },
-      container: ThemedDocsContainer,
+      /**
+       * The suite runs in WebKit too, and there Base UI gives the focus guards around
+       * a popup `role="button"` and drops their `aria-hidden`: VoiceOver's cursor only
+       * raises `focus` on such an element in that engine, and the focus trap depends on
+       * it (`FocusGuard` in `@base-ui/react/utils`). They are nameless on purpose, so
+       * `aria-command-name` would report them in every story that ends with a popup
+       * open. The rule keeps its own selector and skips those guards alone; Chromium and
+       * Firefox never give them a role, so there it checks exactly what it did.
+       */
+      config: {
+        rules: [
+          {
+            id: "aria-command-name",
+            selector:
+              ':is([role="link"], [role="button"], [role="menuitem"]):not([data-base-ui-focus-guard])',
+          },
+        ],
+      },
     },
   },
   decorators: [withTheme],
-  tags: ["autodocs"],
 };
 
 export default preview;

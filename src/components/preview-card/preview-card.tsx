@@ -43,8 +43,8 @@ export function PreviewCardTrigger({
       className={composedClassName(
         props.render,
         [
-          "rounded-(--ui-radius-sm) font-medium text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent",
-          "outline-none focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
+          "rounded-(--ui-radius-sm) font-(--ui-font-weight-medium) text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent",
+          "outline-none focus-visible:outline-(length:--ui-focus-ring-width) focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
         ],
         className,
       )}
@@ -73,7 +73,7 @@ export function PreviewCardContent({
         <BasePreviewCard.Popup
           data-slot="preview-card-content"
           className={cn(
-            "flex w-72 max-w-[var(--available-width)] flex-col gap-2 rounded-(--ui-radius-lg) border border-border bg-surface-overlay p-4 text-fg shadow-(--ui-shadow-lg)",
+            "flex w-72 max-w-[var(--available-width)] flex-col gap-2 rounded-(--ui-radius-lg) border-(length:--ui-border-width) border-border bg-surface-overlay p-(--ui-popover-padding) text-fg shadow-(--ui-shadow-lg)",
             "origin-(--transform-origin) transition-[opacity,transform] duration-(--ui-duration-fast) ease-(--ui-ease-out)",
             "data-ending-style:scale-95 data-ending-style:opacity-0",
             "data-starting-style:scale-95 data-starting-style:opacity-0",

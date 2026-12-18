@@ -136,13 +136,6 @@ function Sample({
 }
 
 export const BothDirections: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: '<html dir="rtl">',
-      },
-    },
-  },
   render: () => (
     <Sample>
       {(direction) => (
@@ -196,7 +189,7 @@ export const BothDirections: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * Five assertions. The first three cover one kind of change the migration had to make
  * each: a layout that follows from flex alone, a `text-align` that must be `start` rather
@@ -206,7 +199,6 @@ export const BothDirections: Story = {
  * variant at all.
  */
 export const LayoutMirrors: Story = {
-  tags: ["!autodocs"],
   render: BothDirections.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);

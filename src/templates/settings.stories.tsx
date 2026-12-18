@@ -1,8 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 
-import { SettingsPage } from "../../.storybook/templates/settings.js";
-import source from "../../.storybook/templates/settings.tsx?raw";
+import { SettingsPage } from "../../site/templates/settings.js";
 import { expectNoHorizontalScroll } from "../../.storybook/template-story.js";
 
 /**
@@ -12,15 +11,8 @@ import { expectNoHorizontalScroll } from "../../.storybook/template-story.js";
 const meta = {
   title: "Templates/Settings",
   component: SettingsPage,
-  /* A literal, not a helper call: Storybook merges the JSDoc above into
-     `parameters.docs`, and it can only merge into an object it can see. */
   parameters: {
     layout: "fullscreen",
-    docs: {
-      /* Its own frame, so the page's `100dvh` is the frame and not the docs page. */
-      story: { inline: false, iframeHeight: 760 },
-      source: { code: source, language: "tsx" },
-    },
   },
 } satisfies Meta<typeof SettingsPage>;
 
@@ -30,14 +22,13 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page. Runs in the green,
+ * Behaviour check, not a usage example. Runs in the green,
  * dark document so axe audits the page outside the default theme.
  *
  * No save bar until something changes; a change brings it up; discarding puts the
  * control back; saving hides the bar and confirms.
  */
 export const SavesAndDiscards: Story = {
-  tags: ["!autodocs"],
   globals: { theme: "green", scheme: "dark" },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -68,9 +59,8 @@ export const SavesAndDiscards: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const FitsAPhone: Story = {
-  tags: ["!autodocs"],
   globals: { viewport: { value: "mobile1" } },
   play: async () => {
     await expectNoHorizontalScroll();

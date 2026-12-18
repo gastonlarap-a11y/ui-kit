@@ -58,7 +58,6 @@ export const WithForm: Story = {
 };
 
 export const OpensAndClosesOnEscape: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const trigger = within(canvasElement).getByRole("button", {
@@ -81,6 +80,40 @@ export const OpensAndClosesOnEscape: Story = {
 };
 
 /**
+ * Behaviour check, not a usage example.
+ *
+ * `align="end"` lines the panel's trailing edge up with the trigger's: what a panel
+ * opened from the end of a header needs, where a centred one would leave the viewport
+ * and be pushed back by collision avoidance alone.
+ */
+export const AlignsToTheEndOfItsTrigger: Story = {
+  render: () => (
+    <div className="flex justify-center">
+      <Popover>
+        <PopoverTrigger render={<Button variant="outline">Share</Button>} />
+        <PopoverContent side="bottom" align="end" sideOffset={12}>
+          <PopoverTitle>Share this project</PopoverTitle>
+        </PopoverContent>
+      </Popover>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const trigger = within(canvasElement).getByRole("button", {
+      name: "Share",
+    });
+    await userEvent.click(trigger);
+    const dialog = await within(document.body).findByRole("dialog");
+
+    await waitFor(async () => {
+      const anchor = trigger.getBoundingClientRect();
+      const panel = dialog.getBoundingClientRect();
+      await expect(Math.abs(panel.right - anchor.right)).toBeLessThan(1);
+      await expect(Math.abs(panel.top - anchor.bottom - 12)).toBeLessThan(1);
+    });
+  },
+};
+
+/**
  * Triggers only. `PopoverContent` is portalled to `<body>` and follows the theme of
  * `<html>` rather than the subtree its trigger sits in — see
  * `PortalledDialogFollowsTheDocumentTheme` in `confirm.stories.tsx`, which asserts that
@@ -88,19 +121,6 @@ export const OpensAndClosesOnEscape: Story = {
  * paints `--ui-border` and `--ui-fg`, so it covers both the hairline and the ink.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          "    <Popover>…</Popover>",
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <ThemeMatrixGrid>
       {(brand, scheme) => (

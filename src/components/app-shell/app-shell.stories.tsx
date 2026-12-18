@@ -9,7 +9,7 @@ import {
   LogoGlyph,
   SettingsGlyph,
   UsersGlyph,
-} from "../../../.storybook/glyphs.js";
+} from "../../../site/glyphs.js";
 import {
   expectSchemesDiffer,
   matrixCell,
@@ -33,35 +33,6 @@ import {
 const meta = {
   title: "Organisms/AppShell",
   component: AppShell,
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          "<AppShell>",
-          "  <AppShellSidebar>",
-          "    <AppShellSidebarHeader>Acme</AppShellSidebarHeader>",
-          "    <AppShellNav>",
-          '      <AppShellNavGroup label="Workspace">',
-          '        <AppShellNavItem href="/" icon={<HomeGlyph />} active>',
-          "          Home",
-          "        </AppShellNavItem>",
-          '        <AppShellNavItem href="/inbox" icon={<InboxGlyph />}>',
-          "          Inbox",
-          "        </AppShellNavItem>",
-          "      </AppShellNavGroup>",
-          "    </AppShellNav>",
-          "  </AppShellSidebar>",
-          "  <AppShellContent>",
-          "    <AppShellHeader>",
-          "      <AppShellSidebarTrigger />",
-          "    </AppShellHeader>",
-          "    <AppShellMain>…</AppShellMain>",
-          "  </AppShellContent>",
-          "</AppShell>",
-        ].join("\n"),
-      },
-    },
-  },
 } satisfies Meta<typeof AppShell>;
 
 export default meta;
@@ -71,7 +42,10 @@ type Story = StoryObj<typeof meta>;
  * The docs page shows the shell inside a frame, so the sidebar is told to fill the frame
  * rather than the viewport. In an application neither override is needed.
  */
-function Example(props: AppShellProps) {
+function Example({
+  foldingGroups = false,
+  ...props
+}: AppShellProps & { foldingGroups?: boolean }) {
   return (
     <div className="h-[32rem] overflow-hidden rounded-(--ui-radius-lg) border border-border">
       <AppShell {...props} className="h-full min-h-0">
@@ -83,7 +57,7 @@ function Example(props: AppShellProps) {
             </span>
           </AppShellSidebarHeader>
           <AppShellNav>
-            <AppShellNavGroup label="Workspace">
+            <AppShellNavGroup label="Workspace" collapsible={foldingGroups}>
               <AppShellNavItem href="#home" icon={<HomeGlyph />} active>
                 Home
               </AppShellNavItem>
@@ -94,7 +68,11 @@ function Example(props: AppShellProps) {
                 Projects
               </AppShellNavItem>
             </AppShellNavGroup>
-            <AppShellNavGroup label="Insights">
+            <AppShellNavGroup
+              label="Insights"
+              collapsible={foldingGroups}
+              defaultOpen={false}
+            >
               <AppShellNavItem href="#analytics" icon={<ChartGlyph />}>
                 Analytics
               </AppShellNavItem>
@@ -146,14 +124,13 @@ export const Collapsed: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * The button collapses the sidebar to its 56px rail and says so through
  * `aria-expanded`; the links keep their names and show them as tooltips; ⌘B brings the
  * sidebar back, but not while the reader is typing in a field.
  */
 export const CollapsesToARailAndBack: Story = {
-  tags: ["!autodocs"],
   render: (args) => <Example {...args} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -197,13 +174,105 @@ export const CollapsesToARailAndBack: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
+ *
+ * A collapsible group's heading is a button that says whether its list is open and
+ * names that list. Closed, its links are out of the tab order and out of the
+ * accessibility tree; the keyboard opens it. On the rail there is no heading to press,
+ * so every item is shown whatever the group's state.
+ */
+export const GroupsFold: Story = {
+  render: (args) => <Example {...args} foldingGroups />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const workspace = canvas.getByRole("button", { name: "Workspace" });
+    const insights = canvas.getByRole("button", { name: "Insights" });
+
+    await expect(workspace).toHaveAttribute("aria-expanded", "true");
+    await expect(insights).toHaveAttribute("aria-expanded", "false");
+    await expect(canvas.getByRole("link", { name: "Home" })).toBeVisible();
+    // Folded, a link is kept for the browser's find-in-page and shown to nobody.
+    await expect(
+      canvasElement.querySelector('a[href="#analytics"]'),
+    ).not.toBeVisible();
+    // A row tall enough to press (SC 2.5.8), as wide as the sidebar's column.
+    await expect(insights.getBoundingClientRect().height).toBe(32);
+
+    insights.focus();
+    await userEvent.keyboard("{Enter}");
+    await expect(insights).toHaveAttribute("aria-expanded", "true");
+    const analytics = await canvas.findByRole("link", { name: "Analytics" });
+    await expect(
+      canvas.getByRole("list", { name: "Insights" }),
+    ).toContainElement(analytics);
+    // The chevron is drawn from the heading's own state, which Base UI sets there.
+    await expect(insights).toHaveAttribute("data-panel-open");
+    await waitFor(() =>
+      expect(getComputedStyle(insights.querySelector("svg")!).rotate).toBe(
+        "180deg",
+      ),
+    );
+
+    await userEvent.click(workspace);
+    await expect(workspace).toHaveAttribute("aria-expanded", "false");
+    await waitFor(() =>
+      expect(canvasElement.querySelector('a[href="#home"]')).not.toBeVisible(),
+    );
+
+    // The rail: no headings, every destination.
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Toggle sidebar" }),
+    );
+    await expect(
+      canvas.queryByRole("button", { name: "Workspace" }),
+    ).not.toBeInTheDocument();
+    await expect(
+      await canvas.findByRole("link", { name: "Home" }),
+    ).toBeVisible();
+    await expect(canvas.getByRole("link", { name: "Team" })).toBeVisible();
+  },
+};
+
+/**
+ * Behaviour check, not a usage example.
+ *
+ * A folded group stays in the document as `hidden="until-found"`, so the browser's own
+ * find-in-page reads its links. The browser fires `beforematch` on the panel when it
+ * finds one, and the group opens the way it does for a press.
+ */
+export const FoldedGroupsAreFoundByThePageSearch: Story = {
+  render: (args) => <Example {...args} foldingGroups />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const insights = canvas.getByRole("button", { name: "Insights" });
+    const analytics = canvasElement.querySelector<HTMLAnchorElement>(
+      'a[href="#analytics"]',
+    );
+    if (!analytics) throw new Error("a folded group keeps its links mounted");
+
+    const panel = analytics.closest('[data-slot="collapsible-panel"]');
+    await expect(panel).toHaveAttribute("hidden", "until-found");
+    await expect(analytics).not.toBeVisible();
+    // Out of sight is out of reach: the browser refuses it the focus.
+    insights.focus();
+    analytics.focus();
+    await expect(insights).toHaveFocus();
+
+    panel?.dispatchEvent(new Event("beforematch", { bubbles: true }));
+    await waitFor(() =>
+      expect(insights).toHaveAttribute("aria-expanded", "true"),
+    );
+    await expect(analytics).toBeVisible();
+  },
+};
+
+/**
+ * Behaviour check, not a usage example.
  *
  * On a phone the sidebar leaves the layout. The same button opens it as a drawer named
  * after the sidebar, with every link at full width; Escape closes it.
  */
 export const OpensAsADrawerOnAPhone: Story = {
-  tags: ["!autodocs"],
   globals: { viewport: { value: "mobile2" } },
   render: (args) => <Example {...args} />,
   play: async ({ canvasElement }) => {
@@ -238,19 +307,6 @@ export const OpensAsADrawerOnAPhone: Story = {
  * main landmarks. The drawer is portalled and follows the document theme.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          "    <AppShell>…</AppShell>",
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <ThemeMatrixGrid>
       {(brand, scheme) => (

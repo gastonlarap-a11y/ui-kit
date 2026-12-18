@@ -45,9 +45,8 @@ export const Masked: Story = {
   render: Default.render,
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const TypingAdvancesAndBackspaceRetreats: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const inputs = within(canvasElement).getAllByRole("textbox");
@@ -64,9 +63,8 @@ export const TypingAdvancesAndBackspaceRetreats: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const OnlyTheFirstBoxTakesTheFieldName: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -88,17 +86,6 @@ const BRANDS = ["blue", "green", "purple"] as const;
  * combinations rather than the `blue`/`light` default alone.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          'import { OtpField } from "@galarap/ui";',
-          "",
-          "<OtpField length={6} autoSubmit />",
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <div className="flex flex-col gap-3">
       {(["light", "dark"] as const).map((scheme) => (

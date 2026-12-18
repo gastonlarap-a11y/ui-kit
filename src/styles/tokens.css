@@ -71,6 +71,13 @@
   --color-success-fg: var(--ui-success-fg);
   --color-warning: var(--ui-warning);
   --color-warning-fg: var(--ui-warning-fg);
+
+  /* The five series colours of the charts. Identity only: never a state, never text. */
+  --color-chart-1: var(--ui-chart-1);
+  --color-chart-2: var(--ui-chart-2);
+  --color-chart-3: var(--ui-chart-3);
+  --color-chart-4: var(--ui-chart-4);
+  --color-chart-5: var(--ui-chart-5);
 }
 
 /* ---------------------------------------------------------------------------
@@ -114,9 +121,9 @@
   --ui-text-2xl--line-height: 1.25;
   --ui-text-2xl--letter-spacing: -0.02em;
 
-  --ui-radius-sm: 0.5rem;
-  --ui-radius-md: 0.625rem;
-  --ui-radius-lg: 0.875rem;
+  --ui-radius-sm: 0.375rem;
+  --ui-radius-md: 0.5rem;
+  --ui-radius-lg: 0.75rem;
 
   /* Decelerating curve: motion that arrives rather than stopping dead. */
   --ui-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -144,6 +151,76 @@
   /* The gap between a focused control and its 2px focus outline. The inset outlines of
      the input group's own buttons stay at 1px: their outline sits inside the group. */
   --ui-focus-ring-offset: 2px;
+  --ui-focus-ring-width: 2px;
+
+  /* Everything below is the rest of what decides how a component looks, as opposed to
+     how it is laid out: a host with a design system of its own restates these once and
+     no component needs a `className`. Each default is the value the kit always drew, so
+     an application that restates nothing sees nothing move. `Guides/Host` restates all
+     of them and measures that the boxes follow; `Guides/Look` refuses a literal that
+     comes back into a component. */
+
+  /* Lines: every boundary a component draws, and the heavier one that marks the
+     selected tab, the slider's thumb and the ring between stacked avatars. */
+  --ui-border-width: 1px;
+  --ui-border-width-thick: 2px;
+
+  /* Weights. The family is still the host's; these are the two the kit uses. */
+  --ui-font-weight-medium: 500;
+  --ui-font-weight-semibold: 600;
+
+  /* States: how far a disabled control fades, how far a filled button dims under the
+     pointer, and how far a button gives when pressed. `0px` turns the last one off. */
+  --ui-disabled-opacity: 0.5;
+  --ui-hover-opacity: 0.9;
+  --ui-press-offset: 0px;
+
+  /* Controls. The inline padding of a field or a compact control (Input, Textarea,
+     SelectTrigger, NumberField, a toolbar or menubar item) and of a Button, by `size`;
+     the gap between a glyph and its label; and the box of the glyphs the kit draws
+     itself. */
+  --ui-control-padding-sm: 0.75rem;
+  --ui-control-padding-md: 0.75rem;
+  --ui-control-padding-lg: 1rem;
+  --ui-button-padding-sm: 0.75rem;
+  --ui-button-padding-md: 0.875rem;
+  --ui-button-padding-lg: 1.25rem;
+  --ui-control-gap: 0.5rem;
+  --ui-icon-size: 1rem;
+
+  /* The shadow a Button, an Input or a SelectTrigger sits on. Controls are flat: a
+     transparent shadow rather than `none`, because `none` inside the list Tailwind
+     composes a box-shadow from would void the whole list, a ring you add included.
+     A literal on purpose. Pointed at a scheme token — `var(--ui-shadow-sm)` — on `:root`
+     alone it would resolve once, there, and a control inside a nested `.dark` would
+     keep the light shadow; a host that wants that shadow declares it on
+     `:root, .dark` so it resolves where the scheme changes. */
+  --ui-control-shadow: 0 0 #0000;
+
+  /* Indicators. Checkbox and Radio share one box, and their tick and dot scale with it;
+     the pointer target around them stays at 24px (SC 2.5.8) whatever this is. Switch is
+     a track: its thumb fills the height and travels the difference. */
+  --ui-indicator-size: 1.25rem;
+  --ui-switch-width: 2.5rem;
+  --ui-switch-height: 1.5rem;
+
+  /* Surfaces. Card, Dialog, AlertDialog and Drawer share a padding and the gap between
+     their sections; Popover, PreviewCard, Toast and Alert the smaller one. */
+  --ui-surface-padding: 1.25rem;
+  --ui-surface-gap: 1rem;
+  --ui-popover-padding: 1rem;
+
+  /* Lists in a popup — menus, Select, Combobox, Autocomplete — and the bars that hold
+     controls (Toolbar, ToggleGroup): the padding around the list and of each item. */
+  --ui-popup-padding: 0.25rem;
+  --ui-item-padding-x: 0.5rem;
+  --ui-item-padding-y: 0.375rem;
+
+  /* A table cell, and a Badge or a Combobox chip. */
+  --ui-cell-padding-x: 1rem;
+  --ui-cell-padding-y: 0.625rem;
+  --ui-badge-padding-x: 0.5rem;
+  --ui-badge-padding-y: 0.125rem;
 }
 
 /* ---------------------------------------------------------------------------
@@ -241,6 +318,16 @@
 
    Note `--ui-canvas` sits *below* `--ui-surface` in lightness: a card on a page has
    to read as raised without relying on its border alone.
+
+   `--ui-chart-1` to `-5` are the charts' series colours: the same five hues in the same
+   cycle — blue, orange, purple, green, magenta — and each brand starts the cycle at its
+   own hue, so a chart with one series wears the brand. They are steps of their own, not
+   the accents: every one clears 3:1 against `--ui-surface` and `--ui-canvas` (the
+   tightest painted is 3.23:1; `Guides/Tokens` measures all of them), and any two of the five
+   stay apart for a reader with protanopia or deuteranopia (OKLab distance 8.9 or more
+   in light, 9.4 in dark), so the order is free and a rotation is safe. No red and no
+   amber: those are `--ui-danger` and `--ui-warning`. Restate all five together, and
+   measure them again, or not at all.
    --------------------------------------------------------------------------- */
 
 :root,
@@ -259,6 +346,11 @@
   --ui-accent: oklch(0.53 0.2 258); /* 5.20:1 */
   --ui-accent-hover: oklch(0.46 0.19 258);
   --ui-ring: var(--ui-accent);
+  --ui-chart-1: oklch(0.5 0.17 258); /* blue */
+  --ui-chart-2: oklch(0.65 0.17 45); /* orange */
+  --ui-chart-3: oklch(0.65 0.21 302); /* purple */
+  --ui-chart-4: oklch(0.62 0.15 156); /* green */
+  --ui-chart-5: oklch(0.5 0.19 350); /* magenta */
 }
 
 [data-theme="green"] {
@@ -275,6 +367,11 @@
   --ui-accent: oklch(0.52 0.14 156); /* 4.85:1 */
   --ui-accent-hover: oklch(0.45 0.13 156);
   --ui-ring: var(--ui-accent);
+  --ui-chart-1: oklch(0.62 0.15 156); /* green */
+  --ui-chart-2: oklch(0.5 0.19 350); /* magenta */
+  --ui-chart-3: oklch(0.5 0.17 258); /* blue */
+  --ui-chart-4: oklch(0.65 0.17 45); /* orange */
+  --ui-chart-5: oklch(0.65 0.21 302); /* purple */
 }
 
 [data-theme="purple"] {
@@ -291,6 +388,11 @@
   --ui-accent: oklch(0.53 0.22 302); /* 5.67:1 */
   --ui-accent-hover: oklch(0.46 0.21 302);
   --ui-ring: var(--ui-accent);
+  --ui-chart-1: oklch(0.65 0.21 302); /* purple */
+  --ui-chart-2: oklch(0.62 0.15 156); /* green */
+  --ui-chart-3: oklch(0.5 0.19 350); /* magenta */
+  --ui-chart-4: oklch(0.5 0.17 258); /* blue */
+  --ui-chart-5: oklch(0.65 0.17 45); /* orange */
 }
 
 .dark,
@@ -310,6 +412,11 @@
   --ui-accent: oklch(0.7 0.15 258); /* 6.59:1 */
   --ui-accent-hover: oklch(0.76 0.13 258);
   --ui-ring: var(--ui-accent);
+  --ui-chart-1: oklch(0.69 0.15 258); /* blue */
+  --ui-chart-2: oklch(0.63 0.17 45); /* orange */
+  --ui-chart-3: oklch(0.6 0.21 302); /* purple */
+  --ui-chart-4: oklch(0.6 0.13 156); /* green */
+  --ui-chart-5: oklch(0.69 0.21 350); /* magenta */
 }
 
 .dark [data-theme="green"],
@@ -327,6 +434,11 @@
   --ui-accent: oklch(0.72 0.14 156); /* 7.59:1 */
   --ui-accent-hover: oklch(0.78 0.13 156);
   --ui-ring: var(--ui-accent);
+  --ui-chart-1: oklch(0.6 0.13 156); /* green */
+  --ui-chart-2: oklch(0.69 0.21 350); /* magenta */
+  --ui-chart-3: oklch(0.69 0.15 258); /* blue */
+  --ui-chart-4: oklch(0.63 0.17 45); /* orange */
+  --ui-chart-5: oklch(0.6 0.21 302); /* purple */
 }
 
 .dark [data-theme="purple"],
@@ -344,4 +456,9 @@
   --ui-accent: oklch(0.72 0.16 302); /* 6.74:1 */
   --ui-accent-hover: oklch(0.78 0.14 302);
   --ui-ring: var(--ui-accent);
+  --ui-chart-1: oklch(0.6 0.21 302); /* purple */
+  --ui-chart-2: oklch(0.6 0.13 156); /* green */
+  --ui-chart-3: oklch(0.69 0.21 350); /* magenta */
+  --ui-chart-4: oklch(0.69 0.15 258); /* blue */
+  --ui-chart-5: oklch(0.63 0.17 45); /* orange */
 }

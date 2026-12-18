@@ -41,7 +41,7 @@ export function FieldLabel({
     <BaseField.Label
       data-slot="field-label"
       className={cn(
-        "text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-medium text-fg data-disabled:opacity-50",
+        "text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-(--ui-font-weight-medium) text-fg data-disabled:opacity-(--ui-disabled-opacity)",
         "data-invalid:text-danger",
         className,
       )}
@@ -78,7 +78,7 @@ export function FieldError({
     <BaseField.Error
       data-slot="field-error"
       className={cn(
-        "text-(length:--ui-text-xs)/(--ui-text-xs--line-height) font-medium text-danger",
+        "text-(length:--ui-text-xs)/(--ui-text-xs--line-height) font-(--ui-font-weight-medium) text-danger",
         className,
       )}
       {...props}

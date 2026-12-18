@@ -73,7 +73,7 @@ export function EmptyStateTitle({
     <Heading
       data-slot="empty-state-title"
       className={cn(
-        "text-(length:--ui-text-lg)/(--ui-text-lg--line-height) font-semibold tracking-(--ui-text-lg--letter-spacing)",
+        "text-(length:--ui-text-lg)/(--ui-text-lg--line-height) font-(--ui-font-weight-semibold) tracking-(--ui-text-lg--letter-spacing)",
         className,
       )}
       {...props}

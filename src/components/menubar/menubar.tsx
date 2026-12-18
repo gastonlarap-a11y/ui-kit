@@ -35,7 +35,7 @@ export function Menubar({ className, ...props }: MenubarProps) {
     <BaseMenubar
       data-slot="menubar"
       className={cn(
-        "flex w-fit items-center gap-0.5 rounded-(--ui-radius-md) border border-border bg-surface p-0.5 data-[orientation=vertical]:flex-col",
+        "flex w-fit items-center gap-0.5 rounded-(--ui-radius-md) border-(length:--ui-border-width) border-border bg-surface p-0.5 data-[orientation=vertical]:flex-col",
         typeof className === "string" ? className : undefined,
       )}
       {...props}
@@ -58,11 +58,11 @@ export function MenubarTrigger({
       className={composedClassName(
         props.render,
         [
-          "inline-flex h-(--ui-control-height-sm) items-center rounded-(--ui-radius-sm) px-3 text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-medium text-fg select-none",
+          "inline-flex h-(--ui-control-height-sm) items-center rounded-(--ui-radius-sm) px-(--ui-control-padding-sm) text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-(--ui-font-weight-medium) text-fg select-none",
           "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none",
           "hover:bg-muted data-popup-open:bg-muted",
-          "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid",
-          "data-disabled:pointer-events-none data-disabled:opacity-50",
+          "focus-visible:outline-(length:--ui-focus-ring-width) focus-visible:-outline-offset-(--ui-focus-ring-width) focus-visible:outline-ring focus-visible:outline-solid",
+          "data-disabled:pointer-events-none data-disabled:opacity-(--ui-disabled-opacity)",
         ],
         className,
       )}

@@ -121,17 +121,6 @@ export const Sizes: Story = {
  * with text buttons in a row; the `aria-label` is what names it.
  */
 export const IconOnly: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<Button size="icon-sm" variant="ghost" aria-label="Delete row">',
-          "  <TrashIcon aria-hidden />",
-          "</Button>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <div className="flex flex-wrap items-center gap-3">
       {(["sm", "md", "lg"] as const).map((step) => (
@@ -153,9 +142,8 @@ export const IconOnly: Story = {
   ),
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const IconSizesAreSquaresOfTheirStep: Story = {
-  tags: ["!autodocs"],
   render: IconOnly.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -182,9 +170,8 @@ export const IconSizesAreSquaresOfTheirStep: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const IconButtonLoadingSwapsTheGlyph: Story = {
-  tags: ["!autodocs"],
   render: (args) => (
     <Button
       {...args}
@@ -217,9 +204,8 @@ export const Loading: Story = {
   args: { loading: true },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const LoadingIsInertAndAnnounced: Story = {
-  tags: ["!autodocs"],
   args: { loading: true, onClick: fn() },
   play: async ({ canvasElement, args }) => {
     const button = within(canvasElement).getByRole("button");
@@ -236,9 +222,8 @@ export const LoadingIsInertAndAnnounced: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const ExplicitlyEnabledStillLoadsAsInert: Story = {
-  tags: ["!autodocs"],
   args: { loading: true, disabled: false },
   play: async ({ canvasElement }) => {
     // `disabled={false}` must not re-enable a loading button.
@@ -256,9 +241,8 @@ export const Disabled: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const ClickIsForwarded: Story = {
-  tags: ["!autodocs"],
   args: { onClick: fn() },
   play: async ({ canvasElement, args }) => {
     const button = within(canvasElement).getByRole("button");
@@ -276,23 +260,6 @@ const BRANDS = ["blue", "green", "purple"] as const;
  * — the blue default alone would hide problems in the other two palettes.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      // The real render is a nested map over brands and schemes, which documents
-      // nothing. Show what a consumer would actually write instead.
-      source: {
-        code: [
-          'import { Button } from "@galarap/ui";',
-          "",
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          "    <Button>Scoped to this subtree only</Button>",
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <div className="flex flex-col gap-3">
       {(["light", "dark"] as const).map((scheme) => (
@@ -402,9 +369,8 @@ export const ThemeMatrix: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const ConsumerClassNameWins: Story = {
-  tags: ["!autodocs"],
   args: { className: "bg-danger" },
   play: async ({ canvasElement }) => {
     const button = within(canvasElement).getByRole("button");

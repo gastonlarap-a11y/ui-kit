@@ -36,6 +36,25 @@ breaks that.
   by `PortalledDialogFollowsTheDocumentTheme` in `confirm.stories.tsx`. Scoped theming is
   for in-place components; an app that themes per subtree _and_ needs matching popups has
   to pass Base UI's `container` prop, which the kit does not surface today.
+- **A look is a property, a layout is a class.** What a host with its own design system
+  would want to change — a border or focus-ring width, a weight, a control's padding, an
+  indicator's box, a surface's padding — is a `--ui-*` property here whose default is the
+  value the kit draws; what only arranges (`flex`, `min-w-0`, the gap between a label and
+  its field) stays a utility in the component. A new look property gets a line in `LOOK`
+  in `Guides/Host`, which restates it on the document and measures the element it must
+  reach, and a slider in `site/guides/customization.tsx`.
+- **A look property is a literal, never a `var()` to a scheme token.**
+  `--ui-control-shadow` is `0 0 #0000`: controls are flat, and a transparent shadow rather
+  than `none`, which would void the whole box-shadow list Tailwind composes, a ring
+  included. Declared on `:root` as `var(--ui-shadow-sm)` it would resolve once, there, and
+  every control inside a nested `.dark` would keep the light shadow: the `var()` trap
+  above, caught by comparing 408 stories pixel by pixel. A host that wants the shadow
+  back declares it on `:root, .dark`, which is the block the Customization guide prints.
+- **A default changes with a preset that restores it.** The values of 0.11 (radii of
+  6/8/12px, flat controls, no press offset) replaced the ones the kit drew before, and the
+  old look stayed as the `Classic` preset in `site/guides/customization.tsx`, with its CSS
+  block in the changeset. `CustomizationKeepsTheClassicLook` holds that the block still
+  draws it.
 - **Contrast is measured, not recomputed by hand.** `Guides/Tokens`
   (`src/docs/tokens.stories.tsx`) paints every documented pair in all six combinations and
   asserts its WCAG ratio, so a colour edit that drops one below the floor fails the run.
@@ -43,6 +62,14 @@ breaks that.
   changeset. Do not trust arithmetic over the measurement: several accents sit outside the
   sRGB gamut and the browser gamut-maps them, so a calculated ratio and a painted one can
   disagree.
+- **Five series colours, and no sixth.** `--ui-chart-1…5` are the same five hues for
+  every brand — blue, orange, purple, green, magenta — in a cycle each brand starts at
+  its own, with steps of their own in dark. They were picked with a validator, not by
+  eye: each clears 3:1 on `--ui-surface` and `--ui-canvas` (`Guides/Tokens` paints all
+  sixty pairs; the tightest is 3.23:1) and any two stay apart under simulated
+  protanopia and deuteranopia. Changing one step means running both again. They are
+  for marks only — text never wears a series colour — and a chart given a sixth
+  series throws instead of inventing a hue.
 - **Two border tokens, and the difference is not cosmetic.** `--ui-border-strong` is for
   the edge of the thing you click or type into, where SC 1.4.11 asks 3:1 — inputs,
   textareas, checkboxes, radios, the switch track, the select trigger, the OTP boxes, the

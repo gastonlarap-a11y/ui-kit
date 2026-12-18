@@ -34,9 +34,8 @@ export const OpenByDefault: Story = {
   render: Default.render,
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const TriggerReportsAndTogglesState: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -62,20 +61,6 @@ const BRANDS = ["blue", "green", "purple"] as const;
  * combinations rather than the `blue`/`light` default alone.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          'import { Collapsible, CollapsibleTrigger, CollapsiblePanel } from "@galarap/ui";',
-          "",
-          "<Collapsible>",
-          "  <CollapsibleTrigger>Advanced settings</CollapsibleTrigger>",
-          "  <CollapsiblePanel>…</CollapsiblePanel>",
-          "</Collapsible>",
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <div className="flex flex-col gap-3">
       {(["light", "dark"] as const).map((scheme) => (

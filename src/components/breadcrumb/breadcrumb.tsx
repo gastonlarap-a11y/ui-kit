@@ -88,7 +88,7 @@ export function BreadcrumbLink({
       "data-slot": "breadcrumb-link",
       className: cn(
         "rounded-(--ui-radius-sm) transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) hover:text-fg",
-        "outline-none focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
+        "outline-none focus-visible:outline-(length:--ui-focus-ring-width) focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
         className,
       ),
     },
@@ -104,7 +104,7 @@ export function BreadcrumbPage({
     <span
       data-slot="breadcrumb-page"
       aria-current="page"
-      className={cn("font-medium text-fg", className)}
+      className={cn("font-(--ui-font-weight-medium) text-fg", className)}
       {...props}
     />
   );

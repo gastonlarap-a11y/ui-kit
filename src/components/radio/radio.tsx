@@ -42,21 +42,25 @@ export function Radio({ className, ...props }: RadioProps) {
     <BaseRadio.Root
       data-slot="radio"
       className={cn(
-        "relative flex size-5 shrink-0 items-center justify-center rounded-full border border-border-strong bg-surface",
+        "relative flex size-(--ui-indicator-size) shrink-0 items-center justify-center rounded-full border-(length:--ui-border-width) border-border-strong bg-surface",
         /* Same 24px pointer target as `Checkbox`, for the same reason: the visual dot is
            sized for the text beside it, the thing you can hit is not. */
         "before:absolute before:top-1/2 before:left-1/2 before:size-6 before:-translate-x-1/2 before:-translate-y-1/2",
         "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none",
-        "focus-visible:outline-2 focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
+        "focus-visible:outline-(length:--ui-focus-ring-width) focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring focus-visible:outline-solid",
         "data-checked:border-accent data-checked:bg-accent",
-        "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        "data-disabled:cursor-not-allowed data-disabled:opacity-(--ui-disabled-opacity)",
+        /* Only while unchecked: a checked box is drawn in the accent, and what an invalid
+           field of this kind almost always means is "this has to be ticked". */
+        "data-invalid:focus-visible:outline-danger data-invalid:data-unchecked:border-danger",
         className,
       )}
       {...props}
     >
       <BaseRadio.Indicator
         data-slot="radio-indicator"
-        className="size-2 rounded-full bg-accent-fg data-unchecked:hidden"
+        // The dot is two fifths of its circle: 8px in the default 20px.
+        className="size-[calc(var(--ui-indicator-size)*0.4)] rounded-full bg-accent-fg data-unchecked:hidden"
       />
     </BaseRadio.Root>
   );

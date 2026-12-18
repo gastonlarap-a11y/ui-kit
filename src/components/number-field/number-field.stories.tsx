@@ -59,7 +59,6 @@ export const Disabled: Story = {
 };
 
 export const StepsAndClampsToMax: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -85,19 +84,6 @@ export const StepsAndClampsToMax: Story = {
  * visible in every scheme.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          "    <NumberField defaultValue={1} min={1} max={20} />",
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <ThemeMatrixGrid>
       {(brand, scheme) => (

@@ -6,7 +6,7 @@ description: Prove a change to the kit actually works — full browser test suit
 # Verify
 
 This is a library, so there is no app to launch. What stands in for it: the stories run in a
-real Chromium, and the tarball is packed exactly as npm would.
+real Chromium, Firefox and WebKit, and the tarball is packed exactly as npm would.
 
 ## 1. Fast checks
 
@@ -53,25 +53,28 @@ Cheap greps that replace an import-graph tool. All three must print nothing.
 
 Each carries the exemptions the architecture actually allows, so a clean run means clean.
 Without them the composites (`confirm`, `data-table`, `pagination`, `app-shell`,
-`command-menu`) trip every check on
-every run, and a guard that always cries wolf stops being read. **Adding a name to
-`COMPOSITES` is a deliberate architecture decision, not a way to silence a failure** — see
-the composite rule in AGENTS.md.
+`command-menu`, `date-picker`) trip the first check on every run, and a guard that
+always cries wolf stops being read. **Adding a name to `COMPOSITES` is a deliberate
+architecture decision, not a way to silence a failure** — see the composite rule in
+AGENTS.md.
+
+The second check reads the rule as `.claude/rules/components.md` writes it: the banner
+goes where Base UI is imported _or a hook is called_. It used to look for Base UI alone
+and exempt the composites, which was the same thing until `Carousel` and `FileUpload`
+held state of their own with no Base UI behind them.
 
 ```bash
-COMPOSITES='confirm|data-table|pagination|app-shell|command-menu'
+COMPOSITES='confirm|data-table|pagination|app-shell|command-menu|date-picker'
 
 # Only a composite imports another component; an atom shares nothing but src/lib/
 grep -rn 'from "\.\./' src/components/*/[a-z]*.tsx | grep -v stories | grep -v '/lib/' \
   | grep -vE "src/components/($COMPOSITES)/"
 
-# "use client" exactly where @base-ui/react is imported — plus the composites, which
-# earn it by holding state rather than by wrapping Base UI
+# "use client" exactly where @base-ui/react is imported or a hook is called
 for f in src/components/*/[a-z]*.tsx; do case "$f" in *stories*) continue;; esac
-  echo "$f" | grep -qE "/($COMPOSITES)/" && continue
   grep -q '"use client"' "$f"; uc=$?
-  grep -q '@base-ui/react' "$f"; bu=$?
-  [ "$uc" = "$bu" ] || echo "MISMATCH: $f"
+  grep -qE '@base-ui/react|[^A-Za-z.]use[A-Z][A-Za-z]*\(' "$f"; st=$?
+  [ "$uc" = "$st" ] || echo "MISMATCH: $f"
 done
 
 # Every component carries at least one data-slot. `confirm` is exempt: it is a provider
@@ -90,7 +93,7 @@ npm run pack-check && npm run check:tarball
 `pack-check` builds, then runs publint and attw against the packed tarball rather than the
 source — it is what catches a broken `exports` map or a type that does not resolve.
 `check:tarball` asserts nothing but `LICENSE`, `README.md`, `dist` and `package.json` ever
-ship (239 files today). The templates in `.storybook/templates/` must never appear in it.
+ship (239 files today). Nothing under `site/` — the docs site, its examples and its templates — must ever appear in it.
 
 Worth reading `dist/` directly when the change touched the build: the `"use client"` banners
 must survive, since `tsup` runs with `bundle: false` precisely to keep them.
@@ -112,10 +115,19 @@ All 91 files were identical when TypeScript 7 was adopted; that is the check tha
 ## 5. The docs site
 
 ```bash
-npm run build-storybook
+npm run build-site
 ```
 
-Catches a broken MDX or story before it reaches `main` and takes the Pages deployment down.
-For a visual check instead, `npm run storybook` serves it on port 6006.
+Catches a page that does not build before it reaches `main` and takes the Pages
+deployment down. It writes `site-dist/` with one `index.html` per route. For a visual
+check, `npm run site` serves it with hot reload, and `npm run preview-site` serves the
+built output under `/ui-kit/`, the path Pages uses.
+
+The site's own behaviour is covered by `npm run test` like everything else: the stories
+under `src/site/` open every page, audit it with axe and walk it at 320 px, and
+`Site/Consistency` fails when an export has no page, a page has no example, an example
+is not listed, a listed sentence has no Spanish in `site/i18n/es.ts`, a description of
+the reference has no Spanish in `site/i18n/api.es.ts` or does not carry the same code,
+or the keyboard table of a page names a key the component's stories never press.
 
 Report what actually ran and what it actually said.

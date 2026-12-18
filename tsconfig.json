@@ -21,7 +21,7 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
 
-    /* The docs templates import `@galarap/ui` like an application would; this points
+    /* The docs site imports `@galarap/ui` like an application would; this points
        the checker at the source, as the Vite alias does for the bundler. */
     "paths": {
       "@galarap/ui": ["./src/index.ts"]
@@ -31,10 +31,13 @@
      not match dot-prefixed folders, which silently left it out of the program. */
   "include": [
     "src",
+    "site",
     "scripts",
     ".storybook/**/*.ts",
     ".storybook/**/*.tsx",
     "*.config.ts",
     "*.config.mjs"
-  ]
+  ],
+  /* Fragments shown in the guides: a line of JSX or CSS, not a module. */
+  "exclude": ["site/snippets"]
 }

@@ -44,13 +44,12 @@ export const Default: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * Hovering opens the card after the delay; leaving closes it. The link stays a plain
  * link throughout — the card adds nothing a keyboard user would miss.
  */
 export const OpensOnHover: Story = {
-  tags: ["!autodocs"],
   render: () => (
     <PreviewCard>
       <PreviewCardTrigger href="#ada-lovelace" delay={0} closeDelay={0}>
@@ -83,19 +82,6 @@ export const OpensOnHover: Story = {
 
 /** Links only; the card is portalled and follows the document theme. */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          "    <PreviewCard>…</PreviewCard>",
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <ThemeMatrixGrid>
       {(brand, scheme) => (

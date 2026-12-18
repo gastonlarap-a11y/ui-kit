@@ -1,0 +1,46 @@
+/* The docs site's stylesheet: the full Tailwind build plus the kit's tokens, exactly
+   what an application that installs the package writes. */
+@import "tailwindcss";
+@import "../src/styles/tokens.css";
+@import "./code.css";
+
+@source "../src";
+@source "./";
+
+/* The kit imposes no font family: it inherits the host's, and this is the host. */
+html {
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* One page fading into the next (`<ViewTransition default="page">` in `app.tsx`), at
+   the kit's own pace. React does not switch a view transition off for a reader who
+   asked for less motion, so this does. */
+::view-transition-group(.page),
+::view-transition-old(.page),
+::view-transition-new(.page) {
+  animation-duration: var(--ui-duration-base);
+  animation-timing-function: var(--ui-ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

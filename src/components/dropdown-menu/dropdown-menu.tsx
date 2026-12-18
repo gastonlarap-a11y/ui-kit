@@ -116,7 +116,7 @@ export function DropdownMenuCheckboxItem({
     >
       {children}
       <BaseMenu.CheckboxItemIndicator className="text-accent">
-        <CheckIcon className="size-4" />
+        <CheckIcon className="size-(--ui-icon-size)" />
       </BaseMenu.CheckboxItemIndicator>
     </BaseMenu.CheckboxItem>
   );
@@ -136,7 +136,7 @@ export function DropdownMenuGroupLabel({
     <BaseMenu.GroupLabel
       data-slot="dropdown-menu-group-label"
       className={cn(
-        "px-2 py-1.5 text-(length:--ui-text-xs)/(--ui-text-xs--line-height) font-medium text-fg-muted",
+        "px-(--ui-item-padding-x) py-(--ui-item-padding-y) text-(length:--ui-text-xs)/(--ui-text-xs--line-height) font-(--ui-font-weight-medium) text-fg-muted",
         className,
       )}
       {...props}

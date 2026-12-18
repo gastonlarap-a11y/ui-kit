@@ -127,9 +127,48 @@ export const Empty: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/**
+ * Behaviour check, not a usage example.
+ *
+ * Each table's pagination is a navigation landmark. Two on one page under the same name
+ * cannot be told apart in a screen reader's landmark list, and axe refuses them; with
+ * `paginationLabel` each is named after its table. The audit that runs on this story is
+ * the assertion.
+ */
+export const TwoTablesOnOnePageNameTheirPagination: Story = {
+  render: () => (
+    <div className="flex flex-col gap-8">
+      <DataTable
+        caption="The first twelve chemical elements"
+        data={ELEMENTS}
+        columns={columns}
+        getRowId={(element) => element.position}
+        defaultPageSize={5}
+        paginationLabel="Elements pages"
+      />
+      <DataTable
+        caption="The same elements, again"
+        data={ELEMENTS}
+        columns={columns}
+        getRowId={(element) => element.position}
+        defaultPageSize={5}
+        paginationLabel="Second table pages"
+      />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      canvas.getByRole("navigation", { name: "Elements pages" }),
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("navigation", { name: "Second table pages" }),
+    ).toBeVisible();
+  },
+};
+
+/** Behaviour check, not a usage example. */
 export const SortingCyclesAndMarksOneColumn: Story = {
-  tags: ["!autodocs"],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const weight = canvas.getByRole("button", { name: /Weight/ });
@@ -172,9 +211,8 @@ export const SortingCyclesAndMarksOneColumn: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const NonSortableColumnHasNoControl: Story = {
-  tags: ["!autodocs"],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(
@@ -183,9 +221,8 @@ export const NonSortableColumnHasNoControl: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const SearchFiltersAndReportsNoResults: Story = {
-  tags: ["!autodocs"],
   args: { searchable: true, noResultsMessage: "Nothing matched that search." },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -207,9 +244,8 @@ export const SearchFiltersAndReportsNoResults: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const PaginationWalksAndResetsOnPageSize: Story = {
-  tags: ["!autodocs"],
   args: { pageSizeOptions: [5, 10] },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -245,9 +281,8 @@ export const PaginationWalksAndResetsOnPageSize: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const SelectionCoversThePageAndGoesIndeterminate: Story = {
-  tags: ["!autodocs"],
   args: { selectable: true, onSelectionChange: fn() },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
@@ -277,14 +312,13 @@ export const SelectionCoversThePageAndGoesIndeterminate: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * Regression: `getRowId` used to receive the row's position within the page, so
  * `(row, i) => i` produced the same ids on every page. Selecting a row on page 1 made
  * the matching row on page 2 look selected too, and React saw duplicate keys.
  */
 export const RowIdsDoNotRepeatAcrossPages: Story = {
-  tags: ["!autodocs"],
   render: () => (
     <DataTable
       caption="Elements keyed by position in the list"
@@ -348,9 +382,8 @@ function ServerSide({
   );
 }
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const ManualPaginationDoesNotSliceAgain: Story = {
-  tags: ["!autodocs"],
   args: { onPageChange: fn() },
   render: (args) => <ServerSide onPageChange={args.onPageChange!} />,
   play: async ({ canvasElement, args }) => {
@@ -378,23 +411,6 @@ const BRANDS = ["blue", "green", "purple"] as const;
  * combinations rather than the `blue`/`light` default alone.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          'import { DataTable } from "@galarap/ui";',
-          "",
-          "<DataTable",
-          '  caption="The first twelve chemical elements"',
-          "  data={elements}",
-          "  columns={columns}",
-          "  getRowId={(e) => e.position}",
-          "  searchable",
-          "/>",
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <div className="flex flex-col gap-3">
       {(["light", "dark"] as const).map((scheme) => (

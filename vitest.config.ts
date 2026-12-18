@@ -12,6 +12,12 @@ export default mergeConfig(
   viteConfig,
   defineConfig({
     test: {
+      /* Three engines at once, each worker driving a browser page of its own: with a
+         worker per core the pages starve one another, a popup's transition overruns
+         the second a story waits for it, and a run fails somewhere different each
+         time (3 of 14 full runs, measured on 18 cores). Half the cores leaves a core
+         to each page; 8 of 8 runs passed, in the same minute. */
+      maxWorkers: "50%",
       projects: [
         {
           extends: true,
@@ -24,7 +30,11 @@ export default mergeConfig(
               enabled: true,
               provider: playwright({}),
               headless: true,
-              instances: [{ browser: "chromium" }],
+              instances: [
+                { browser: "chromium" },
+                { browser: "firefox" },
+                { browser: "webkit" },
+              ],
             },
           },
         },

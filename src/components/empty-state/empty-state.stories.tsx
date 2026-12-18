@@ -1,11 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 
-import {
-  FolderGlyph,
-  PlusGlyph,
-  SearchGlyph,
-} from "../../../.storybook/glyphs.js";
+import { FolderGlyph, PlusGlyph, SearchGlyph } from "../../../site/glyphs.js";
 import {
   expectSchemesDiffer,
   matrixCell,
@@ -73,13 +69,12 @@ export const NoResults: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * The title is a real heading at the level asked for, the glyph is hidden from assistive
  * tech, and the actions are reachable.
  */
 export const HeadingAndHiddenGlyph: Story = {
-  tags: ["!autodocs"],
   render: NoResults.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -98,19 +93,6 @@ export const HeadingAndHiddenGlyph: Story = {
 };
 
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          "    <EmptyState>…</EmptyState>",
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <ThemeMatrixGrid>
       {(brand, scheme) => (

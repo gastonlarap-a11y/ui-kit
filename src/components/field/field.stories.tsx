@@ -73,7 +73,6 @@ export const Disabled: Story = {
 };
 
 export const AssociatesLabelAndDescription: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByLabelText("Work email");
@@ -87,7 +86,6 @@ export const AssociatesLabelAndDescription: Story = {
 };
 
 export const ReportsMissingValue: Story = {
-  tags: ["!autodocs"],
   render: WithValidation.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -110,19 +108,6 @@ export const ReportsMissingValue: Story = {
  * page background — so it is the one worth seeing in all six combinations.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          '    <Field name="email">…</Field>',
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <ThemeMatrixGrid>
       {(brand, scheme) => (

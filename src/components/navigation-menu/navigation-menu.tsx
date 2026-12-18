@@ -60,7 +60,7 @@ export function NavigationMenu({
           <BaseNavigationMenu.Popup
             data-slot="navigation-menu-popup"
             className={cn(
-              "overflow-hidden rounded-(--ui-radius-lg) border border-border bg-surface-overlay text-fg shadow-(--ui-shadow-lg)",
+              "overflow-hidden rounded-(--ui-radius-lg) border-(length:--ui-border-width) border-border bg-surface-overlay text-fg shadow-(--ui-shadow-lg)",
               "origin-(--transform-origin) transition-[opacity,transform] duration-(--ui-duration-fast) ease-(--ui-ease-out)",
               "data-ending-style:scale-95 data-ending-style:opacity-0",
               "data-starting-style:scale-95 data-starting-style:opacity-0",
@@ -105,9 +105,9 @@ export function NavigationMenuItem(
 }
 
 const entryClasses = [
-  "inline-flex h-(--ui-control-height-md) items-center gap-1 rounded-(--ui-radius-md) px-3 text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-medium text-fg select-none",
+  "inline-flex h-(--ui-control-height-md) items-center gap-1 rounded-(--ui-radius-md) px-(--ui-control-padding-md) text-(length:--ui-text-sm)/(--ui-text-sm--line-height) font-(--ui-font-weight-medium) text-fg select-none",
   "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none hover:bg-muted",
-  "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
+  "focus-visible:outline-(length:--ui-focus-ring-width) focus-visible:outline-solid focus-visible:outline-offset-(--ui-focus-ring-offset) focus-visible:outline-ring",
 ];
 
 /**
@@ -175,8 +175,8 @@ export function NavigationMenuLink({
       className={cn(
         "flex flex-col gap-0.5 rounded-(--ui-radius-md) px-3 py-2 text-(length:--ui-text-sm)/(--ui-text-sm--line-height)",
         "transition-colors duration-(--ui-duration-fast) ease-(--ui-ease-out) outline-none hover:bg-muted",
-        "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid",
-        "data-active:bg-muted data-active:font-medium",
+        "focus-visible:outline-(length:--ui-focus-ring-width) focus-visible:-outline-offset-(--ui-focus-ring-width) focus-visible:outline-ring focus-visible:outline-solid",
+        "data-active:bg-muted data-active:font-(--ui-font-weight-medium)",
         typeof className === "string" ? className : undefined,
       )}
       {...props}

@@ -153,9 +153,8 @@ export const Multiple: Story = {
   ),
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const TypingFiltersTheList: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole("combobox");
@@ -178,9 +177,8 @@ export const TypingFiltersTheList: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const NoMatchShowsTheEmptyState: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole("combobox");
@@ -194,9 +192,8 @@ export const NoMatchShowsTheEmptyState: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const ChipRemoveDeselects: Story = {
-  tags: ["!autodocs"],
   args: { multiple: true },
   render: Multiple.render,
   play: async ({ canvasElement }) => {
@@ -231,6 +228,39 @@ export const ChipRemoveDeselects: Story = {
 const BRANDS = ["blue", "green", "purple"] as const;
 
 /**
+ * Behaviour check, not a usage example.
+ *
+ * ArrowLeft from the input moves focus onto the last chip. Base UI sets no
+ * `data-highlighted` on a chip, so until the chip styled its own focus the keyboard
+ * landed on something that looked exactly like its neighbours.
+ */
+export const ArrowingOntoAChipHighlightsIt: Story = {
+  args: { multiple: true, defaultValue: [FRUITS[0], FRUITS[2]] },
+  render: Multiple.render,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const chips = () => [
+      ...canvasElement.querySelectorAll<HTMLElement>(
+        '[data-slot="combobox-chip"]',
+      ),
+    ];
+    const fill = (chip: HTMLElement) => getComputedStyle(chip).backgroundColor;
+    await expect(chips()).toHaveLength(2);
+    const resting = fill(chips()[1]!);
+
+    await userEvent.click(canvas.getByRole("combobox"));
+    await userEvent.keyboard("{Escape}{ArrowLeft}");
+
+    await waitFor(() => expect(chips()[1]).toHaveFocus());
+    await expect(fill(chips()[1]!)).not.toBe(resting);
+    await expect(fill(chips()[0]!)).toBe(resting);
+    // The popup animates out before it leaves, and while it does its list belongs to
+    // no combobox any more. The audit that follows is of the chips, with the popup gone.
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
+  },
+};
+
+/**
  * Every brand in both color schemes, so axe checks the contrast of all six
  * combinations rather than the `blue`/`light` default alone.
  *
@@ -238,22 +268,6 @@ const BRANDS = ["blue", "green", "purple"] as const;
  * contrast is covered by the item styles it shares with `Select`.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          'import { Combobox, ComboboxInput, ComboboxContent, ComboboxItem } from "@galarap/ui";',
-          "",
-          "<Combobox items={fruits}>",
-          '  <ComboboxInput placeholder="e.g. Apple" />',
-          "  <ComboboxContent>",
-          "    {(fruit) => <ComboboxItem value={fruit}>{fruit.label}</ComboboxItem>}",
-          "  </ComboboxContent>",
-          "</Combobox>",
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <div className="flex flex-col gap-3">
       {(["light", "dark"] as const).map((scheme) => (

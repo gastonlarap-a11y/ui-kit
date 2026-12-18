@@ -48,9 +48,8 @@ export const Open: Story = {
   render: Default.render,
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const TitleIsTheAccessibleName: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     await userEvent.click(
@@ -68,13 +67,12 @@ export const TitleIsTheAccessibleName: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * The difference from `Dialog`: clicking the backdrop must not answer the question for
  * the user.
  */
 export const BackdropClickDoesNotDismiss: Story = {
-  tags: ["!autodocs"],
   args: { defaultOpen: true },
   render: Default.render,
   play: async () => {
@@ -90,9 +88,8 @@ export const BackdropClickDoesNotDismiss: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const FocusReturnsToTheTrigger: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const trigger = within(canvasElement).getByRole("button", {
@@ -119,20 +116,6 @@ const BRANDS = ["blue", "green", "purple"] as const;
  * surface tokens with `Dialog`, which is covered by its own matrix.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          'import { AlertDialog, AlertDialogTrigger, AlertDialogContent } from "@galarap/ui";',
-          "",
-          "<AlertDialog>",
-          '  <AlertDialogTrigger render={<Button variant="danger">Delete</Button>} />',
-          "  <AlertDialogContent>…</AlertDialogContent>",
-          "</AlertDialog>",
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <div className="flex flex-col gap-3">
       {(["light", "dark"] as const).map((scheme) => (

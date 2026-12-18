@@ -52,12 +52,11 @@ export const InText: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * A named status that turns, and three sizes that really differ.
  */
 export const AnnouncesAndTurns: Story = {
-  tags: ["!autodocs"],
   render: Sizes.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -78,19 +77,6 @@ export const AnnouncesAndTurns: Story = {
 };
 
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          '    <Spinner className="text-accent" />',
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <ThemeMatrixGrid>
       {(brand, scheme) => (

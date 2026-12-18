@@ -42,7 +42,6 @@ export const CardPlaceholder: Story = {
 };
 
 export const IsHiddenFromAssistiveTech: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     // The loading state belongs on the container, announced once — not on each shape.
@@ -63,19 +62,6 @@ export const IsHiddenFromAssistiveTech: Story = {
  * reader would ever report. Six combinations in front of axe is the only check it gets.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          '    <Skeleton className="h-4 w-48" />',
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <ThemeMatrixGrid>
       {(brand) => (

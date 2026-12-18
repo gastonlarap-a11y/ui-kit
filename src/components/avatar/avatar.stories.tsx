@@ -41,9 +41,8 @@ export const Group: Story = {
   ),
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const GroupCollapsesTheOverflow: Story = {
-  tags: ["!autodocs"],
   render: Group.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -56,9 +55,8 @@ export const GroupCollapsesTheOverflow: Story = {
   },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const GroupWithoutOverflowShowsNoCount: Story = {
-  tags: ["!autodocs"],
   render: () => (
     <AvatarGroup max={4} aria-label="Project members">
       {MEMBERS.slice(0, 3).map((initials) => (
@@ -82,19 +80,6 @@ const BRANDS = ["blue", "green", "purple"] as const;
  * the muted pair, and it sits behind a ring that reads from the surface token.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          'import { AvatarGroup, Avatar, AvatarFallback } from "@galarap/ui";',
-          "",
-          '<AvatarGroup max={3} aria-label="Project members">',
-          "  <Avatar><AvatarFallback>AL</AvatarFallback></Avatar>",
-          "</AvatarGroup>",
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <div className="flex flex-col gap-3">
       {(["light", "dark"] as const).map((scheme) => (
@@ -164,7 +149,6 @@ export const Sizes: Story = {
 };
 
 export const FallsBackWhenTheImageFails: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     // A broken URL must leave initials, not an empty hole in the layout.

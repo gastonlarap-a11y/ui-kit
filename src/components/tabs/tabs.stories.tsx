@@ -54,7 +54,6 @@ export const WithDisabledTab: Story = {
 };
 
 export const ArrowKeysSwitchPanels: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -85,7 +84,7 @@ export const ArrowKeysSwitchPanels: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * Selection has to be visible, not just announced. This shipped broken: the tab was
  * styled on `data-selected`, which Base UI does not set on `Tabs.Tab` (it sets
@@ -94,7 +93,6 @@ export const ArrowKeysSwitchPanels: Story = {
  * WCAG 1.4.1 — colour or not, the state cannot be conveyed by assistive tech alone.
  */
 export const SelectedTabIsVisiblyDistinct: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -121,19 +119,6 @@ export const SelectedTabIsVisiblyDistinct: Story = {
  * underline is the one that has to stay visible against the list's own border.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          '    <Tabs defaultValue="overview">…</Tabs>',
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <ThemeMatrixGrid>
       {(brand) => (

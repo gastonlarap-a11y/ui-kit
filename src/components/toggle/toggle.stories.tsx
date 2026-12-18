@@ -37,9 +37,8 @@ export const Disabled: Story = {
   args: { disabled: true },
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const PressedStateIsExposed: Story = {
-  tags: ["!autodocs"],
   play: async ({ canvasElement }) => {
     const toggle = within(canvasElement).getByRole("button", { name: "Bold" });
 
@@ -59,17 +58,6 @@ const BRANDS = ["blue", "green", "purple"] as const;
  * combinations rather than the `blue`/`light` default alone.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          'import { Toggle } from "@galarap/ui";',
-          "",
-          '<Toggle aria-label="Bold" defaultPressed>B</Toggle>',
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <div className="flex flex-col gap-3">
       {(["light", "dark"] as const).map((scheme) => (

@@ -27,6 +27,8 @@ export interface SpinnerProps
   extends
     Omit<HTMLAttributes<HTMLSpanElement>, "role">,
     VariantProps<typeof spinnerVariants> {
+  /** Glyph size: 16, 20 or 24px, to sit beside small, body and large text. */
+  size?: VariantProps<typeof spinnerVariants>["size"];
   /** What a screen reader announces. Defaults to `"Loading"`. */
   label?: string;
   ref?: Ref<HTMLSpanElement>;

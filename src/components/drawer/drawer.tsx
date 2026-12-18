@@ -132,7 +132,7 @@ export function DrawerContent({
         <BaseDrawer.Popup
           data-slot="drawer-content"
           className={cn(
-            "flex flex-col gap-4 border-border bg-surface-overlay p-6 text-fg shadow-(--ui-shadow-lg)",
+            "flex flex-col gap-(--ui-surface-gap) border-border bg-surface-overlay p-(--ui-surface-padding) text-fg shadow-(--ui-shadow-lg)",
             "transition-transform duration-(--ui-duration-base) ease-(--ui-ease-out)",
             popupBySide[side],
             className,
@@ -170,12 +170,15 @@ const viewportBySide = {
 } as const;
 
 const popupBySide = {
-  bottom: "max-h-[85vh] w-full rounded-t-(--ui-radius-lg) border-t",
-  top: "max-h-[85vh] w-full rounded-b-(--ui-radius-lg) border-b",
-  start: "h-full w-80 max-w-[85vw] rounded-e-(--ui-radius-lg) border-e",
-  end: "h-full w-80 max-w-[85vw] rounded-s-(--ui-radius-lg) border-s",
-  left: "h-full w-80 max-w-[85vw] rounded-r-(--ui-radius-lg) border-r",
-  right: "h-full w-80 max-w-[85vw] rounded-l-(--ui-radius-lg) border-l",
+  bottom:
+    "max-h-[85vh] w-full rounded-t-(--ui-radius-lg) border-t-(length:--ui-border-width)",
+  top: "max-h-[85vh] w-full rounded-b-(--ui-radius-lg) border-b-(length:--ui-border-width)",
+  start:
+    "h-full w-80 max-w-[85vw] rounded-e-(--ui-radius-lg) border-e-(length:--ui-border-width)",
+  end: "h-full w-80 max-w-[85vw] rounded-s-(--ui-radius-lg) border-s-(length:--ui-border-width)",
+  left: "h-full w-80 max-w-[85vw] rounded-r-(--ui-radius-lg) border-r-(length:--ui-border-width)",
+  right:
+    "h-full w-80 max-w-[85vw] rounded-l-(--ui-radius-lg) border-l-(length:--ui-border-width)",
 } as const;
 
 export function DrawerTitle({
@@ -186,7 +189,7 @@ export function DrawerTitle({
     <BaseDrawer.Title
       data-slot="drawer-title"
       className={cn(
-        "text-(length:--ui-text-lg) leading-none font-semibold tracking-(--ui-text-lg--letter-spacing)",
+        "text-(length:--ui-text-lg) leading-none font-(--ui-font-weight-semibold) tracking-(--ui-text-lg--letter-spacing)",
         className,
       )}
       {...props}

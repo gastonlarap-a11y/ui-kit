@@ -42,7 +42,6 @@ export const Vertical: Story = {
 };
 
 export const ExposesSeparatorRole: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     // The grouping must be announced, not merely drawn.
@@ -58,19 +57,6 @@ export const ExposesSeparatorRole: Story = {
  * flipping with the scheme, this story is the only place that notices.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          '<div className="dark">',
-          '  <div data-theme="purple">',
-          "    <Separator />",
-          "  </div>",
-          "</div>",
-        ].join("\n"),
-      },
-    },
-  },
   render: (args) => (
     <ThemeMatrixGrid>
       {(brand) => (

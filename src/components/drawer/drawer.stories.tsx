@@ -67,9 +67,8 @@ export const Open: Story = {
   render: Default.render,
 };
 
-/** Behaviour check, not a usage example — kept out of the docs page. */
+/** Behaviour check, not a usage example. */
 export const TitleIsTheAccessibleName: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     await userEvent.click(
@@ -85,13 +84,12 @@ export const TitleIsTheAccessibleName: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * The swipe is an enhancement; a keyboard user gets the same exit. If Escape stopped
  * working, the drawer would be a trap on desktop.
  */
 export const EscapeClosesItAndFocusComesBack: Story = {
-  tags: ["!autodocs"],
   render: Default.render,
   play: async ({ canvasElement }) => {
     const trigger = within(canvasElement).getByRole("button", {
@@ -115,13 +113,12 @@ export const EscapeClosesItAndFocusComesBack: Story = {
 };
 
 /**
- * Behaviour check, not a usage example — kept out of the docs page.
+ * Behaviour check, not a usage example.
  *
  * Regression: the edge and the swipe direction used to be two independent props, so a
  * right-hand panel could be configured to be flicked downwards.
  */
 export const SwipeDirectionFollowsTheSide: Story = {
-  tags: ["!autodocs"],
   args: { side: "right", defaultOpen: true },
   render: FromTheRight.render,
   play: async () => {
@@ -147,22 +144,6 @@ const BRANDS = ["blue", "green", "purple"] as const;
  * the same ones `Dialog` already covers.
  */
 export const ThemeMatrix: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: [
-          'import { Drawer, DrawerTrigger, DrawerContent, DrawerTitle } from "@galarap/ui";',
-          "",
-          "<Drawer>",
-          '  <DrawerTrigger render={<Button variant="outline">Filters</Button>} />',
-          "  <DrawerContent>",
-          "    <DrawerTitle>Filters</DrawerTitle>",
-          "  </DrawerContent>",
-          "</Drawer>",
-        ].join("\n"),
-      },
-    },
-  },
   render: () => (
     <div className="flex flex-col gap-3">
       {(["light", "dark"] as const).map((scheme) => (

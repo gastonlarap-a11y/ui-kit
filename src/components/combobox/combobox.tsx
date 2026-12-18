@@ -93,14 +93,14 @@ export function ComboboxInput({
         aria-label={clearLabel}
         className={cn(iconButtonClasses)}
       >
-        <XIcon className="size-4" />
+        <XIcon className="size-(--ui-icon-size)" />
       </BaseCombobox.Clear>
       <BaseCombobox.Trigger
         data-slot="combobox-trigger"
         aria-label={triggerLabel}
         className={cn(iconButtonClasses)}
       >
-        <ChevronDownIcon className="size-4" />
+        <ChevronDownIcon className="size-(--ui-icon-size)" />
       </BaseCombobox.Trigger>
     </BaseCombobox.InputGroup>
   );
@@ -190,8 +190,10 @@ export function ComboboxChip({
     <BaseCombobox.Chip
       data-slot="combobox-chip"
       className={cn(
-        "inline-flex items-center gap-1 rounded-(--ui-radius-sm) bg-muted px-2 py-0.5 text-(length:--ui-text-xs)/(--ui-text-xs--line-height) font-medium text-muted-fg",
-        "data-highlighted:bg-accent data-highlighted:text-accent-fg",
+        "inline-flex items-center gap-1 rounded-(--ui-radius-sm) bg-muted px-(--ui-badge-padding-x) py-(--ui-badge-padding-y) text-(length:--ui-text-xs)/(--ui-text-xs--line-height) font-(--ui-font-weight-medium) text-muted-fg",
+        /* Arrowing out of the input moves real focus onto a chip. Base UI sets no
+           `data-highlighted` on it, so the state to style is the focus itself. */
+        "outline-none focus-visible:bg-accent focus-visible:text-accent-fg",
         className,
       )}
       {...props}
@@ -200,7 +202,7 @@ export function ComboboxChip({
       <BaseCombobox.ChipRemove
         data-slot="combobox-chip-remove"
         aria-label={removeLabel}
-        className="rounded-(--ui-radius-sm) opacity-60 outline-none hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid"
+        className="rounded-(--ui-radius-sm) opacity-60 outline-none hover:opacity-100 focus-visible:outline-(length:--ui-focus-ring-width) focus-visible:outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid"
       >
         <XIcon className="size-3" />
       </BaseCombobox.ChipRemove>
@@ -287,7 +289,7 @@ export function ComboboxItem({
         data-slot="combobox-item-indicator"
         className="text-accent"
       >
-        <CheckIcon className="size-4" />
+        <CheckIcon className="size-(--ui-icon-size)" />
       </BaseCombobox.ItemIndicator>
       <span className="flex-1">{children}</span>
     </BaseCombobox.Item>

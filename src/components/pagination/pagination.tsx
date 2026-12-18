@@ -33,6 +33,9 @@ export interface PaginationProps extends Omit<
   ref?: Ref<HTMLElement>;
 }
 
+/** The current page's number, the one part of "Page 3 of 12" that is not muted. */
+const currentPageClasses = "font-(--ui-font-weight-medium) text-fg";
+
 /**
  * Page navigation. Fully controlled: it renders the `page` you give it and reports
  * where the reader wants to go.
@@ -87,7 +90,7 @@ export function Pagination({
           disabled={!canPrevious}
           onActivate={() => goTo(1)}
         >
-          <ChevronFirstIcon className="size-4 rtl:-scale-x-100" />
+          <ChevronFirstIcon className="size-(--ui-icon-size) rtl:-scale-x-100" />
         </PaginationControl>
       ) : null}
 
@@ -97,7 +100,7 @@ export function Pagination({
         disabled={!canPrevious}
         onActivate={() => goTo(page - 1)}
       >
-        <ChevronLeftIcon className="size-4 rtl:-scale-x-100" />
+        <ChevronLeftIcon className="size-(--ui-icon-size) rtl:-scale-x-100" />
       </PaginationControl>
 
       {compact ? (
@@ -109,8 +112,7 @@ export function Pagination({
           aria-current="page"
           className="px-2 text-(length:--ui-text-sm)/(--ui-text-sm--line-height) whitespace-nowrap text-fg-muted tabular-nums"
         >
-          Page <span className="font-medium text-fg">{page}</span> of{" "}
-          {pageCount}
+          Page <span className={currentPageClasses}>{page}</span> of {pageCount}
         </span>
       ) : (
         buildRange(page, pageCount, siblingCount).map((entry, index) =>
@@ -148,7 +150,7 @@ export function Pagination({
         disabled={!canNext}
         onActivate={() => goTo(page + 1)}
       >
-        <ChevronRightIcon className="size-4 rtl:-scale-x-100" />
+        <ChevronRightIcon className="size-(--ui-icon-size) rtl:-scale-x-100" />
       </PaginationControl>
 
       {showEdges ? (
@@ -158,7 +160,7 @@ export function Pagination({
           disabled={!canNext}
           onActivate={() => goTo(pageCount)}
         >
-          <ChevronLastIcon className="size-4 rtl:-scale-x-100" />
+          <ChevronLastIcon className="size-(--ui-icon-size) rtl:-scale-x-100" />
         </PaginationControl>
       ) : null}
     </nav>
@@ -188,7 +190,7 @@ function PaginationControl({
       variant="ghost"
       aria-label={label}
       aria-disabled={disabled || undefined}
-      className="aria-disabled:pointer-events-none aria-disabled:opacity-50"
+      className="aria-disabled:pointer-events-none aria-disabled:opacity-(--ui-disabled-opacity)"
       onClick={() => {
         if (!disabled) onActivate();
       }}

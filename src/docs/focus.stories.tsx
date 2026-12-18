@@ -41,12 +41,15 @@ const SOURCES = import.meta.glob<string>(
   { query: "?raw", import: "default", eager: true },
 );
 
-/** `focus-visible:outline-2` and its kin: a variant, then an outline width. */
-const WIDTH = /(?<variant>(?:[\w-]+:)+)outline-(?:\d+|\[[^\]]+\])(?=["\s`])/g;
+/**
+ * `focus-visible:outline-(length:--ui-focus-ring-width)` and its kin: a variant, then
+ * an outline width, written as a token, a number or an arbitrary value.
+ */
+const WIDTH =
+  /(?<variant>(?:[\w-]+:)+)outline-(?:\d+|\[[^\]]+\]|\(length:[^)]+\))(?=["\s`])/g;
 
 /** Every focus outline width in the kit's sources comes with `outline-solid`. */
 export const EveryFocusWidthHasAStyle: Story = {
-  tags: ["!autodocs"],
   render: () => <p>Reads the kit&apos;s sources; nothing to show.</p>,
   play: async () => {
     const missing: string[] = [];
@@ -111,7 +114,6 @@ function drawnOutline(element: Element) {
 
 /** Tab through real controls: each one draws a solid two-pixel outline. */
 export const KeyboardFocusIsVisible: Story = {
-  tags: ["!autodocs"],
   render: () => (
     <div data-testid="focus-walk">
       <Controls />
