@@ -278,6 +278,11 @@ export const PaginationWalksAndResetsOnPageSize: Story = {
       ).toHaveAttribute("aria-current", "page");
     });
     await expect(canvas.getAllByRole("row")).toHaveLength(11);
+    // A story ends at rest: the popup is still fading out, with its focus guards in
+    // the document, and axe audits whatever is there when `play` returns.
+    await waitFor(() =>
+      expect(screen.queryByRole("listbox")).not.toBeInTheDocument(),
+    );
   },
 };
 

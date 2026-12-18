@@ -103,6 +103,11 @@ export const EditsNotesSuspendsAndDeletes: Story = {
     await expect(timeline()[0]).toContain("Account suspended");
 
     // Deleting asks first; cancelling keeps the record, confirming can be undone.
+    // The menu that was just used is still fading out, and it holds an item of the
+    // same name that can no longer be pressed: it leaves before the menu opens again.
+    await waitFor(() =>
+      expect(body.queryByRole("menu")).not.toBeInTheDocument(),
+    );
     await userEvent.click(canvas.getByRole("button", { name: "More" }));
     await userEvent.click(
       await body.findByRole("menuitem", { name: "Delete customer" }),
@@ -116,6 +121,9 @@ export const EditsNotesSuspendsAndDeletes: Story = {
     );
     await expect(heading).toBeVisible();
 
+    await waitFor(() =>
+      expect(body.queryByRole("menu")).not.toBeInTheDocument(),
+    );
     await userEvent.click(canvas.getByRole("button", { name: "More" }));
     await userEvent.click(
       await body.findByRole("menuitem", { name: "Delete customer" }),
