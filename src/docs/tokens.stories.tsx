@@ -430,3 +430,50 @@ export const FollowsTheSystemWhenTheHostAsks: Story = {
     );
   },
 };
+
+/**
+ * A class on `<html>` outranks the scheme the host declared, wherever the host wrote it.
+ *
+ * `:root { color-scheme: light dark }` is how most applications ask to follow the system,
+ * and it weighs exactly what `.dark` weighs: written after the kit's import it won on
+ * order, and the reader's own choice — the class a theme toggle sets — did nothing. Found
+ * in a consumer that had that line. The kit's rule for the document itself is
+ * `:root.dark`, which no bare `:root` can tie with.
+ */
+export const AClassOnTheDocumentOutranksTheHostsScheme: Story = {
+  render: () => (
+    <div className="dark rounded-lg bg-canvas p-3 text-fg" data-testid="dark">
+      Dark
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const root = document.documentElement;
+    const before = root.className;
+    // The host's own line, after everything the kit wrote.
+    const host = document.createElement("style");
+    host.textContent = ":root { color-scheme: light dark; }";
+    document.head.append(host);
+    // Painted on the document itself, outside any themed wrapper of the story.
+    const probe = document.createElement("div");
+    probe.className = "bg-canvas";
+    document.body.append(probe);
+
+    try {
+      root.classList.remove("dark", "light");
+      await expect(getComputedStyle(root).colorScheme).toBe("light dark");
+
+      root.classList.add("dark");
+      await expect(getComputedStyle(root).colorScheme).toBe("dark");
+      await expect(background(probe)).toBe(
+        background(within(canvasElement).getByTestId("dark")),
+      );
+
+      root.classList.replace("dark", "light");
+      await expect(getComputedStyle(root).colorScheme).toBe("light");
+    } finally {
+      probe.remove();
+      host.remove();
+      root.className = before;
+    }
+  },
+};

@@ -31,7 +31,7 @@ const en = {
   systemBody:
     'Every colour is declared once, as `light-dark(light, dark)`, and the browser picks the side from the element\'s `color-scheme`. `class="dark"` and `class="light"` only set that property, so an application that wants neither class can set it itself: declare both schemes on `html` and the kit is light or dark with the reader\'s system, and changes with it, with no script. A page that carries `<meta name="color-scheme" content="light dark">` has declared the same thing, and follows the system too.',
   systemChoice:
-    'To let a reader choose, put `class="dark"` or `class="light"` on `<html>` when they do and neither when they follow the system: a class outranks a declaration written on `html`. The preferences of this site work that way.',
+    'To let a reader choose, put `class="dark"` or `class="light"` on `<html>` when they do and neither when they follow the system: a class outranks the declaration, whether you wrote it on `html` or on `:root`. The preferences of this site work that way.',
   systemFloor:
     "`light-dark()` has been in every browser since May 2024 (Chrome 123, Firefox 120, Safari 17.5). In an older one the kit's colours do not resolve.",
   scoped: "Scoped to part of a page",
@@ -57,7 +57,7 @@ const es: typeof en = {
   systemBody:
     'Cada color se declara una vez, como `light-dark(claro, oscuro)`, y el navegador elige el lado según el `color-scheme` del elemento. `class="dark"` y `class="light"` solo fijan esa propiedad, así que una aplicación que no quiere ninguna de las dos clases puede fijarla ella misma: declara ambos esquemas en `html` y el kit queda claro u oscuro según el sistema de quien lee, y cambia con él, sin ningún script. Una página que lleva `<meta name="color-scheme" content="light dark">` ha declarado lo mismo, y también sigue al sistema.',
   systemChoice:
-    'Para dejar que quien lee elija, pon `class="dark"` o `class="light"` en `<html>` cuando lo haga y ninguna cuando siga al sistema: una clase pesa más que una declaración escrita en `html`. Las preferencias de este sitio funcionan así.',
+    'Para dejar que quien lee elija, pon `class="dark"` o `class="light"` en `<html>` cuando lo haga y ninguna cuando siga al sistema: una clase pesa más que la declaración, la hayas escrito en `html` o en `:root`. Las preferencias de este sitio funcionan así.',
   systemFloor:
     "`light-dark()` está en todos los navegadores desde mayo de 2024 (Chrome 123, Firefox 120, Safari 17.5). En uno anterior los colores del kit no se resuelven.",
   scoped: "Limitado a una parte de la página",

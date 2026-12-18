@@ -9,7 +9,7 @@ Every colour is declared once, as `light-dark()`, and the kit can follow the sys
 What is new:
 
 - **`class="light"`** opts a subtree into the light scheme, inside a dark page too. Before, nothing could.
-- **The kit follows the system when the page asks for it**: `html { color-scheme: light dark; }`, and no class. It changes with the system, with no script and no flash before the first paint. `class="dark"` or `class="light"` on `<html>` outranks it, which is how a reader's own choice is applied.
+- **The kit follows the system when the page asks for it**: `html { color-scheme: light dark; }`, and no class. It changes with the system, with no script and no flash before the first paint. `class="dark"` or `class="light"` on `<html>` outranks it — written on `html` or on `:root`, before the kit's import or after — which is how a reader's own choice is applied.
 - A value that points at a scheme token is declared once. `--ui-control-shadow: var(--ui-shadow-sm)` on `:root` is enough; it no longer needs `:root, .dark`.
 
 What changes for an application that is already using the kit:

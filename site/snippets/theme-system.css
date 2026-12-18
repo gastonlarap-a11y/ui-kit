@@ -1,8 +1,8 @@
 @import "tailwindcss";
 @import "@galarap/ui/tokens.css";
 
-/* Light or dark, whichever the reader's system is in. Written on `html`, not on `:root`,
-   so that `class="dark"` or `class="light"` on that same element outranks it. */
+/* Light or dark, whichever the reader's system is in. `class="dark"` or `class="light"`
+   on that same element outranks it, written on `html` or on `:root`. */
 html {
   color-scheme: light dark;
 }

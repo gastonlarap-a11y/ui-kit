@@ -289,12 +289,20 @@
 
 /* No `color-scheme` on `:root`. Light is the browser's default already, and declaring it
    here would override a host that set `color-scheme: light dark` for its own reasons —
-   which is now also how a host asks the kit to follow the system. */
-.dark {
+   which is now also how a host asks the kit to follow the system.
+
+   `:root.dark` beside `.dark`, for the document itself: a host's own
+   `:root { color-scheme: light dark }` weighs what a class weighs, and written after this
+   file it would win on order — the class a theme toggle sets would do nothing. With the
+   root in the selector the class always outranks it
+   (`AClassOnTheDocumentOutranksTheHostsScheme`). */
+.dark,
+:root.dark {
   color-scheme: dark;
 }
 
-.light {
+.light,
+:root.light {
   color-scheme: light;
 }
 

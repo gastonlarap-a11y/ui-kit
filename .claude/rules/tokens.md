@@ -43,6 +43,10 @@ breaks that.
   `light-dark()` reads it where it paints.
 - **`:root` declares no `color-scheme`.** Light is the browser's default; declaring it
   would override a host that asked for `light dark`, which is how it follows the system.
+- **The scheme classes are written `.dark, :root.dark` (and `.light, :root.light`).** A
+  host's `:root { color-scheme: light dark }` weighs what a bare class weighs and, after
+  the kit's import, won on order: the class on `<html>` did nothing. Keep the `:root.`
+  twin; `AClassOnTheDocumentOutranksTheHostsScheme` in `Guides/Tokens` fails without it.
 - **Portalled components are the exception, and it is not fixable in CSS.** `Dialog`,
   `AlertDialog`, `Drawer`, `Select`, `Combobox`, `Autocomplete`, `Popover`, `Tooltip`,
   `DropdownMenu` and `ConfirmProvider` render into `<body>`, so they resolve the theme of
@@ -112,6 +116,8 @@ breaks that.
   `prefers-reduced-motion: reduce` all three collapse to **1ms, never 0**: Base UI unmounts
   a popup when its transition ends, and a zero duration can skip the event and strand it.
 - **No font family, ever.** The kit inherits the host application's; shipping one would
-  force every consumer to download it.
+  force every consumer to download it. `--ui-font-mono` is not an exception but the same
+  rule for monospace: `Code` reads it, and its default is the host's own `--font-mono`
+  (`var(--font-mono, ui-monospace, monospace)`). It names no typeface.
 - `compiled.entry.css` is the precompiled fallback for non-Tailwind consumers. It must stay
   preflight-free — a component library does not reset its host's base styles.
