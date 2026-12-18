@@ -21,7 +21,13 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const SOURCES = import.meta.glob<string>(
-  ["../components/**/*.tsx", "../lib/**/*.ts", "!../**/*.stories.tsx"],
+  [
+    "../components/**/*.tsx",
+    "../lib/**/*.ts",
+    // `chart-frame.tsx` and `icons.tsx` draw too.
+    "../lib/**/*.tsx",
+    "!../**/*.stories.tsx",
+  ],
   { query: "?raw", import: "default", eager: true },
 );
 
@@ -69,7 +75,43 @@ function tokenFor(variant: string, utility: string): string | undefined {
   ) {
     return "translate-y-(--ui-press-offset)";
   }
+  // `backdrop-filter-(--ui-…)` is the property; a blur or a filter written out is not.
+  if (
+    /^backdrop-(blur|brightness|contrast|grayscale|hue-rotate|invert|opacity|saturate|sepia)(-.+)?$/.test(
+      utility,
+    ) ||
+    /^backdrop-filter-\[/.test(utility)
+  ) {
+    return "backdrop-filter-(--ui-overlay-backdrop)";
+  }
   return undefined;
+}
+
+/**
+ * What paints a floating surface or a veil carries that layer's effect, in the same
+ * string. A host makes `--ui-surface-overlay` translucent and restates one filter; a
+ * popup that painted the surface without the filter would show the page through, sharp.
+ */
+const LAYERS = [
+  ["bg-surface-overlay", "backdrop-filter-(--ui-overlay-backdrop)"],
+  ["bg-scrim", "backdrop-filter-(--ui-scrim-backdrop)"],
+] as const;
+
+function layersWithoutTheirEffect(): string[] {
+  const found: string[] = [];
+  for (const [file, source] of Object.entries(SOURCES)) {
+    for (const lexeme of source.matchAll(LEXEME)) {
+      const text = lexeme[0];
+      if (text.startsWith("/")) continue;
+      const tokens = text.slice(1, -1).split(/\s+/);
+      for (const [paint, effect] of LAYERS) {
+        if (tokens.includes(paint) && !tokens.includes(effect)) {
+          found.push(`${file}: ${paint} without ${effect}`);
+        }
+      }
+    }
+  }
+  return found;
 }
 
 /** Every class a component's source carries, with where it is. */
@@ -104,6 +146,25 @@ export const NoLookLiteralComesBack: Story = {
     await expect(tokenFor("", "opacity-0")).toBeUndefined();
     await expect(Object.keys(SOURCES).length).toBeGreaterThan(50);
 
+    await expect(tokenFor("", "backdrop-blur")).toBeDefined();
+    await expect(tokenFor("", "backdrop-saturate-150")).toBeDefined();
+    await expect(
+      tokenFor("", "backdrop-filter-(--ui-bar-backdrop)"),
+    ).toBeUndefined();
+
     await expect(lookLiterals()).toEqual([]);
+  },
+};
+
+/** Whatever paints a floating surface or a veil carries the effect a host restates. */
+export const EveryLayerCarriesItsEffect: Story = {
+  render: () => <p>Reads the kit&apos;s sources; nothing to show.</p>,
+  play: async () => {
+    // Nine sources paint the floating surface and three the veil: it finds them.
+    const paints = Object.values(SOURCES).filter((source) =>
+      source.includes("bg-surface-overlay"),
+    );
+    await expect(paints.length).toBeGreaterThanOrEqual(9);
+    await expect(layersWithoutTheirEffect()).toEqual([]);
   },
 };

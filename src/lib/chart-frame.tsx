@@ -414,7 +414,7 @@ export function ChartFrame({
               aria-hidden
               data-slot="chart-tooltip"
               className={cn(
-                "pointer-events-none absolute top-0 z-10 flex flex-col gap-1 rounded-(--ui-radius-md) border-(length:--ui-border-width) border-border bg-surface-overlay px-(--ui-item-padding-x) py-(--ui-item-padding-y) whitespace-nowrap shadow-(--ui-shadow-md)",
+                "pointer-events-none absolute top-0 z-10 flex flex-col gap-1 rounded-(--ui-radius-md) border-(length:--ui-border-width) border-border bg-surface-overlay px-(--ui-item-padding-x) py-(--ui-item-padding-y) whitespace-nowrap shadow-(--ui-shadow-md) backdrop-filter-(--ui-overlay-backdrop)",
                 chartTextClasses,
               )}
               style={

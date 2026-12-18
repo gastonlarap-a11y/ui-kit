@@ -34,7 +34,7 @@ export const iconButtonClasses = [
 
 /** What a popup is made of, with no opinion about how big it is. */
 export const popupSurfaceClasses = [
-  "rounded-(--ui-radius-md) border-(length:--ui-border-width) border-border bg-surface-overlay p-(--ui-popup-padding) text-fg shadow-(--ui-shadow-lg)",
+  "rounded-(--ui-radius-md) border-(length:--ui-border-width) border-border bg-surface-overlay backdrop-filter-(--ui-overlay-backdrop) p-(--ui-popup-padding) text-fg shadow-(--ui-shadow-lg)",
   "transition-[opacity,transform] duration-(--ui-duration-fast) ease-(--ui-ease-out)",
   "data-ending-style:scale-95 data-ending-style:opacity-0",
   "data-starting-style:scale-95 data-starting-style:opacity-0",

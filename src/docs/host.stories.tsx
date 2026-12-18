@@ -4,6 +4,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
 import type { CSSProperties, ReactNode } from "react";
 
 import { Alert, AlertTitle } from "../components/alert/alert.js";
+import { AppShellHeader } from "../components/app-shell/app-shell.js";
 import { Badge } from "../components/badge/badge.js";
 import { Button } from "../components/button/button.js";
 import {
@@ -14,6 +15,12 @@ import {
   CardTitle,
 } from "../components/card/card.js";
 import { Checkbox } from "../components/checkbox/checkbox.js";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "../components/dialog/dialog.js";
 import { Input } from "../components/input/input.js";
 import { Radio, RadioGroup } from "../components/radio/radio.js";
 import {
@@ -647,5 +654,171 @@ export const HostCanRestateTheLook: Story = {
         "active:translate-y-(--ui-press-offset)",
       ]),
     );
+  },
+};
+
+/** The `backdrop-filter` an element computes to; WebKit before 18 only had the prefix. */
+function backdropOf(element: Element): string {
+  const style = getComputedStyle(element);
+  return (
+    style.backdropFilter ||
+    style.getPropertyValue("-webkit-backdrop-filter") ||
+    "nothing computed"
+  );
+}
+
+/** How opaque an element's background is: `oklab(… / 0.85)` → `0.85`, no alpha → `1`. */
+function alphaOf(element: Element): string {
+  const { backgroundColor } = getComputedStyle(element);
+  return /\/\s*([\d.]+)\)$/.exec(backgroundColor)?.[1] ?? "1";
+}
+
+/**
+ * Every effect a host can restate: the property, what it is restated to, the element it
+ * must reach and what that reads before and after. `before` is what the kit always
+ * drew — no filter on what floats or on the veil, a blurred bar at 85% of the canvas.
+ */
+const EFFECTS: Array<{
+  property: string;
+  value: string;
+  target: string;
+  read: (element: Element) => string;
+  before: string;
+  after: string;
+}> = [
+  {
+    property: "--ui-overlay-backdrop",
+    value: "blur(4px)",
+    target: "[data-slot=dialog-content]",
+    read: backdropOf,
+    before: "none",
+    after: "blur(4px)",
+  },
+  {
+    property: "--ui-scrim-backdrop",
+    value: "blur(2px)",
+    target: "[data-slot=dialog-backdrop]",
+    read: backdropOf,
+    before: "none",
+    after: "blur(2px)",
+  },
+  {
+    property: "--ui-bar-backdrop",
+    value: "none",
+    target: "[data-slot=app-shell-header]",
+    read: backdropOf,
+    before: "blur(8px)",
+    after: "none",
+  },
+  {
+    property: "--ui-bar-opacity",
+    value: "100%",
+    target: "[data-slot=app-shell-header]",
+    read: alphaOf,
+    before: "0.85",
+    after: "1",
+  },
+];
+
+function readEffects(): Record<string, string> {
+  return Object.fromEntries(
+    EFFECTS.map(({ property, target, read }) => {
+      const element = document.querySelector(target);
+      return [property, element ? read(element) : "not on the page"];
+    }),
+  );
+}
+
+/**
+ * Behaviour check, not a usage example.
+ *
+ * Blur and translucency are the host's to ask for. What floats and the veil behind a
+ * modal filter nothing until `--ui-overlay-backdrop` and `--ui-scrim-backdrop` say so,
+ * and the blur the bar always had can be turned off, with how opaque it is. Read twice,
+ * like the look: before, each is what the kit drew; after, what the host said.
+ */
+export const HostCanRestateTheEffects: Story = {
+  render: () => (
+    <>
+      <AppShellHeader>Bar</AppShellHeader>
+      <Dialog defaultOpen>
+        <DialogContent>
+          <DialogTitle>Effects</DialogTitle>
+          <DialogDescription>
+            A surface that floats, over a veil.
+          </DialogDescription>
+        </DialogContent>
+      </Dialog>
+    </>
+  ),
+  play: async () => {
+    const root = document.documentElement;
+    await within(document.body).findByRole("dialog", { name: "Effects" });
+    try {
+      await expect(readEffects()).toEqual(
+        Object.fromEntries(
+          EFFECTS.map((probe) => [probe.property, probe.before]),
+        ),
+      );
+      for (const { property, value } of EFFECTS) {
+        root.style.setProperty(property, value);
+      }
+      await waitFor(() =>
+        expect(readEffects()).toEqual(
+          Object.fromEntries(
+            EFFECTS.map((probe) => [probe.property, probe.after]),
+          ),
+        ),
+      );
+    } finally {
+      for (const { property } of EFFECTS) root.style.removeProperty(property);
+    }
+  },
+};
+
+/**
+ * Behaviour check, not a usage example.
+ *
+ * A class the consumer passes still wins. The kit's class writes the whole
+ * `backdrop-filter`, and comes later in the stylesheet than `backdrop-blur-*`, so a
+ * `className="backdrop-blur-sm"` that was not merged against it would be dropped in
+ * silence — with the property at its default, by a `none`. `cn` knows the two conflict.
+ */
+export const AClassOfTheConsumersOutranksTheEffect: Story = {
+  render: () => (
+    <>
+      <AppShellHeader className="backdrop-blur-xs">Bar</AppShellHeader>
+      <Dialog defaultOpen>
+        <DialogContent
+          className="backdrop-blur-sm"
+          backdropProps={{ className: "backdrop-blur-md" }}
+        >
+          <DialogTitle>Effects</DialogTitle>
+          <DialogDescription>
+            A surface that floats, over a veil.
+          </DialogDescription>
+        </DialogContent>
+      </Dialog>
+    </>
+  ),
+  play: async () => {
+    const root = document.documentElement;
+    await within(document.body).findByRole("dialog", { name: "Effects" });
+    const read = () =>
+      ["app-shell-header", "dialog-content", "dialog-backdrop"].map((slot) => {
+        const element = document.querySelector(`[data-slot=${slot}]`);
+        return element ? backdropOf(element) : "not on the page";
+      });
+    const theirs = ["blur(4px)", "blur(8px)", "blur(12px)"];
+    try {
+      await expect(read()).toEqual(theirs);
+      // And when the host has restated the property as well, the class is still closer.
+      for (const { property } of EFFECTS.slice(0, 3)) {
+        root.style.setProperty(property, "blur(20px)");
+      }
+      await expect(read()).toEqual(theirs);
+    } finally {
+      for (const { property } of EFFECTS) root.style.removeProperty(property);
+    }
   },
 };

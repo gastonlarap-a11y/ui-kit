@@ -33,6 +33,11 @@ const GROUPS = [
     name: "motion",
     properties: "--ui-duration-fast|base|slow, --ui-ease-out",
   },
+  {
+    name: "effects",
+    properties:
+      "--ui-overlay-backdrop, --ui-scrim-backdrop, --ui-bar-backdrop, --ui-bar-opacity",
+  },
 ] as const;
 
 const en = {
@@ -42,7 +47,13 @@ Everything the components read is a \`--ui-*\` custom property, so an applicatio
   properties: "The properties",
   tableLabel: "Properties by group",
   group: "Group",
-  groups: { colour: "Colour", scale: "Scale", look: "Look", motion: "Motion" },
+  groups: {
+    colour: "Colour",
+    scale: "Scale",
+    look: "Look",
+    motion: "Motion",
+    effects: "Effects",
+  },
   live: "[Customization](/guides/customization) lets you move the scale and the look live and copy the block.",
   know: "Three things to know",
   knowList: `- **Contrast becomes yours.** The kit measures its own palette in every combination; once you point the colours at yours, those guarantees describe the kit's values, not your application's.
@@ -62,6 +73,7 @@ Todo lo que leen los componentes es una propiedad \`--ui-*\`, así que una aplic
     scale: "Escala",
     look: "Aspecto",
     motion: "Movimiento",
+    effects: "Efectos",
   },
   live: "En [Personalización](/guides/customization) puedes mover la escala y el aspecto en vivo y copiar el bloque.",
   know: "Tres cosas que conviene saber",

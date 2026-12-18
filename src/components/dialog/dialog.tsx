@@ -48,7 +48,7 @@ export function DialogClose(props: ComponentProps<typeof BaseDialog.Close>) {
 
 export const dialogContentVariants = tv({
   base: [
-    "relative flex w-full flex-col gap-(--ui-surface-gap) rounded-(--ui-radius-lg) border-(length:--ui-border-width) border-border bg-surface-overlay p-(--ui-surface-padding) text-fg shadow-(--ui-shadow-lg)",
+    "relative flex w-full flex-col gap-(--ui-surface-gap) rounded-(--ui-radius-lg) border-(length:--ui-border-width) border-border bg-surface-overlay p-(--ui-surface-padding) text-fg shadow-(--ui-shadow-lg) backdrop-filter-(--ui-overlay-backdrop)",
     "transition-[opacity,transform] duration-(--ui-duration-base) ease-(--ui-ease-out)",
     "data-ending-style:scale-95 data-ending-style:opacity-0",
     "data-starting-style:scale-95 data-starting-style:opacity-0",
@@ -140,7 +140,7 @@ export function DialogContent({
         data-slot="dialog-backdrop"
         {...backdropProps}
         className={cn(
-          "fixed inset-0 bg-scrim",
+          "fixed inset-0 bg-scrim backdrop-filter-(--ui-scrim-backdrop)",
           "transition-opacity duration-(--ui-duration-base) ease-(--ui-ease-out)",
           "data-ending-style:opacity-0 data-starting-style:opacity-0",
           backdropClassName,
@@ -156,10 +156,12 @@ export function DialogContent({
       >
         <BaseDialog.Popup
           data-slot="dialog-content"
-          className={dialogContentVariants({
-            size,
-            className: typeof className === "string" ? className : undefined,
-          })}
+          // Through `cn`, not through the variants' own merge: `cn` is the one that
+          // knows a `backdrop-blur-*` passed here replaces the kit's backdrop filter.
+          className={cn(
+            dialogContentVariants({ size }),
+            typeof className === "string" ? className : undefined,
+          )}
           {...props}
         >
           {children}

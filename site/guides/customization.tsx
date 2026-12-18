@@ -41,6 +41,7 @@ import {
 import { useEffect, useState } from "react";
 
 import { CodeBlock } from "../lib/code.js";
+import * as effectsGlass from "../snippets/effects-glass.css?highlight";
 import { useCopy } from "../lib/i18n.js";
 import { H2, Text } from "../lib/prose.js";
 import { Guide } from "./guide.js";
@@ -143,6 +144,11 @@ const en = {
   classicBody: `Up to 0.10 the kit drew rounder corners, controls on a soft shadow that moved a pixel when pressed, wider buttons and cards, and tighter table rows. Nothing was removed: that look is the **Classic** preset above, nine values and one shadow. No colour changed, so every ratio in [Tokens and contrast](/guides/tokens) is the same in both.
 
 An application that wants to keep it pastes this once, after the kit's import.`,
+  effects: "Blur and translucency",
+  effectsBody:
+    "Off unless you ask. What floats — a dialog, a popover, a menu, a toast — and the veil behind a modal filter nothing behind them; only the bar of `AppShell` blurs what scrolls under it, at 85% of the canvas. Each is a property that takes a `backdrop-filter` value: `--ui-overlay-backdrop`, `--ui-scrim-backdrop` and `--ui-bar-backdrop`, with `--ui-bar-opacity` beside the last. Frosted popups are a filter and a surface the page shows through:",
+  effectsNote:
+    'The contrast the kit measures is against the opaque surface: once it is translucent, what shows through is yours to check. The media query gives solid surfaces back where the browser reports that preference, which Chrome and Edge do today. A bar with no effect at all is `--ui-bar-backdrop: none` with `--ui-bar-opacity: 100%`. To filter one part only, pass it a class: `className="backdrop-blur-sm"` replaces the property there.',
   where: "Where it goes",
   whereBody: `Paste the block after the kit's import, so it wins on order. The properties are plain declarations on \`:root\`; restated on any other element they apply to that subtree, which is how the preview above changes without the rest of the page. Popups render into \`<body>\` and read the document's values: turn on **Apply to this whole site** to see the select's list follow.
 
@@ -247,6 +253,11 @@ const es: typeof en = {
   classicBody: `Hasta la 0.10 el kit dibujaba esquinas más redondas, controles sobre una sombra suave que se movían un píxel al presionarlos, botones y tarjetas más anchos y filas de tabla más apretadas. No se quitó nada: ese aspecto es el estilo **Clásico** de arriba, nueve valores y una sombra. Ningún color cambió, así que cada razón de [Tokens y contraste](/guides/tokens) es la misma en los dos.
 
 Una aplicación que quiera conservarlo pega esto una sola vez, después del import del kit.`,
+  effects: "Desenfoque y transparencia",
+  effectsBody:
+    "Apagados salvo que los pidas. Lo que flota —un diálogo, un popover, un menú, un toast— y el velo detrás de un modal no filtran nada de lo que tienen detrás; solo la barra de `AppShell` desenfoca lo que pasa por debajo, al 85% del lienzo. Cada uno es una propiedad que recibe un valor de `backdrop-filter`: `--ui-overlay-backdrop`, `--ui-scrim-backdrop` y `--ui-bar-backdrop`, con `--ui-bar-opacity` junto a la última. Unos popups esmerilados son un filtro y una superficie que deja ver la página:",
+  effectsNote:
+    'El contraste que mide el kit es contra la superficie opaca: una vez que es translúcida, lo que se ve a través te toca comprobarlo a ti. La media query devuelve superficies sólidas donde el navegador informa esa preferencia, cosa que hoy hacen Chrome y Edge. Una barra sin ningún efecto es `--ui-bar-backdrop: none` con `--ui-bar-opacity: 100%`. Para filtrar una sola parte, pásale una clase: `className="backdrop-blur-sm"` reemplaza allí a la propiedad.',
   where: "Dónde va",
   whereBody: `Pega el bloque después del import del kit, para que gane por orden. Las propiedades son declaraciones simples en \`:root\`; redefinidas en cualquier otro elemento se aplican a ese subárbol, que es como la vista previa de arriba cambia sin el resto de la página. Los popups se dibujan dentro de \`<body>\` y leen los valores del documento: activa **Aplicar a todo este sitio** para ver que la lista del select también los sigue.
 
@@ -736,6 +747,11 @@ export function CustomizationGuide() {
       <div data-slot="classic-look">
         <CodeBlock code={classic} />
       </div>
+
+      <H2 id="blur-and-translucency">{t.effects}</H2>
+      <Text>{t.effectsBody}</Text>
+      <CodeBlock {...effectsGlass} />
+      <Text>{t.effectsNote}</Text>
 
       <H2 id="where-it-goes">{t.where}</H2>
       <Text>{t.whereBody}</Text>

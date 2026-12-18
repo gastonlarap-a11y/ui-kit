@@ -120,7 +120,7 @@ export function DrawerContent({
       <BaseDrawer.Backdrop
         data-slot="drawer-backdrop"
         className={cn(
-          "fixed inset-0 bg-scrim",
+          "fixed inset-0 bg-scrim backdrop-filter-(--ui-scrim-backdrop)",
           "transition-opacity duration-(--ui-duration-base) ease-(--ui-ease-out)",
           "data-ending-style:opacity-0 data-starting-style:opacity-0",
         )}
@@ -132,7 +132,7 @@ export function DrawerContent({
         <BaseDrawer.Popup
           data-slot="drawer-content"
           className={cn(
-            "flex flex-col gap-(--ui-surface-gap) border-border bg-surface-overlay p-(--ui-surface-padding) text-fg shadow-(--ui-shadow-lg)",
+            "flex flex-col gap-(--ui-surface-gap) border-border bg-surface-overlay p-(--ui-surface-padding) text-fg shadow-(--ui-shadow-lg) backdrop-filter-(--ui-overlay-backdrop)",
             "transition-transform duration-(--ui-duration-base) ease-(--ui-ease-out)",
             popupBySide[side],
             className,

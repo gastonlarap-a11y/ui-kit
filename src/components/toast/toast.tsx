@@ -145,7 +145,7 @@ export function ToastRoot({
     <BaseToast.Root
       data-slot="toast"
       className={cn(
-        "relative flex flex-col gap-1 rounded-(--ui-radius-lg) border-(length:--ui-border-width) border-border bg-surface-overlay p-(--ui-popover-padding) text-fg shadow-(--ui-shadow-lg)",
+        "relative flex flex-col gap-1 rounded-(--ui-radius-lg) border-(length:--ui-border-width) border-border bg-surface-overlay p-(--ui-popover-padding) text-fg shadow-(--ui-shadow-lg) backdrop-filter-(--ui-overlay-backdrop)",
         "transition-[opacity,transform] duration-(--ui-duration-base) ease-(--ui-ease-out)",
         "data-ending-style:opacity-0 data-starting-style:opacity-0",
         /* Slides in from the edge the viewport is pinned to. `translate-x` is a physical

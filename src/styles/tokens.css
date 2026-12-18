@@ -208,6 +208,23 @@
   --ui-cell-padding-y: 0.625rem;
   --ui-badge-padding-x: 0.5rem;
   --ui-badge-padding-y: 0.125rem;
+
+  /* Effects: what a layer does to what is behind it, as a `backdrop-filter` value. Off
+     for what floats and for the veil, because the kit never drew one there; the bar a
+     page scrolls under always blurred, at 85% of the canvas. A host with a translucent
+     window, or one that frosts its popups, restates the filter and gives the surface a
+     colour the page shows through:
+
+       --ui-overlay-backdrop: blur(20px) saturate(1.6);
+       --ui-surface-overlay: light-dark(oklch(1 0 0 / 0.72), oklch(0.26 0.01 258 / 0.72));
+
+     The contrast `Guides/Tokens` measures is against the opaque surface. Whoever makes
+     one translucent owns what shows through it, and puts both back under
+     `prefers-reduced-transparency: reduce`. */
+  --ui-overlay-backdrop: none;
+  --ui-scrim-backdrop: none;
+  --ui-bar-backdrop: blur(8px);
+  --ui-bar-opacity: 85%;
 }
 
 /* ---------------------------------------------------------------------------

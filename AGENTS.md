@@ -115,7 +115,8 @@ linter does not support.
   focus-ring widths, the two font weights, disabled opacity, a control's padding, gap and
   shadow, glyph and indicator sizes, the padding of surfaces, list items, cells and badges
   (`border-(length:--ui-border-width)`, `font-(--ui-font-weight-medium)`,
-  `px-(--ui-control-padding-md)`). Every default is what the kit always drew. `Guides/Look`
+  `px-(--ui-control-padding-md)`), and an effect: the `backdrop-filter` of what floats, of
+  the veil and of the bar (`backdrop-filter-(--ui-overlay-backdrop)`). Every default is what the kit always drew — for an effect, nothing but the bar's blur. `Guides/Look`
   refuses the literal and `Guides/Host` measures that each property reaches its component.
 - Never impose a font family and never add an icon dependency: the kit inherits the host
   application's typography and draws its few glyphs inline.

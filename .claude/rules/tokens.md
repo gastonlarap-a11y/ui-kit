@@ -64,6 +64,15 @@ breaks that.
   Customization guide prints. That used to need `:root, .dark`, because the shadow's
   colour was resolved where the alias was declared; its colour is a `light-dark()` now,
   and resolves on the control.
+- **An effect is a property too, and off unless the kit always drew it.**
+  `--ui-overlay-backdrop` (what floats) and `--ui-scrim-backdrop` (the veil) are `none`;
+  `--ui-bar-backdrop` is `blur(8px)` and `--ui-bar-opacity` `85%`, what `AppShellHeader`
+  drew as literals. Each is a whole `backdrop-filter` value, consumed as
+  `backdrop-filter-(--ui-overlay-backdrop)` — never `backdrop-blur-*` in a component.
+  Whatever paints `bg-surface-overlay` or `bg-scrim` carries its filter in the same
+  string (`EveryLayerCarriesItsEffect` in `Guides/Look`): a host makes the surface
+  translucent, and one that painted it without the filter would show the page through,
+  sharp. `HostCanRestateTheEffects` in `Guides/Host` measures each on its element.
 - **A default changes with a preset that restores it.** The values of 0.11 (radii of
   6/8/12px, flat controls, no press offset) replaced the ones the kit drew before, and the
   old look stayed as the `Classic` preset in `site/guides/customization.tsx`, with its CSS

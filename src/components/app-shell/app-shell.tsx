@@ -462,7 +462,7 @@ export function AppShellHeader({
     <header
       data-slot="app-shell-header"
       className={cn(
-        "sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 border-b-(length:--ui-border-width) border-border bg-canvas/85 px-4 backdrop-blur",
+        "sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 border-b-(length:--ui-border-width) border-border bg-canvas/(--ui-bar-opacity) px-4 backdrop-filter-(--ui-bar-backdrop)",
         className,
       )}
       {...props}
