@@ -1,0 +1,4 @@
+/* The element your application renders into. */
+#root {
+  isolation: isolate;
+}

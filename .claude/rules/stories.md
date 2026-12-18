@@ -42,7 +42,7 @@ example does not live in a story.
 - **Assert on class tokens, not substrings.** `hover:bg-accent-hover` contains `bg-accent`,
   so a substring check passes for the wrong reason.
 - **Every component ships a `ThemeMatrix` story**, built on `ThemeMatrixGrid` from
-  `.storybook/theme-matrix.js` — never a hand-rolled grid, so all 65 audit the same six
+  `.storybook/theme-matrix.js` — never a hand-rolled grid, so all 66 audit the same six
   combinations. The helper gives you `cell-<scheme>-<brand>` and `row-<scheme>` test ids,
   `readPerBrand` to sample one computed colour across the three palettes, and
   `expectSchemesDiffer` / `expectBrandsDiffer`. Address a cell by name rather than counting

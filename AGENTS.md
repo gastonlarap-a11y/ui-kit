@@ -119,7 +119,10 @@ linter does not support.
   the veil and of the bar (`backdrop-filter-(--ui-overlay-backdrop)`). Every default is what the kit always drew — for an effect, nothing but the bar's blur. `Guides/Look`
   refuses the literal and `Guides/Host` measures that each property reaches its component.
 - Never impose a font family and never add an icon dependency: the kit inherits the host
-  application's typography and draws its few glyphs inline.
+  application's typography and draws its few glyphs inline. `Code` is the one component
+  that asks for a family, and it asks the host: `--ui-font-mono` defaults to the
+  `--font-mono` of the host's Tailwind and to the platform's monospace without it. No
+  component names a typeface, and nothing is downloaded.
 - A focus outline width always comes with `outline-solid` under the same variant
   (`focus-visible:outline-2 focus-visible:outline-solid`). `outline-none` sets
   `--tw-outline-style: none`, and a width on its own draws with that style: nothing. The
@@ -129,7 +132,7 @@ linter does not support.
 
 - `src/index.ts` is the only entry point; `src/lib/` is internal except for what the
   barrel re-exports.
-- **Atoms never import another component** — only `src/lib/`. That is 59 of the 65
+- **Atoms never import another component** — only `src/lib/`. That is 60 of the 66
   components and the invariant still holds for all of them.
 - **A composite may compose atoms**, and must keep its behaviour in a `src/lib/` hook with
   no JSX, exported on its own so a consumer can rebuild the markup and keep the logic.
@@ -159,7 +162,7 @@ linter does not support.
 
 ## Theme coverage
 
-All 65 components render the 3 brands × 2 schemes matrix, so a contrast regression in
+All 66 components render the 3 brands × 2 schemes matrix, so a contrast regression in
 `green` or `dark` fails CI for every one of them. The grid, the cell lookup and the two
 assertions every matrix repeats live in `.storybook/theme-matrix.tsx`; a new component
 composes `ThemeMatrixGrid` and asserts what is brand- or scheme-dependent about itself

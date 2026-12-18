@@ -27,7 +27,7 @@ const GROUPS = [
   {
     name: "look",
     properties:
-      "--ui-border-width, --ui-border-width-thick, --ui-focus-ring-width, --ui-font-weight-medium|semibold, --ui-disabled-opacity, --ui-hover-opacity, --ui-press-offset, --ui-control-padding-sm|md|lg, --ui-button-padding-sm|md|lg, --ui-control-gap, --ui-control-shadow, --ui-icon-size, --ui-indicator-size, --ui-switch-width|height, --ui-surface-padding, --ui-surface-gap, --ui-popover-padding, --ui-popup-padding, --ui-item-padding-x|y, --ui-cell-padding-x|y, --ui-badge-padding-x|y, --ui-sidebar-width, --ui-sidebar-width-collapsed",
+      "--ui-border-width, --ui-border-width-thick, --ui-focus-ring-width, --ui-font-weight-medium|semibold, --ui-font-mono, --ui-disabled-opacity, --ui-hover-opacity, --ui-press-offset, --ui-control-padding-sm|md|lg, --ui-button-padding-sm|md|lg, --ui-control-gap, --ui-control-shadow, --ui-icon-size, --ui-indicator-size, --ui-switch-width|height, --ui-surface-padding, --ui-surface-gap, --ui-popover-padding, --ui-popup-padding, --ui-item-padding-x|y, --ui-cell-padding-x|y, --ui-badge-padding-x|y, --ui-sidebar-width, --ui-sidebar-width-collapsed",
   },
   {
     name: "motion",

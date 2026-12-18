@@ -65,7 +65,7 @@ Copy the structure from `src/components/button/button.stories.tsx`:
   (`size?: VariantProps<typeof xVariants>["size"]`), as `button.tsx` does.
 - A `play` function per behaviour worth guaranteeing.
 - **A `ThemeMatrix` story**, built on `ThemeMatrixGrid` from `.storybook/theme-matrix.js`
-  so all 65 components audit the same six combinations. Do not hand-roll the grid. Assert
+  so all 66 components audit the same six combinations. Do not hand-roll the grid. Assert
   what is genuinely brand- or scheme-dependent about _your_ component with `readPerBrand`
   — `--ui-surface` is white in all three light palettes, so a test that samples it in
   light can never fail. `button.stories.tsx` is the exemplar for an in-place component,

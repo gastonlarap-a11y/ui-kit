@@ -6,12 +6,17 @@ import * as install from "../snippets/install.sh?highlight";
 import * as overrideClass from "../snippets/override-class.tsx?highlight";
 import * as overrideSlot from "../snippets/override-slot.css?highlight";
 import * as precompiled from "../snippets/setup-precompiled.ts?highlight";
+import * as root from "../snippets/setup-root.css?highlight";
 import * as tailwind from "../snippets/setup-tailwind.css?highlight";
 import { Guide } from "./guide.js";
 
 const en = {
   install: "Install",
-  requires: "Requires React 19.",
+  requires:
+    "Requires React 19 and, for the Tailwind path, Tailwind CSS 4.3 or newer. The kit declares each colour once with `light-dark()`, so it needs a browser that has it: Chrome and Edge 123, Firefox 120, Safari 17.5 — all since May 2024.",
+  popups: "Popups",
+  popupsBody:
+    "Dialogs, menus and tooltips render into `<body>`. Give the element your application renders into a stacking context of its own, as Base UI recommends, so a `z-index` in your page never paints over them:",
   styles: "Set up the styles",
   stylesIntro:
     "Pick one of the two paths. Both give the same result; the first produces less CSS.",
@@ -40,7 +45,11 @@ const en = {
 
 const es: typeof en = {
   install: "Instalación",
-  requires: "Requiere React 19.",
+  requires:
+    "Requiere React 19 y, para el camino con Tailwind, Tailwind CSS 4.3 o posterior. El kit declara cada color una sola vez con `light-dark()`, así que necesita un navegador que lo tenga: Chrome y Edge 123, Firefox 120, Safari 17.5; todos desde mayo de 2024.",
+  popups: "Ventanas emergentes",
+  popupsBody:
+    "Los diálogos, los menús y los tooltips se dibujan dentro de `<body>`. Dale al elemento donde se dibuja tu aplicación un contexto de apilamiento propio, como recomienda Base UI, para que un `z-index` de tu página nunca se pinte encima de ellos:",
   styles: "Configura los estilos",
   stylesIntro:
     "Elige uno de los dos caminos. Los dos dan el mismo resultado; el primero produce menos CSS.",
@@ -88,6 +97,10 @@ export function GettingStartedGuide() {
       <H3 id="without-tailwind">{t.withoutTailwind}</H3>
       <Text>{t.withoutTailwindIntro}</Text>
       <CodeBlock {...precompiled} />
+
+      <H3 id="popups">{t.popups}</H3>
+      <Text>{t.popupsBody}</Text>
+      <CodeBlock {...root} />
 
       <H2 id="use-a-component">{t.use}</H2>
       <Text>{t.useIntro}</Text>

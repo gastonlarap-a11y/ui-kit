@@ -28,15 +28,15 @@ compiler's opinion on the same files.
 npm run test
 ```
 
-61 story files, 309 tests, ~10 s. Each story is an interaction test and an axe audit at
-once; `a11y: { test: "error" }` makes any violation a failing test, and the run is pinned
+87 story files in three engines: 261 test files, 1671 tests, about a minute. Each story
+is an interaction test and an axe audit at once; `a11y: { test: "error" }` makes any violation a failing test, and the run is pinned
 to WCAG 2.2 AA plus `best-practice` in `.storybook/preview.tsx`.
 
 To iterate on one component, pass its directory — a single file runs in about 1.5 s
 instead of 7:
 
 ```bash
-npx vitest run --project storybook src/components/<name>
+npx vitest run --project "storybook (chromium)" src/components/<name>
 ```
 
 Both commands bind a local port, so they are in `sandbox.excludedCommands` — they run
@@ -93,7 +93,7 @@ npm run pack-check && npm run check:tarball
 `pack-check` builds, then runs publint and attw against the packed tarball rather than the
 source — it is what catches a broken `exports` map or a type that does not resolve.
 `check:tarball` asserts nothing but `LICENSE`, `README.md`, `dist` and `package.json` ever
-ship (239 files today). Nothing under `site/` — the docs site, its examples and its templates — must ever appear in it.
+ship (303 files today). Nothing under `site/` — the docs site, its examples and its templates — must ever appear in it.
 
 Worth reading `dist/` directly when the change touched the build: the `"use client"` banners
 must survive, since `tsup` runs with `bundle: false` precisely to keep them.
@@ -109,8 +109,8 @@ npx tsc  -p tsconfig.build.json --outDir /tmp/dts-7
 diff -r /tmp/dts-6 /tmp/dts-7
 ```
 
-All 91 files were identical when TypeScript 7 was adopted; that is the check that let
-`build:types` move off `tsc6`.
+Every file was identical when TypeScript 7 was adopted (91 then), which is the check
+that let `build:types` move off `tsc6`, and again between 7.0.2 and 7.1.2 (147).
 
 ## 5. The docs site
 

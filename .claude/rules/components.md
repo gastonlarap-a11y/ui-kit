@@ -7,7 +7,7 @@ paths:
 
 # Component authoring
 
-Every rule below holds for all 65 components today. Breaking one is a regression, not a
+Every rule below holds for all 66 components today. Breaking one is a regression, not a
 style preference.
 
 - **`"use client"` if and only if the file imports `@base-ui/react` or holds state.**
@@ -67,7 +67,7 @@ style preference.
   `src/lib/`. If two atoms need to share markup or classes, the shared piece moves to
   `src/lib/` (see `popup-classes.ts`, shared by `Combobox` and `Autocomplete`, or
   `composed-class-name.ts`, shared by every trigger that takes `render`); otherwise
-  the composition happens in the consuming story. This holds for 59 of the 65 components
+  the composition happens in the consuming story. This holds for 60 of the 66 components
   — assume you are writing an atom unless you decided otherwise on purpose.
 - **A composite may compose atoms, and owes them a headless hook.** Its behaviour lives in
   `src/lib/<name>.ts` with no JSX and is exported from the barrel, so a consumer who wants

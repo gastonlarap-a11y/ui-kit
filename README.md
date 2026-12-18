@@ -22,7 +22,7 @@ instead of class overrides.
   Importing the kit never redefines a Tailwind default in your own markup.
 - **It stays out of your way.** No font family, no icon dependency, no CSS reset. ESM-only
   and tree-shakeable, with `"use client"` boundaries intact for React Server Components.
-- **65 components**, from `Button` and `Select` to `DataTable`, `Combobox` and `Toast`,
+- **66 components**, from `Button` and `Select` to `DataTable`, `Combobox` and `Toast`,
   plus ready-made organisms — `AppShell`, `CommandMenu`, `PageHeader`, `EmptyState` —
   charts drawn with no charting library (`BarChart`, `LineChart`, `DonutChart`,
   `Sparkline`), a `Calendar` and a `DatePicker` with no date library, and headless
@@ -44,7 +44,11 @@ instead of class overrides.
 npm install @galarap/ui
 ```
 
-Requires React 19.
+Requires React 19 and, for the Tailwind path, Tailwind CSS 4.3 or newer.
+
+**Browsers.** Each colour is declared once with `light-dark()`, so the kit needs a browser
+that has it: Chrome and Edge 123, Firefox 120, Safari 17.5 (all since May 2024). In an
+older one its colours do not resolve.
 
 ## Usage
 
@@ -67,6 +71,18 @@ reset your application's base styles.
 
 ```ts
 import "@galarap/ui/styles.css";
+```
+
+### Popups
+
+Dialogs, menus and tooltips render into `<body>`. Give the element your application
+renders into a stacking context of its own, as Base UI recommends, so a `z-index` in your
+page never paints over them:
+
+```css
+#root {
+  isolation: isolate;
+}
 ```
 
 ### Rendering a component

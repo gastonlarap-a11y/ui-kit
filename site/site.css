@@ -27,6 +27,12 @@ html {
   }
 }
 
+/* What Getting started asks of a host: popups render into `<body>`, and this keeps any
+   `z-index` of the page below them. */
+#root {
+  isolation: isolate;
+}
+
 /* "System" in the preferences. This one declaration is all a host writes to have the kit
    follow the system: every colour in `tokens.css` is a `light-dark()`, which reads it. */
 html.system {

@@ -394,7 +394,7 @@ export const ReadsInSpanish: Story = {
     await expect(
       canvas.getByRole("heading", { level: 2, name: "Instalación" }),
     ).toBeVisible();
-    await expect(canvas.getByText("Requiere React 19.")).toBeVisible();
+    await expect(canvas.getByText(/^Requiere React 19 y/)).toBeVisible();
     // The page before and after are offered in the same language.
     await expect(
       within(canvas.getByRole("navigation", { name: "Más páginas" })).getByRole(
